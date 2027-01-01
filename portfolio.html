@@ -395,7 +395,7 @@
                 'https://placehold.co/220x64/0B132B/D4AF37?text=LIVE+INVITATION';
             "
             alt="Live Invitation Logo"
-            class="h-14 w-auto object-contain"
+            class="h-14 max-[500px]:h-10 w-auto object-contain"
           />
         </a>
 
@@ -2498,18 +2498,8 @@
                 this.src = 'https://placehold.co/88x88/0B132B/D4AF37?text=LI';
               "
               alt="Live Invitation Logo"
-              class="h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-lg"
+              class="h-12 sm:h-14 w-auto object-contain rounded-lg"
             />
-            <div class="leading-none">
-              <span
-                class="block font-cinzel font-bold text-base sm:text-lg tracking-[0.16em] text-gold-foil"
-                >LIVE INVITATION</span
-              >
-              <span
-                class="block text-[10px] tracking-[0.22em] text-ivory/55 uppercase mt-1"
-                >liveinvitation.in</span
-              >
-            </div>
           </div>
           <p class="text-sm text-ivory/65 max-w-xs leading-relaxed">
             Handcrafted, interactive, animated digital invitations for weddings,
@@ -2526,40 +2516,50 @@
           </h4>
           <ul class="space-y-2.5 text-sm text-ivory/70">
             <li>
-              <a href="index.html" class="hover:text-gold-200 transition-colors"
-                >Home</a
-              >
-            </li>
-            <li>
-              <a href="portfolio.html" class="text-gold-200 transition-colors"
+              <a
+                href="portfolio.html"
+                class="hover:text-gold-200 transition-colors"
                 >All Templates</a
               >
             </li>
             <li>
               <a
-                href="index.html#pricing"
+                href="#custom-link"
                 class="hover:text-gold-200 transition-colors"
-                >Pricing Packages</a
+                >Custom Personalized Link</a
               >
             </li>
             <li>
               <a
-                href="index.html#order-form"
+                href="#whatsapp-preview"
                 class="hover:text-gold-200 transition-colors"
-                >Order / Enquiry Form</a
+                >WhatsApp Preview</a
+              >
+            </li>
+            <li>
+              <a
+                href="#rsvp-highlight"
+                class="hover:text-gold-200 transition-colors"
+                >Guest RSVP Form</a
+              >
+            </li>
+            <li>
+              <a href="#pricing" class="hover:text-gold-200 transition-colors"
+                >Pricing Packages</a
               >
             </li>
           </ul>
         </div>
 
-        <!-- Direct Contact (Icon-Only Row) -->
+        <!-- Direct Contact (Minimal Icon-Only Row) -->
         <div>
           <h4
             class="font-cinzel text-xs font-bold tracking-[0.22em] uppercase text-gold-300 mb-4"
           >
             Direct Contact
           </h4>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 mb-6">
+            <!-- WhatsApp -->
             <button
               type="button"
               onclick="
@@ -2582,6 +2582,7 @@
               </svg>
             </button>
 
+            <!-- Instagram -->
             <a
               href="https://www.instagram.com/liveinvitation?fqnt=MXVmazNlNng2czd2cw=="
               target="_blank"
@@ -2601,6 +2602,7 @@
               </svg>
             </a>
 
+            <!-- Facebook -->
             <a
               href="https://www.facebook.com/share/14zVNwJbNki/"
               target="_blank"
@@ -2620,6 +2622,24 @@
               </svg>
             </a>
           </div>
+
+          <!-- Legal / Info Links -->
+          <ul class="space-y-2 text-sm text-ivory/70">
+            <li>
+              <a
+                href="privacy-policy.html"
+                class="hover:text-gold-200 transition-colors"
+                >Privacy Policy</a
+              >
+            </li>
+            <li>
+              <a
+                href="sitemap.xml"
+                class="hover:text-gold-200 transition-colors"
+                >Sitemap</a
+              >
+            </li>
+          </ul>
         </div>
       </div>
 
