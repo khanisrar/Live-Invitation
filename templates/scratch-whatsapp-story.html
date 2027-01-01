@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scratch to Reveal & WhatsApp Story Invite | Live Invitation</title>
+    <meta
+      name="description"
+      content="Scratch the gold foil to reveal Rohan & Kareena's wedding date (14 February 2027) and read their cute WhatsApp Chat Story."
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              wa: {
+                bg: "#0B141A",
+                header: "#1F2C34",
+                bubbleOut: "#005C4B",
+                bubbleIn: "#202C33",
+                green: "#25D366",
+                tick: "#53BDEB",
+                muted: "#8696A0",
+              },
+              gold: {
+                100: "#FDF5D7",
+                200: "#F3D97E",
+                300: "#E5C158",
+                400: "#D4AF37",
+                500: "#B59124",
+              },
+              ivory: "#FAF7F0",
+            },
+            fontFamily: {
+              cinzel: ['"Cinzel"', "Georgia", "serif"],
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #0b141a;
+        background-image:
+          radial-gradient(
+            circle at 15% 10%,
+            rgba(212, 175, 55, 0.12) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 85% 80%,
+            rgba(37, 211, 102, 0.08) 0%,
+            transparent 45%
+          );
+        color: #faf7f0;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Gold Foil Shimmer Text */
+      .text-gold-foil {
+        background: linear-gradient(
+          135deg,
+          #b59124 0%,
+          #fcf6ba 35%,
+          #d4af37 60%,
+          #f3d97e 85%,
+          #9c791b 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: goldShimmer 4.5s linear infinite;
+      }
+
+      @keyframes goldShimmer {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      /* Subtle WhatsApp Doodle Wallpaper Pattern */
+      .wa-wallpaper {
+        background-color: #0b141a;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+          radial-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 0);
+        background-size: 28px 28px;
+        background-position:
+          0 0,
+          14px 14px;
+      }
+
+      /* Scratch Canvas Styling */
+      #scratch-canvas {
+        touch-action: none;
+        cursor: crosshair;
+        transition: opacity 0.65s ease;
+      }
+      #scratch-canvas.revealed {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Confetti Overlay Canvas */
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 90;
+      }
+
+      /* Typing Indicator Dots */
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.4;
+        }
+        30% {
+          transform: translateY(-4px);
+          opacity: 1;
+        }
+      }
+      .typing-dot {
+        animation: typingBounce 1.2s infinite ease-in-out;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      /* Message Pop-In Animation */
+      @keyframes msgIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .chat-msg {
+        animation: msgIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen antialiased selection:bg-gold-400 selection:text-wa-bg"
+  >
+    <!-- Fullscreen Confetti Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal Top Bar -->
+    <header
+      class="sticky top-0 z-40 bg-wa-bg/85 backdrop-blur-md border-b border-gold-400/20"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between"
+      >
+        <a href="#top" class="flex items-center gap-2">
+          <span
+            class="w-7 h-7 rounded-full bg-gold-400/15 border border-gold-400/50 flex items-center justify-center font-cinzel text-[11px] font-bold text-gold-200"
+            >R&amp;K</span
+          >
+          <span
+            class="font-cinzel text-xs tracking-[0.2em] uppercase text-gold-200 font-semibold"
+            >Rohan &amp; Kareena</span
+          >
+        </a>
+        <nav
+          class="flex items-center gap-4 text-[11px] font-semibold tracking-wider uppercase text-ivory/75"
+        >
+          <a href="#chat-story" class="hover:text-gold-200 transition">Story</a>
+          <a href="#events" class="hover:text-gold-200 transition">Events</a>
+          <a
+            href="#rsvp"
+            class="px-3 py-1 rounded-full bg-wa-green/15 border border-wa-green/40 text-wa-green hover:bg-wa-green hover:text-wa-bg transition"
+            >RSVP</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <!-- ============================================
+         1. HERO: INTERACTIVE SCRATCH-TO-REVEAL CARD
+    ============================================ -->
+      <section
+        class="min-h-[82vh] flex flex-col items-center justify-center py-10 text-center"
+      >
+        <p
+          class="font-cinzel text-[11px] sm:text-xs tracking-[0.32em] uppercase text-gold-300 mb-3"
+        >
+          Save The Date &bull; Interactive Invite
+        </p>
+        <h1
+          class="font-serif text-4xl sm:text-6xl font-bold text-ivory leading-tight mb-3"
+        >
+          Rohan
+          <span class="text-gold-foil italic font-normal">&amp;</span> Kareena
+        </h1>
+        <p class="text-xs sm:text-sm text-ivory/70 max-w-md mb-8">
+          Use your finger or mouse to scratch the golden foil below and reveal
+          our wedding date!
+        </p>
+
+        <!-- Scratch Card Frame -->
+        <div
+          class="relative w-full max-w-[360px] sm:max-w-[400px] h-[220px] sm:h-[240px] rounded-3xl overflow-hidden border-2 border-gold-400/60 shadow-[0_25px_65px_rgba(0,0,0,0.65)] bg-gradient-to-br from-[#162128] via-wa-header to-[#0F1A20] select-none"
+        >
+          <!-- Hidden Revealed Content Underneath -->
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
+          >
+            <span
+              class="inline-block px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-[10px] font-cinzel tracking-[0.25em] uppercase text-gold-200 mb-2"
+            >
+              We Are Getting Married
+            </span>
+            <p
+              class="font-cinzel text-3xl sm:text-4xl font-extrabold text-gold-foil tracking-wider leading-tight"
+            >
+              14 Feb 2027
+            </p>
+            <p class="font-serif italic text-base text-ivory/90 mt-1.5">
+              Rambagh Palace &bull; Jaipur
+            </p>
+            <p
+              class="text-[11px] text-wa-green font-semibold mt-3 flex items-center gap-1.5"
+            >
+              <span>🎉</span> You're officially invited!
+            </p>
+          </div>
+
+          <!-- HTML5 Gold Foil Scratch Overlay Canvas -->
+          <canvas
+            id="scratch-canvas"
+            class="absolute inset-0 w-full h-full z-10"
+          ></canvas>
+        </div>
+
+        <!-- Fallback & Post-Reveal Action Buttons -->
+        <div
+          class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
+          <button
+            id="tap-reveal-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-full border border-gold-400/45 bg-gold-400/10 hover:bg-gold-400/20 text-gold-200 text-xs font-semibold tracking-wider uppercase transition cursor-pointer"
+          >
+            ✨ Tap to Reveal
+          </button>
+
+          <a
+            id="scroll-story-btn"
+            href="#chat-story"
+            class="hidden px-6 py-3 rounded-full bg-gradient-to-r from-wa-green to-[#1DA851] text-wa-bg text-xs font-bold tracking-wider uppercase shadow-[0_0_24px_rgba(37,211,102,0.4)] hover:scale-105 transition flex items-center gap-2"
+          >
+            <span>Scroll to Chat Story</span>
+            <span>↓</span>
+          </a>
+        </div>
+
+        <!-- Progress Hint -->
+        <p
+          id="scratch-status"
+          class="text-[11px] text-ivory/45 mt-4 font-medium"
+        >
+          Scratch progress:
+          <span id="scratch-pct" class="text-gold-300 font-bold">0%</span>
+        </p>
+      </section>
+
+      <!-- ============================================
+         2. INTERACTIVE WHATSAPP CHAT STORY
+    ============================================ -->
+      <section id="chat-story" class="py-14 border-t border-gold-400/20">
+        <div class="text-center mb-8">
+          <p
+            class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-wa-green mb-2"
+          >
+            Interactive Story
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory">
+            Our <span class="text-gold-foil italic">WhatsApp Story</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-ivory/70 mt-2 max-w-md mx-auto">
+            Tap <strong class="text-wa-green">Play Story</strong> to watch how
+            our families planned the big day!
+          </p>
+        </div>
+
+        <!-- Realistic Dark-Mode WhatsApp Phone Container -->
+        <div
+          class="max-w-md mx-auto rounded-[2rem] overflow-hidden border-2 border-gold-400/35 shadow-[0_28px_70px_rgba(0,0,0,0.75)] bg-wa-bg"
+        >
+          <!-- Chat Header -->
+          <div
+            class="bg-wa-header px-4 py-3 flex items-center justify-between border-b border-white/5"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gold-400/20 border border-gold-300/60 flex items-center justify-center font-cinzel text-xs font-bold text-gold-200 shrink-0"
+              >
+                R&amp;K
+              </div>
+              <div class="leading-tight">
+                <p class="text-sm font-semibold text-white">
+                  Family Wedding Group 💍
+                </p>
+                <p id="chat-subtitle" class="text-[11px] text-wa-green">
+                  Rohan, Kareena, Parents &amp; You
+                </p>
+              </div>
+            </div>
+
+            <button
+              id="play-story-btn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-wa-green text-wa-bg text-[11px] font-bold tracking-wide hover:opacity-90 transition cursor-pointer shrink-0"
+            >
+              ▶ Play Story
+            </button>
+          </div>
+
+          <!-- Scrollable Chat Messages Area -->
+          <div
+            id="chat-body"
+            class="wa-wallpaper p-4 space-y-3 h-[390px] sm:h-[420px] overflow-y-auto scroll-smooth"
+          >
+            <div class="text-center">
+              <span
+                class="inline-block px-3 py-1 rounded-lg bg-[#182229] text-[10px] text-wa-muted uppercase tracking-wider"
+                >Today</span
+              >
+            </div>
+
+            <!-- Messages injected by JS -->
+          </div>
+
+          <!-- Bottom Typing Bar / Quick Replay -->
+          <div
+            class="bg-wa-header px-4 py-2.5 flex items-center justify-between gap-3 border-t border-white/5"
+          >
+            <div
+              class="flex-1 rounded-full bg-[#2A3942] px-4 py-2 text-xs text-wa-muted flex items-center justify-between"
+            >
+              <span>Tap Play to replay messages...</span>
+              <span class="text-base">😊</span>
+            </div>
+            <button
+              id="replay-story-btn"
+              type="button"
+              title="Replay Chat Story"
+              class="w-9 h-9 rounded-full bg-wa-green/20 border border-wa-green/40 text-wa-green flex items-center justify-center hover:bg-wa-green hover:text-wa-bg transition cursor-pointer shrink-0"
+            >
+              ↻
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         3. LIVE COUNTDOWN TIMER
+    ============================================ -->
+      <section class="py-12 border-t border-gold-400/20">
+        <div
+          class="max-w-2xl mx-auto rounded-3xl bg-wa-header/80 border border-gold-400/35 p-6 sm:p-8 text-center shadow-2xl"
+        >
+          <p
+            class="font-cinzel text-[11px] tracking-[0.28em] uppercase text-gold-300 mb-4"
+          >
+            Counting Down to 14 February 2027
+          </p>
+          <div class="grid grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-wa-bg border border-gold-400/25 py-4">
+              <span
+                id="cd-days"
+                class="block font-cinzel text-2xl sm:text-4xl font-bold text-gold-200"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-ivory/60 mt-1 block"
+                >Days</span
+              >
+            </div>
+            <div class="rounded-2xl bg-wa-bg border border-gold-400/25 py-4">
+              <span
+                id="cd-hours"
+                class="block font-cinzel text-2xl sm:text-4xl font-bold text-gold-200"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-ivory/60 mt-1 block"
+                >Hours</span
+              >
+            </div>
+            <div class="rounded-2xl bg-wa-bg border border-gold-400/25 py-4">
+              <span
+                id="cd-mins"
+                class="block font-cinzel text-2xl sm:text-4xl font-bold text-gold-200"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-ivory/60 mt-1 block"
+                >Mins</span
+              >
+            </div>
+            <div class="rounded-2xl bg-wa-bg border border-gold-400/25 py-4">
+              <span
+                id="cd-secs"
+                class="block font-cinzel text-2xl sm:text-4xl font-bold text-gold-200"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-ivory/60 mt-1 block"
+                >Secs</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. EVENT SCHEDULE CARDS
+    ============================================ -->
+      <section id="events" class="py-14 border-t border-gold-400/20">
+        <div class="text-center mb-8">
+          <p
+            class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-gold-300 mb-2"
+          >
+            Celebration Itinerary
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory">
+            Wedding Events
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Event 1: Haldi -->
+          <article
+            class="rounded-2xl bg-wa-header/90 border border-gold-400/25 p-6 hover:border-gold-300/60 transition shadow-xl"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-2xl">🌼</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-bold uppercase tracking-wider text-amber-200"
+                >13 Feb</span
+              >
+            </div>
+            <h3 class="font-cinzel text-xl font-bold text-gold-200 mb-2">
+              Haldi &amp; Brunch
+            </h3>
+            <p class="text-xs text-ivory/70 mb-4 leading-relaxed">
+              Sunshine, marigolds, and joyful turmeric blessings by the palace
+              lawns.
+            </p>
+            <div
+              class="space-y-1.5 text-xs border-t border-white/10 pt-3 text-ivory/85"
+            >
+              <p>
+                <strong class="text-ivory/55">Time:</strong> 10:30 AM onwards
+              </p>
+              <p>
+                <strong class="text-ivory/55">Dress Code:</strong> Festive
+                Yellow
+              </p>
+            </div>
+          </article>
+
+          <!-- Event 2: Sangeet -->
+          <article
+            class="rounded-2xl bg-wa-header/90 border border-gold-400/25 p-6 hover:border-gold-300/60 transition shadow-xl"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-2xl">✨</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-wa-green/15 border border-wa-green/40 text-[10px] font-bold uppercase tracking-wider text-wa-green"
+                >13 Feb</span
+              >
+            </div>
+            <h3 class="font-cinzel text-xl font-bold text-gold-200 mb-2">
+              Sangeet Night
+            </h3>
+            <p class="text-xs text-ivory/70 mb-4 leading-relaxed">
+              Blockbuster family dance performances, cocktails, and live DJ
+              night.
+            </p>
+            <div
+              class="space-y-1.5 text-xs border-t border-white/10 pt-3 text-ivory/85"
+            >
+              <p>
+                <strong class="text-ivory/55">Time:</strong> 07:30 PM onwards
+              </p>
+              <p>
+                <strong class="text-ivory/55">Dress Code:</strong> Indo-Western
+                Glam
+              </p>
+            </div>
+          </article>
+
+          <!-- Event 3: Wedding & Reception -->
+          <article
+            class="rounded-2xl bg-wa-header/90 border-2 border-gold-400/50 p-6 hover:border-gold-300 transition shadow-xl"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-2xl">💍</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-gold-400/20 border border-gold-300/50 text-[10px] font-bold uppercase tracking-wider text-gold-200"
+                >14 Feb</span
+              >
+            </div>
+            <h3 class="font-cinzel text-xl font-bold text-gold-200 mb-2">
+              Wedding &amp; Reception
+            </h3>
+            <p class="text-xs text-ivory/70 mb-4 leading-relaxed">
+              Sacred royal pheras under the stars followed by a grand
+              celebration dinner.
+            </p>
+            <div
+              class="space-y-1.5 text-xs border-t border-white/10 pt-3 text-ivory/85"
+            >
+              <p>
+                <strong class="text-ivory/55">Time:</strong> 06:00 PM onwards
+              </p>
+              <p>
+                <strong class="text-ivory/55">Dress Code:</strong> Royal
+                Traditional
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. VENUE SECTION (Small Map + "View on Map")
+    ============================================ -->
+      <section id="venue" class="py-14 border-t border-gold-400/20">
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-6">
+            <p
+              class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-gold-300 mb-2"
+            >
+              Location
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">
+              The Wedding Venue
+            </h2>
+            <p class="text-sm text-ivory/75 mt-2">
+              Rambagh Palace, Bhawani Singh Rd, Jaipur, Rajasthan 302005
+            </p>
+          </div>
+
+          <div
+            class="rounded-3xl bg-wa-header border border-gold-400/35 p-4 sm:p-5 shadow-2xl"
+          >
+            <!-- Small Interactive Embedded Google Map -->
+            <div
+              class="w-full h-56 rounded-2xl overflow-hidden border border-gold-400/25 mb-4 bg-wa-bg"
+            >
+              <iframe
+                title="Rambagh Palace Jaipur Map"
+                src="https://maps.google.com/maps?q=Rambagh%20Palace%20Jaipur%20Rajasthan&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <!-- Prominent "View on Map" Button Directly Below Map -->
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rambagh+Palace+Jaipur+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 text-wa-bg font-cinzel font-bold text-xs tracking-[0.2em] uppercase flex items-center justify-center gap-2 shadow-lg hover:opacity-95 transition"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              View on Map
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         6. INTERACTIVE GUEST RSVP FORM
+    ============================================ -->
+      <section id="rsvp" class="py-14 border-t border-gold-400/20">
+        <div class="max-w-xl mx-auto">
+          <div class="text-center mb-6">
+            <p
+              class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-wa-green mb-2"
+            >
+              Kindly Respond
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">
+              Guest RSVP
+            </h2>
+          </div>
+
+          <form
+            id="rsvp-form"
+            class="rounded-3xl bg-wa-header border border-gold-400/35 p-6 sm:p-8 shadow-2xl space-y-4"
+          >
+            <div>
+              <label
+                for="rsvp-name"
+                class="block text-xs font-semibold uppercase tracking-wider text-ivory/70 mb-1.5"
+                >Full Name *</label
+              >
+              <input
+                id="rsvp-name"
+                type="text"
+                required
+                placeholder="e.g. Kabir &amp; Meera Joshi"
+                class="w-full rounded-xl bg-wa-bg border border-gold-400/30 px-4 py-3 text-sm text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold-300 transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="rsvp-status"
+                  class="block text-xs font-semibold uppercase tracking-wider text-ivory/70 mb-1.5"
+                  >Attendance Status</label
+                >
+                <select
+                  id="rsvp-status"
+                  class="w-full rounded-xl bg-wa-bg border border-gold-400/30 px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold-300 transition"
+                >
+                  <option value="Will Attend">Will Attend</option>
+                  <option value="Can't Make It">Can't Make It</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="rsvp-guests"
+                  class="block text-xs font-semibold uppercase tracking-wider text-ivory/70 mb-1.5"
+                  >Number of Guests</label
+                >
+                <input
+                  id="rsvp-guests"
+                  type="number"
+                  min="1"
+                  max="15"
+                  value="2"
+                  class="w-full rounded-xl bg-wa-bg border border-gold-400/30 px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold-300 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="rsvp-wishes"
+                class="block text-xs font-semibold uppercase tracking-wider text-ivory/70 mb-1.5"
+                >Wishes / Blessings</label
+              >
+              <textarea
+                id="rsvp-wishes"
+                rows="3"
+                placeholder="Send your warm blessings to Rohan &amp; Kareena..."
+                class="w-full rounded-xl bg-wa-bg border border-gold-400/30 px-4 py-3 text-sm text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold-300 transition resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-full bg-wa-green hover:opacity-95 text-wa-bg font-bold text-xs tracking-[0.2em] uppercase shadow-lg transition cursor-pointer"
+            >
+              Send RSVP Confirmation
+            </button>
+
+            <div
+              id="rsvp-success"
+              class="hidden rounded-xl bg-wa-green/15 border border-wa-green/45 p-4 text-center"
+            >
+              <p class="text-sm font-bold text-wa-green">✓ RSVP Confirmed!</p>
+              <p id="rsvp-success-msg" class="text-xs text-ivory/85 mt-1"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================
+       7. MINIMAL FOOTER
+  ============================================ -->
+    <footer
+      class="border-t border-gold-400/15 py-7 px-4 text-center bg-[#070E12]"
+    >
+      <p class="text-xs text-ivory/65">
+        Crafted with <span class="text-rose-400">♥</span> by
+        <a
+          href="https://liveinvitation.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gold-200 hover:underline font-semibold"
+          >liveinvitation.in</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* -----------------------------------------
+         1. CONFETTI CELEBRATION ANIMATION
+      ----------------------------------------- */
+        const confettiCanvas = document.getElementById("confetti-canvas");
+        const confettiCtx = confettiCanvas.getContext("2d");
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti() {
+          const colors = [
+            "#D4AF37",
+            "#F3D97E",
+            "#25D366",
+            "#FAF7F0",
+            "#53BDEB",
+            "#F43F5E",
+          ];
+          confettiPieces = Array.from({ length: 130 }, () => ({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 6 + Math.random() * 7,
+            h: 8 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2.8 + Math.random() * 4.2,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+          }));
+
+          if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+          function animate() {
+            confettiCtx.clearRect(
+              0,
+              0,
+              confettiCanvas.width,
+              confettiCanvas.height,
+            );
+            let alive = false;
+            confettiPieces.forEach((p) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vRot;
+              if (p.y < confettiCanvas.height + 30) alive = true;
+              confettiCtx.save();
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate(p.rot);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              confettiCtx.restore();
+            });
+            if (alive) {
+              confettiAnimId = requestAnimationFrame(animate);
+            } else {
+              confettiCtx.clearRect(
+                0,
+                0,
+                confettiCanvas.width,
+                confettiCanvas.height,
+              );
+            }
+          }
+          animate();
+        }
+
+        /* -----------------------------------------
+         2. SCRATCH-TO-REVEAL GOLD FOIL CANVAS
+      ----------------------------------------- */
+        const canvas = document.getElementById("scratch-canvas");
+        const ctx = canvas.getContext("2d");
+        const pctEl = document.getElementById("scratch-pct");
+        const statusEl = document.getElementById("scratch-status");
+        const tapRevealBtn = document.getElementById("tap-reveal-btn");
+        const scrollStoryBtn = document.getElementById("scroll-story-btn");
+
+        let isDrawing = false;
+        let isRevealed = false;
+        let checkCounter = 0;
+
+        function initScratchCard() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = Math.max(300, Math.round(rect.width));
+          canvas.height = Math.max(200, Math.round(rect.height));
+
+          // Metallic Gold Foil Gradient
+          const grad = ctx.createLinearGradient(
+            0,
+            0,
+            canvas.width,
+            canvas.height,
+          );
+          grad.addColorStop(0, "#B59124");
+          grad.addColorStop(0.28, "#F3D97E");
+          grad.addColorStop(0.55, "#D4AF37");
+          grad.addColorStop(0.8, "#FCF6BA");
+          grad.addColorStop(1, "#9C791B");
+
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Subtle Diagonal Shimmer Lines
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+          ctx.lineWidth = 2;
+          for (let i = -canvas.height; i < canvas.width; i += 24) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i + canvas.height, canvas.height);
+            ctx.stroke();
+          }
+
+          // Embossed Call-To-Action Text
+          ctx.fillStyle = "#0B141A";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = '700 18px "Cinzel", Georgia, serif';
+          ctx.fillText(
+            "SCRATCH TO REVEAL",
+            canvas.width / 2,
+            canvas.height / 2 - 12,
+          );
+          ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(
+            "Swipe here to see the wedding date",
+            canvas.width / 2,
+            canvas.height / 2 + 16,
+          );
+        }
+
+        function revealCard() {
+          if (isRevealed) return;
+          isRevealed = true;
+          canvas.classList.add("revealed");
+          pctEl.textContent = "100%";
+          statusEl.innerHTML =
+            '🎉 <strong class="text-gold-200">Date Revealed!</strong> Save 14 February 2027.';
+          tapRevealBtn.classList.add("hidden");
+          scrollStoryBtn.classList.remove("hidden");
+          launchConfetti();
+        }
+
+        function getPointerPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height),
+          };
+        }
+
+        function scratchAt(e) {
+          if (!isDrawing || isRevealed) return;
+          e.preventDefault();
+          const pos = getPointerPos(e);
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          checkCounter++;
+          if (checkCounter % 6 === 0) {
+            const pixels = ctx.getImageData(
+              0,
+              0,
+              canvas.width,
+              canvas.height,
+            ).data;
+            let transparent = 0;
+            const total = pixels.length / 4;
+            for (let i = 3; i < pixels.length; i += 16) {
+              if (pixels[i] < 128) transparent++;
+            }
+            const pct = Math.min(
+              100,
+              Math.round((transparent / (total / 4)) * 100),
+            );
+            pctEl.textContent = `${pct}%`;
+            if (pct >= 45) revealCard();
+          }
+        }
+
+        canvas.addEventListener("mousedown", (e) => {
+          isDrawing = true;
+          scratchAt(e);
+        });
+        window.addEventListener("mouseup", () => {
+          isDrawing = false;
+        });
+        canvas.addEventListener("mousemove", scratchAt);
+
+        canvas.addEventListener(
+          "touchstart",
+          (e) => {
+            isDrawing = true;
+            scratchAt(e);
+          },
+          { passive: false },
+        );
+        window.addEventListener("touchend", () => {
+          isDrawing = false;
+        });
+        canvas.addEventListener("touchmove", scratchAt, { passive: false });
+
+        tapRevealBtn.addEventListener("click", revealCard);
+
+        window.addEventListener("load", initScratchCard);
+
+        /* -----------------------------------------
+         3. INTERACTIVE WHATSAPP CHAT STORY
+      ----------------------------------------- */
+        const chatBody = document.getElementById("chat-body");
+        const chatSubtitle = document.getElementById("chat-subtitle");
+        const playStoryBtn = document.getElementById("play-story-btn");
+        const replayStoryBtn = document.getElementById("replay-story-btn");
+
+        const storyMessages = [
+          {
+            sender: "Rohan",
+            side: "out",
+            time: "10:02 AM",
+            text: "Hey everyone! Big news incoming... 🙈",
+          },
+          {
+            sender: "Kareena",
+            side: "in",
+            time: "10:02 AM",
+            color: "text-pink-300",
+            text: "After 4 years of coffee dates and endless road trips, he finally popped the question! 💍",
+          },
+          {
+            sender: "Mom (Sharma)",
+            side: "in",
+            time: "10:03 AM",
+            color: "text-amber-300",
+            text: "And we couldn’t be happier! Blessings to our favourite duo 🙏✨",
+          },
+          {
+            sender: "Dad (Verma)",
+            side: "in",
+            time: "10:04 AM",
+            color: "text-sky-300",
+            text: "Pack your bags for Jaipur! 14 February 2027 at Rambagh Palace is officially locked! 🏰",
+          },
+          {
+            sender: "Rohan",
+            side: "out",
+            time: "10:05 AM",
+            text: "Please scroll down to check the events, venue map & confirm your RSVP! Can’t wait to celebrate with you all ❤️",
+          },
+        ];
+
+        let storyRunning = false;
+        let storyTimeouts = [];
+
+        function clearStoryTimeouts() {
+          storyTimeouts.forEach((t) => clearTimeout(t));
+          storyTimeouts = [];
+        }
+
+        function createTypingBubble() {
+          const el = document.createElement("div");
+          el.id = "typing-indicator";
+          el.className =
+            "max-w-[120px] rounded-2xl rounded-tl-sm bg-wa-bubbleIn px-4 py-3 flex items-center gap-1.5 shadow";
+          el.innerHTML = `
+          <span class="typing-dot w-2 h-2 rounded-full bg-wa-muted"></span>
+          <span class="typing-dot w-2 h-2 rounded-full bg-wa-muted"></span>
+          <span class="typing-dot w-2 h-2 rounded-full bg-wa-muted"></span>
+        `;
+          return el;
+        }
+
+        function appendMessage(msg) {
+          const bubble = document.createElement("div");
+          const isOut = msg.side === "out";
+          bubble.className = `chat-msg max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-md ${
+            isOut
+              ? "ml-auto rounded-tr-sm bg-wa-bubbleOut"
+              : "mr-auto rounded-tl-sm bg-wa-bubbleIn"
+          }`;
+          const senderHTML = !isOut
+            ? `<p class="text-[11px] font-bold ${msg.color || "text-gold-200"} mb-0.5">${msg.sender}</p>`
+            : "";
+          const ticksHTML = isOut
+            ? `<span class="text-wa-tick font-bold text-[10px] ml-1">✓✓</span>`
+            : "";
+
+          bubble.innerHTML = `
+          ${senderHTML}
+          <p class="text-[13px] text-white/95 leading-snug">${msg.text}</p>
+          <div class="flex items-center justify-end mt-1 text-[9.5px] text-white/55">
+            <span>${msg.time}</span>${ticksHTML}
+          </div>
+        `;
+          chatBody.appendChild(bubble);
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function playStory() {
+          clearStoryTimeouts();
+          storyRunning = true;
+          playStoryBtn.textContent = "Playing...";
+          chatBody.innerHTML = `
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#182229] text-[10px] text-wa-muted uppercase tracking-wider">Today</span>
+          </div>
+        `;
+
+          let delay = 300;
+          storyMessages.forEach((msg, index) => {
+            const typingTimeout = setTimeout(() => {
+              chatSubtitle.textContent = `${msg.sender} is typing...`;
+              const indicator = createTypingBubble();
+              chatBody.appendChild(indicator);
+              chatBody.scrollTop = chatBody.scrollHeight;
+            }, delay);
+
+            const msgTimeout = setTimeout(() => {
+              const indicator = document.getElementById("typing-indicator");
+              if (indicator) indicator.remove();
+              appendMessage(msg);
+              if (index === storyMessages.length - 1) {
+                chatSubtitle.textContent = "Rohan, Kareena, Parents & You";
+                playStoryBtn.textContent = "▶ Play Story";
+                storyRunning = false;
+              }
+            }, delay + 1100);
+
+            storyTimeouts.push(typingTimeout, msgTimeout);
+            delay += 1750;
+          });
+        }
+
+        // Show first welcome message by default
+        appendMessage(storyMessages[0]);
+
+        playStoryBtn.addEventListener("click", playStory);
+        replayStoryBtn.addEventListener("click", playStory);
+
+        /* -----------------------------------------
+         4. LIVE COUNTDOWN TIMER
+      ----------------------------------------- */
+        const weddingTime = new Date("2027-02-14T18:00:00+05:30").getTime();
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+          const diff = Math.max(0, weddingTime - Date.now());
+          dEl.textContent = String(Math.floor(diff / 86400000)).padStart(
+            2,
+            "0",
+          );
+          hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(
+            2,
+            "0",
+          );
+          mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(
+            2,
+            "0",
+          );
+          sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(
+            2,
+            "0",
+          );
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* -----------------------------------------
+         5. GUEST RSVP FORM
+      ----------------------------------------- */
+        const rsvpForm = document.getElementById("rsvp-form");
+        const rsvpSuccess = document.getElementById("rsvp-success");
+        const rsvpSuccessMsg = document.getElementById("rsvp-success-msg");
+
+        rsvpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("rsvp-name").value.trim() || "Guest";
+          const status = document.getElementById("rsvp-status").value;
+          const count = document.getElementById("rsvp-guests").value;
+
+          rsvpSuccessMsg.textContent =
+            status === "Will Attend"
+              ? `Thank you, ${name}! We've reserved ${count} seat(s) for you at Rambagh Palace, Jaipur.`
+              : `Thank you, ${name}! Your warm wishes mean the world to Rohan & Kareena.`;
+          rsvpSuccess.classList.remove("hidden");
+          rsvpForm.reset();
+        });
+      })();
+    </script>
+  </body>
+</html>

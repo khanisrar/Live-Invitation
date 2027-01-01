@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Passport Wedding Invitation | Live Invitation</title>
+    <meta
+      name="description"
+      content="Passport to Forever — Aarav Weds Meera | 14 February 2027, Udaipur, Rajasthan."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                950: "#050812",
+                900: "#070B18",
+                800: "#0C152B",
+                700: "#162447",
+              },
+              gold: {
+                100: "#FDF5D7",
+                200: "#F3D97E",
+                300: "#E5C158",
+                400: "#D4AF37",
+                500: "#B59124",
+              },
+              parchment: "#FAF6EE",
+              parchmentDark: "#EFE7D6",
+              ink: "#0F172A",
+              stampRed: "#9B1C1C",
+            },
+            fontFamily: {
+              cinzel: ['"Cinzel"', "Georgia", "serif"],
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+              mono: ['"Space Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #050812;
+        background-image:
+          radial-gradient(
+            circle at 20% 10%,
+            rgba(212, 175, 55, 0.14) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(22, 36, 71, 0.6) 0%,
+            transparent 50%
+          );
+        color: #0f172a;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Royal Leather Passport Cover Texture */
+      .leather-cover {
+        background-color: #070b18;
+        background-image:
+          radial-gradient(
+            circle at 30% 20%,
+            rgba(212, 175, 55, 0.12) 0%,
+            transparent 50%
+          ),
+          repeating-radial-gradient(
+            circle at 0 0,
+            rgba(255, 255, 255, 0.015) 0,
+            rgba(255, 255, 255, 0.015) 2px,
+            transparent 2px,
+            transparent 6px
+          ),
+          linear-gradient(155deg, #0c152b 0%, #070b18 55%, #050812 100%);
+        box-shadow:
+          inset 10px 0 22px rgba(0, 0, 0, 0.65),
+          inset 0 0 0 2px rgba(212, 175, 55, 0.25),
+          0 28px 65px rgba(0, 0, 0, 0.75);
+      }
+
+      /* Gold Foil Shimmer Text */
+      .text-gold-foil {
+        background: linear-gradient(
+          135deg,
+          #b59124 0%,
+          #fcf6ba 30%,
+          #d4af37 55%,
+          #f3d97e 80%,
+          #9c791b 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: goldShine 5s linear infinite;
+      }
+
+      @keyframes goldShine {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      /* Passport Opening Overlay */
+      #passport-cover-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(5, 8, 18, 0.94);
+        backdrop-filter: blur(8px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.65s ease;
+      }
+
+      #passport-cover-overlay.is-open {
+        opacity: 0;
+        transform: scale(1.06) rotateY(-12deg);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Parchment Passport Paper Texture */
+      .passport-page {
+        background-color: #faf6ee;
+        background-image:
+          radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+          linear-gradient(180deg, #fdfbf5 0%, #f7f1e3 100%);
+        background-size:
+          24px 24px,
+          100% 100%;
+      }
+
+      /* Vintage Circular Visa Stamp */
+      .visa-stamp {
+        border: 2.5px dashed rgba(155, 28, 28, 0.8);
+        color: #9b1c1c;
+        transform: rotate(-12deg);
+        box-shadow: inset 0 0 0 2px rgba(155, 28, 28, 0.18);
+        animation: stampPulse 3.6s ease-in-out infinite;
+      }
+
+      @keyframes stampPulse {
+        0%,
+        100% {
+          transform: rotate(-12deg) scale(1);
+        }
+        50% {
+          transform: rotate(-10deg) scale(1.03);
+        }
+      }
+
+      /* Boarding Pass Perforation Divider */
+      .ticket-perforation {
+        position: relative;
+        border-top: 2px dashed rgba(15, 23, 42, 0.22);
+      }
+
+      .ticket-perforation::before,
+      .ticket-perforation::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        background-color: #faf6ee;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+      }
+
+      .ticket-perforation::before {
+        left: -11px;
+      }
+      .ticket-perforation::after {
+        right: -11px;
+      }
+
+      /* CSS Barcode Pattern */
+      .barcode-strip {
+        height: 36px;
+        background: repeating-linear-gradient(
+          90deg,
+          #0f172a 0px,
+          #0f172a 2px,
+          transparent 2px,
+          transparent 4px,
+          #0f172a 4px,
+          #0f172a 7px,
+          transparent 7px,
+          transparent 9px,
+          #0f172a 9px,
+          #0f172a 10px,
+          transparent 10px,
+          transparent 13px
+        );
+        opacity: 0.88;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen py-4 sm:py-10 px-3 sm:px-6">
+    <!-- ============================================
+       1. INTERACTIVE LEATHER PASSPORT COVER OVERLAY
+  ============================================ -->
+    <div
+      id="passport-cover-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Open Aarav and Meera Wedding Passport"
+    >
+      <div
+        class="leather-cover w-full max-w-[380px] rounded-r-3xl rounded-l-lg p-7 sm:p-9 text-center relative border-l-[6px] border-gold-400/50"
+      >
+        <!-- Subtle Passport Corner Frame -->
+        <div
+          class="border border-gold-400/35 rounded-xl p-5 sm:p-6 flex flex-col items-center"
+        >
+          <p
+            class="font-cinzel text-[10px] tracking-[0.35em] text-gold-200/80 uppercase mb-4"
+          >
+            Republic of Love
+          </p>
+
+          <!-- Embossed Gold Emblem -->
+          <div
+            class="w-20 h-20 rounded-full border-2 border-gold-300/75 flex items-center justify-center mb-5 bg-gold-400/10 shadow-[0_0_25px_rgba(212,175,55,0.22)]"
+          >
+            <svg
+              class="w-11 h-11 text-gold-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+              <path d="M2.5 12h19" />
+              <path d="M12 2.5v19" />
+            </svg>
+          </div>
+
+          <h1
+            class="font-cinzel text-2xl sm:text-[26px] font-bold tracking-[0.16em] text-gold-foil leading-snug"
+          >
+            PASSPORT<br />TO FOREVER
+          </h1>
+
+          <div class="w-16 h-px bg-gold-400/50 my-4"></div>
+
+          <p class="font-serif italic text-xl text-gold-100 mb-1">
+            Aarav &amp; Meera
+          </p>
+          <p
+            class="font-mono text-[10px] tracking-[0.25em] text-gold-200/65 uppercase mb-6"
+          >
+            14 Feb 2027 &bull; Udaipur
+          </p>
+
+          <!-- Biometric Passport Chip Icon -->
+          <div
+            class="w-10 h-7 rounded border border-gold-300/70 flex items-center justify-center mb-6 opacity-80"
+          >
+            <div class="w-4 h-3 rounded-full border border-gold-300/70"></div>
+          </div>
+
+          <!-- Glowing Open Button -->
+          <button
+            id="open-passport-btn"
+            type="button"
+            class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 text-navy-950 font-cinzel font-bold text-xs tracking-[0.22em] uppercase shadow-[0_0_26px_rgba(212,175,55,0.45)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
+          >
+            Open Passport
+          </button>
+        </div>
+        <p
+          class="text-[10px] font-mono tracking-[0.2em] text-gold-200/45 uppercase mt-4"
+        >
+          Tap to enter &bull; AM-2027-UDR
+        </p>
+      </div>
+    </div>
+
+    <!-- Top-Right Subtle Sound Toggle (Fixed) -->
+    <button
+      id="sound-toggle-btn"
+      type="button"
+      aria-label="Toggle Sound Effect"
+      class="fixed top-4 right-4 z-50 w-10 h-10 rounded-full bg-navy-900/90 border border-gold-400/50 text-gold-200 flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer"
+      title="Toggle Chime Sound"
+    >
+      <span id="sound-icon" class="text-base">🔊</span>
+    </button>
+
+    <!-- ============================================
+       MAIN PASSPORT BOOKLET CONTAINER
+  ============================================ -->
+    <main
+      class="max-w-lg mx-auto rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.7)] border border-gold-400/45 passport-page"
+    >
+      <!-- Top Strip Header -->
+      <div
+        class="bg-navy-900 text-gold-200 px-5 py-3 flex items-center justify-between border-b border-gold-400/40"
+      >
+        <div class="flex items-center gap-2">
+          <span class="font-cinzel text-xs font-bold tracking-[0.2em]"
+            >A &amp; M</span
+          >
+          <span class="text-gold-400/40">|</span>
+          <span class="font-mono text-[10px] tracking-widest text-gold-100/70"
+            >IND &rarr; UDR</span
+          >
+        </div>
+        <span
+          class="font-mono text-[10px] tracking-widest uppercase text-gold-300"
+          >No. AM140227</span
+        >
+      </div>
+
+      <!-- ============================================
+         2. COUPLE VISA STAMP PAGE (INSIDE PAGE 1)
+    ============================================ -->
+      <section
+        class="p-6 sm:p-8 border-b-2 border-dashed border-gold-400/35 relative"
+      >
+        <div class="text-center mb-5">
+          <p
+            class="font-mono text-[10px] tracking-[0.28em] uppercase text-navy-700/70"
+          >
+            Official Wedding Visa
+          </p>
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-ink mt-1">
+            Aarav
+            <span class="font-serif italic text-gold-500 font-normal"
+              >Weds</span
+            >
+            Meera
+          </h2>
+        </div>
+
+        <!-- Bio-Data Card -->
+        <div
+          class="bg-white/80 rounded-2xl border border-gold-400/40 p-4 shadow-sm relative overflow-hidden"
+        >
+          <div
+            class="flex flex-col sm:flex-row gap-4 items-center sm:items-start"
+          >
+            <!-- Couple Portrait -->
+            <div
+              class="w-32 h-40 rounded-xl overflow-hidden border-2 border-gold-400/55 shrink-0 shadow-md"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/320x400/0C152B/F3D97E?text=Aarav+%26+Meera';
+                "
+                alt="Aarav and Meera Couple Portrait"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Passport Details -->
+            <div
+              class="flex-1 w-full space-y-2 text-left font-mono text-[11px] sm:text-xs text-ink"
+            >
+              <div class="grid grid-cols-2 gap-2 border-b border-ink/10 pb-1.5">
+                <div>
+                  <span class="block text-[9px] uppercase text-ink/50"
+                    >Type</span
+                  >
+                  <strong class="font-bold">W (Wedding)</strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase text-ink/50"
+                    >Passport No.</span
+                  >
+                  <strong class="font-bold">AM-1402-27</strong>
+                </div>
+              </div>
+              <div class="border-b border-ink/10 pb-1.5">
+                <span class="block text-[9px] uppercase text-ink/50"
+                  >Destination</span
+                >
+                <strong class="font-bold text-navy-800"
+                  >Udaipur, Rajasthan</strong
+                >
+              </div>
+              <div class="grid grid-cols-2 gap-2 border-b border-ink/10 pb-1.5">
+                <div>
+                  <span class="block text-[9px] uppercase text-ink/50"
+                    >Date of Issue</span
+                  >
+                  <strong>Today</strong>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase text-ink/50"
+                    >Departure</span
+                  >
+                  <strong>14 Feb 2027</strong>
+                </div>
+              </div>
+              <div>
+                <span class="block text-[9px] uppercase text-ink/50"
+                  >Venue</span
+                >
+                <strong class="text-[11px]"
+                  >Taj Lake Palace &amp; Fateh Sagar Lawn</strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Vintage Visa Stamp -->
+          <div
+            class="visa-stamp absolute -bottom-3 -right-2 sm:bottom-2 sm:right-2 w-24 h-24 rounded-full flex flex-col items-center justify-center text-center bg-white/75 backdrop-blur-[1px] pointer-events-none"
+          >
+            <span
+              class="font-mono text-[7px] font-bold tracking-widest uppercase"
+              >14 FEB 2027</span
+            >
+            <span
+              class="font-cinzel text-[9px] font-extrabold leading-tight tracking-wider my-0.5"
+              >APPROVED<br />FOR<br />FOREVER</span
+            >
+            <span
+              class="font-mono text-[7px] font-bold tracking-widest uppercase"
+              >★ UDAIPUR ★</span
+            >
+          </div>
+        </div>
+
+        <!-- Live Countdown: TIME TO BOARDING -->
+        <div
+          class="mt-6 bg-navy-900 rounded-2xl p-4 text-center border border-gold-400/40 shadow-md"
+        >
+          <p
+            class="font-mono text-[10px] tracking-[0.28em] text-gold-200 uppercase mb-3"
+          >
+            ✈ Time to Boarding
+          </p>
+          <div class="grid grid-cols-4 gap-2 font-mono text-gold-100">
+            <div
+              class="bg-navy-800 rounded-xl py-2.5 border border-gold-400/25"
+            >
+              <span
+                id="cd-days"
+                class="block text-xl sm:text-2xl font-bold text-gold-300"
+                >00</span
+              >
+              <span class="text-[9px] uppercase text-gold-100/60">Days</span>
+            </div>
+            <div
+              class="bg-navy-800 rounded-xl py-2.5 border border-gold-400/25"
+            >
+              <span
+                id="cd-hours"
+                class="block text-xl sm:text-2xl font-bold text-gold-300"
+                >00</span
+              >
+              <span class="text-[9px] uppercase text-gold-100/60">Hrs</span>
+            </div>
+            <div
+              class="bg-navy-800 rounded-xl py-2.5 border border-gold-400/25"
+            >
+              <span
+                id="cd-mins"
+                class="block text-xl sm:text-2xl font-bold text-gold-300"
+                >00</span
+              >
+              <span class="text-[9px] uppercase text-gold-100/60">Min</span>
+            </div>
+            <div
+              class="bg-navy-800 rounded-xl py-2.5 border border-gold-400/25"
+            >
+              <span
+                id="cd-secs"
+                class="block text-xl sm:text-2xl font-bold text-gold-300"
+                >00</span
+              >
+              <span class="text-[9px] uppercase text-gold-100/60">Sec</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         3. EVENT BOARDING PASSES / FLIGHT TICKETS
+    ============================================ -->
+      <section class="p-6 sm:p-8 border-b-2 border-dashed border-gold-400/35">
+        <div class="text-center mb-6">
+          <p
+            class="font-mono text-[10px] tracking-[0.26em] uppercase text-navy-700/70"
+          >
+            Itinerary &amp; Schedules
+          </p>
+          <h2 class="font-cinzel text-2xl font-bold text-ink mt-1">
+            Boarding Passes
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Ticket 1: Haldi -->
+          <article
+            class="bg-white rounded-2xl border border-gold-400/45 shadow-md overflow-hidden"
+          >
+            <div
+              class="bg-amber-500 text-navy-950 px-4 py-2.5 flex items-center justify-between"
+            >
+              <span class="font-cinzel text-xs font-bold tracking-wider"
+                >🌼 HALDI &amp; POOLSIDE BRUNCH</span
+              >
+              <span class="font-mono text-[11px] font-bold">AM-101</span>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between font-mono mb-3">
+                <div>
+                  <span class="block text-[9px] text-ink/50">FROM</span>
+                  <strong class="text-lg font-bold text-ink">HOME</strong>
+                </div>
+                <div class="flex-1 px-3 flex items-center gap-1 text-gold-500">
+                  <span class="h-px flex-1 bg-gold-400/60"></span>
+                  <span>✈</span>
+                  <span class="h-px flex-1 bg-gold-400/60"></span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[9px] text-ink/50">TO</span>
+                  <strong class="text-lg font-bold text-ink">UDR</strong>
+                </div>
+              </div>
+              <div
+                class="grid grid-cols-3 gap-2 text-[11px] font-mono bg-parchment rounded-xl p-2.5"
+              >
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Date</span
+                  >
+                  <strong>13 Feb</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Boarding</span
+                  >
+                  <strong>10:30 AM</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Dress Code</span
+                  >
+                  <strong>Yellow/Floral</strong>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ticket-perforation px-4 py-3 bg-white flex items-center justify-between gap-3"
+            >
+              <div class="barcode-strip flex-1 rounded-sm"></div>
+              <span class="font-mono text-[9px] text-ink/60 uppercase shrink-0"
+                >Gate 01<br />Fateh Sagar</span
+              >
+            </div>
+          </article>
+
+          <!-- Ticket 2: Sangeet -->
+          <article
+            class="bg-white rounded-2xl border border-gold-400/45 shadow-md overflow-hidden"
+          >
+            <div
+              class="bg-navy-800 text-gold-200 px-4 py-2.5 flex items-center justify-between"
+            >
+              <span class="font-cinzel text-xs font-bold tracking-wider"
+                >✨ SANGEET &amp; COCKTAIL NIGHT</span
+              >
+              <span class="font-mono text-[11px] font-bold">AM-102</span>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between font-mono mb-3">
+                <div>
+                  <span class="block text-[9px] text-ink/50">FROM</span>
+                  <strong class="text-lg font-bold text-ink">HALDI</strong>
+                </div>
+                <div class="flex-1 px-3 flex items-center gap-1 text-gold-500">
+                  <span class="h-px flex-1 bg-gold-400/60"></span>
+                  <span>✈</span>
+                  <span class="h-px flex-1 bg-gold-400/60"></span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[9px] text-ink/50">TO</span>
+                  <strong class="text-lg font-bold text-ink">PARTY</strong>
+                </div>
+              </div>
+              <div
+                class="grid grid-cols-3 gap-2 text-[11px] font-mono bg-parchment rounded-xl p-2.5"
+              >
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Date</span
+                  >
+                  <strong>13 Feb</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Boarding</span
+                  >
+                  <strong>07:00 PM</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Dress Code</span
+                  >
+                  <strong>Royal Glam</strong>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ticket-perforation px-4 py-3 bg-white flex items-center justify-between gap-3"
+            >
+              <div class="barcode-strip flex-1 rounded-sm"></div>
+              <span class="font-mono text-[9px] text-ink/60 uppercase shrink-0"
+                >Gate 02<br />Grand Ballroom</span
+              >
+            </div>
+          </article>
+
+          <!-- Ticket 3: Wedding -->
+          <article
+            class="bg-white rounded-2xl border-2 border-gold-400 shadow-lg overflow-hidden"
+          >
+            <div
+              class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-gold-200 px-4 py-2.5 flex items-center justify-between border-b border-gold-400/40"
+            >
+              <span class="font-cinzel text-xs font-bold tracking-wider"
+                >💍 THE GRAND WEDDING</span
+              >
+              <span class="font-mono text-[11px] font-bold text-gold-300"
+                >AM-103</span
+              >
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between font-mono mb-3">
+                <div>
+                  <span class="block text-[9px] text-ink/50">FROM</span>
+                  <strong class="text-lg font-bold text-ink">MISS</strong>
+                </div>
+                <div class="flex-1 px-3 flex items-center gap-1 text-stampRed">
+                  <span class="h-px flex-1 bg-stampRed/50"></span>
+                  <span>❤</span>
+                  <span class="h-px flex-1 bg-stampRed/50"></span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[9px] text-ink/50">TO</span>
+                  <strong class="text-lg font-bold text-ink">FOREVER</strong>
+                </div>
+              </div>
+              <div
+                class="grid grid-cols-3 gap-2 text-[11px] font-mono bg-parchment rounded-xl p-2.5"
+              >
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Date</span
+                  >
+                  <strong>14 Feb</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Boarding</span
+                  >
+                  <strong>06:00 PM</strong>
+                </div>
+                <div>
+                  <span class="block text-[8px] text-ink/50 uppercase"
+                    >Dress Code</span
+                  >
+                  <strong>Traditional</strong>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ticket-perforation px-4 py-3 bg-white flex items-center justify-between gap-3"
+            >
+              <div class="barcode-strip flex-1 rounded-sm"></div>
+              <span class="font-mono text-[9px] text-ink/60 uppercase shrink-0"
+                >VIP Gate<br />Taj Lake Palace</span
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. VENUE MAP SECTION (Small Map + "View on Map")
+    ============================================ -->
+      <section class="p-6 sm:p-8 border-b-2 border-dashed border-gold-400/35">
+        <div class="text-center mb-5">
+          <p
+            class="font-mono text-[10px] tracking-[0.26em] uppercase text-navy-700/70"
+          >
+            Destination Coordinates
+          </p>
+          <h2 class="font-cinzel text-2xl font-bold text-ink mt-1">
+            Venue Map
+          </h2>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl border border-gold-400/45 p-4 shadow-md"
+        >
+          <div class="text-center mb-3">
+            <p class="font-serif text-lg font-bold text-navy-900">
+              Taj Lake Palace &amp; Fateh Sagar Lawn
+            </p>
+            <p class="text-xs text-ink/65 mt-0.5">
+              Pichola, Udaipur, Rajasthan 313001
+            </p>
+          </div>
+
+          <!-- Small Interactive Embedded Google Map -->
+          <div
+            class="w-full h-48 rounded-xl overflow-hidden border border-gold-400/35 mb-4 bg-parchmentDark"
+          >
+            <iframe
+              title="Taj Lake Palace Udaipur Map"
+              src="https://maps.google.com/maps?q=Taj%20Lake%20Palace%20Udaipur%20Rajasthan&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <!-- Prominent "View on Map" Button Directly Below Small Map -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Taj+Lake+Palace+Udaipur+Rajasthan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-200 font-cinzel font-bold text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2 shadow-md transition-all"
+          >
+            <svg
+              class="w-4 h-4 text-gold-300"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+            View on Map
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. INTERACTIVE "CHECK-IN NOW" RSVP FORM
+    ============================================ -->
+      <section class="p-6 sm:p-8 border-b border-gold-400/35">
+        <div class="text-center mb-5">
+          <p
+            class="font-mono text-[10px] tracking-[0.26em] uppercase text-navy-700/70"
+          >
+            Passenger Confirmation
+          </p>
+          <h2 class="font-cinzel text-2xl font-bold text-ink mt-1">
+            Check-In Now
+          </h2>
+        </div>
+
+        <form
+          id="checkin-form"
+          class="bg-white rounded-2xl border border-gold-400/45 p-5 shadow-md space-y-4"
+        >
+          <div>
+            <label
+              for="passenger-name"
+              class="block font-mono text-[10px] uppercase tracking-wider text-ink/65 mb-1.5"
+              >Passenger Name *</label
+            >
+            <input
+              id="passenger-name"
+              type="text"
+              required
+              placeholder="e.g. Rohan &amp; Priya Sharma"
+              class="w-full rounded-xl bg-parchment border border-gold-400/35 px-4 py-2.5 text-sm text-ink placeholder-ink/35 focus:outline-none focus:border-navy-800"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                for="attendance"
+                class="block font-mono text-[10px] uppercase tracking-wider text-ink/65 mb-1.5"
+                >Status</label
+              >
+              <select
+                id="attendance"
+                class="w-full rounded-xl bg-parchment border border-gold-400/35 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-navy-800"
+              >
+                <option value="Will Attend">Will Attend</option>
+                <option value="Can't Make It">Can't Make It</option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="guest-count"
+                class="block font-mono text-[10px] uppercase tracking-wider text-ink/65 mb-1.5"
+                >Passengers</label
+              >
+              <input
+                id="guest-count"
+                type="number"
+                min="1"
+                max="15"
+                value="2"
+                class="w-full rounded-xl bg-parchment border border-gold-400/35 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-navy-800"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="wishes"
+              class="block font-mono text-[10px] uppercase tracking-wider text-ink/65 mb-1.5"
+              >Seat Preference / Wishes for Couple</label
+            >
+            <textarea
+              id="wishes"
+              rows="2"
+              placeholder="Window seat to the dance floor &amp; lifetime of happiness!"
+              class="w-full rounded-xl bg-parchment border border-gold-400/35 px-4 py-2.5 text-sm text-ink placeholder-ink/35 focus:outline-none focus:border-navy-800 resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 text-navy-950 font-cinzel font-bold text-xs tracking-[0.2em] uppercase shadow-md hover:opacity-95 transition cursor-pointer"
+          >
+            Confirm Check-In
+          </button>
+
+          <!-- Instant Confirmation Banner -->
+          <div
+            id="checkin-confirmed"
+            class="hidden rounded-xl bg-emerald-50 border border-emerald-400/60 p-3.5 text-center"
+          >
+            <p class="font-mono text-xs font-bold text-emerald-800">
+              ✅ BOARDING PASS CONFIRMED
+            </p>
+            <p id="checkin-msg" class="text-[11px] text-emerald-700 mt-1"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============================================
+         6. CLEAN MINIMAL FOOTER
+    ============================================ -->
+      <footer class="bg-navy-900 text-center px-6 py-6 text-gold-100/80">
+        <button
+          id="close-passport-btn"
+          type="button"
+          class="mb-4 px-5 py-2 rounded-full border border-gold-400/40 text-gold-200 font-mono text-[10px] tracking-[0.2em] uppercase hover:bg-gold-400/15 transition cursor-pointer"
+        >
+          ↻ Close Passport
+        </button>
+        <p class="text-xs">
+          Crafted with <span class="text-rose-400">♥</span> by
+          <strong class="text-gold-200">Live Invitation</strong> (<a
+            href="https://liveinvitation.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-gold-400/50 hover:text-gold-200"
+            >liveinvitation.in</a
+          >)
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const coverOverlay = document.getElementById("passport-cover-overlay");
+        const openBtn = document.getElementById("open-passport-btn");
+        const closeBtn = document.getElementById("close-passport-btn");
+        const soundBtn = document.getElementById("sound-toggle-btn");
+        const soundIcon = document.getElementById("sound-icon");
+        let soundEnabled = true;
+
+        // Subtle Web Audio Welcome Chime (no external audio URLs)
+        function playChime() {
+          if (!soundEnabled) return;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            [523.25, 659.25, 783.99].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+              gain.gain.setValueAtTime(0.0001, ctx.currentTime + idx * 0.12);
+              gain.gain.exponentialRampToValueAtTime(
+                0.04,
+                ctx.currentTime + idx * 0.12 + 0.04,
+              );
+              gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                ctx.currentTime + idx * 0.12 + 1.1,
+              );
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(ctx.currentTime + idx * 0.12);
+              osc.stop(ctx.currentTime + idx * 0.12 + 1.2);
+            });
+          } catch (err) {
+            // Ignore autoplay restriction silently
+          }
+        }
+
+        openBtn.addEventListener("click", () => {
+          playChime();
+          coverOverlay.classList.add("is-open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        closeBtn.addEventListener("click", () => {
+          coverOverlay.classList.remove("is-open");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+
+        soundBtn.addEventListener("click", () => {
+          soundEnabled = !soundEnabled;
+          soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+        });
+
+        // Live Countdown Timer to 14 Feb 2027, 18:00 IST
+        const weddingTime = new Date("2027-02-14T18:00:00+05:30").getTime();
+        const elDays = document.getElementById("cd-days");
+        const elHours = document.getElementById("cd-hours");
+        const elMins = document.getElementById("cd-mins");
+        const elSecs = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+          const diff = Math.max(0, weddingTime - Date.now());
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / (1000 * 60)) % 60);
+          const secs = Math.floor((diff / 1000) % 60);
+          elDays.textContent = String(days).padStart(2, "0");
+          elHours.textContent = String(hours).padStart(2, "0");
+          elMins.textContent = String(mins).padStart(2, "0");
+          elSecs.textContent = String(secs).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Interactive "Check-In Now" RSVP Form
+        const form = document.getElementById("checkin-form");
+        const confirmedBox = document.getElementById("checkin-confirmed");
+        const confirmedMsg = document.getElementById("checkin-msg");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("passenger-name").value.trim() || "Guest";
+          const status = document.getElementById("attendance").value;
+          const count = document.getElementById("guest-count").value;
+
+          confirmedMsg.textContent =
+            status === "Will Attend"
+              ? `See you in Udaipur, ${name}! Seat reserved for ${count} passenger(s).`
+              : `Thank you, ${name}! Your warm wishes have been stamped in our passport.`;
+
+          confirmedBox.classList.remove("hidden");
+          form.reset();
+        });
+      })();
+    </script>
+  </body>
+</html>

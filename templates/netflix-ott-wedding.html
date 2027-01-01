@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Style Wedding Invitation | Live Invitation</title>
+    <meta
+      name="description"
+      content="Two families, three unforgettable nights, and one forever story. Stream the wedding invitation of Rohan & Kareena live from Udaipur."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Bebas Neue & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ott: {
+                bg: "#141414",
+                deep: "#0B0B0B",
+                card: "#1C1C1C",
+                cardHover: "#262626",
+                red: "#E50914",
+                redHover: "#C10710",
+                silver: "#B3B3B3",
+              },
+            },
+            fontFamily: {
+              display: ['"Bebas Neue"', "Impact", "sans-serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #141414;
+        color: #ffffff;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Cinematic Billboard Vignette */
+      .hero-vignette {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(11, 11, 11, 0.96) 0%,
+            rgba(11, 11, 11, 0.72) 45%,
+            rgba(11, 11, 11, 0.28) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(11, 11, 11, 0.65) 0%,
+            rgba(11, 11, 11, 0.05) 35%,
+            rgba(20, 20, 20, 0.92) 86%,
+            #141414 100%
+          );
+      }
+
+      /* Subtle Hero Zoom Motion */
+      @keyframes slowZoom {
+        0% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1.06);
+        }
+      }
+      .hero-bg-img {
+        animation: slowZoom 18s ease-in-out infinite alternate;
+      }
+
+      /* Episode Card Play Overlay */
+      .episode-card:hover .play-overlay {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .episode-card:hover .episode-thumb {
+        transform: scale(1.06);
+      }
+
+      /* Sound Pulse Indicator */
+      @keyframes eqPulse {
+        0%,
+        100% {
+          height: 6px;
+        }
+        50% {
+          height: 14px;
+        }
+      }
+      .eq-bar {
+        width: 2.5px;
+        border-radius: 2px;
+        background-color: #e50914;
+      }
+      .playing .eq-bar-1 {
+        animation: eqPulse 0.8s ease-in-out infinite;
+      }
+      .playing .eq-bar-2 {
+        animation: eqPulse 0.8s ease-in-out 0.2s infinite;
+      }
+      .playing .eq-bar-3 {
+        animation: eqPulse 0.8s ease-in-out 0.4s infinite;
+      }
+
+      /* Intro Profile Selection Overlay */
+      #profile-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: radial-gradient(
+          circle at 50% 25%,
+          #1f1f1f 0%,
+          #141414 48%,
+          #000000 100%
+        );
+        transition:
+          opacity 0.65s ease,
+          visibility 0.65s ease,
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #profile-intro.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: scale(1.04);
+      }
+      .profile-card:hover .profile-avatar {
+        border-color: #ffffff;
+        transform: scale(1.06);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      }
+      .profile-card:hover .profile-name {
+        color: #ffffff;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0b0b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3a3a3a;
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e50914;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-ott-bg text-white antialiased selection:bg-ott-red selection:text-white"
+  >
+    <!-- ============================================
+       0. INTERACTIVE "WHO'S WATCHING?" INTRO SCREEN
+  ============================================ -->
+    <div
+      id="profile-intro"
+      class="flex flex-col items-center justify-center px-6 py-10 text-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Select your guest profile"
+    >
+      <!-- Bold Red Logo -->
+      <div class="mb-10 sm:mb-12">
+        <h2
+          class="font-display text-4xl sm:text-6xl tracking-[0.14em] text-ott-red drop-shadow-[0_0_24px_rgba(229,9,20,0.55)] leading-none"
+        >
+          R &amp; K
+        </h2>
+        <p
+          class="text-[10px] sm:text-xs font-bold tracking-[0.38em] uppercase text-white/60 mt-2"
+        >
+          Wedding Edition
+        </p>
+      </div>
+
+      <h1
+        class="text-2xl sm:text-4xl font-semibold tracking-tight text-white mb-8 sm:mb-10"
+      >
+        Who's Watching?
+      </h1>
+
+      <!-- 3 Clickable Guest Profiles -->
+      <div
+        class="grid grid-cols-3 gap-4 sm:gap-8 max-w-xl w-full justify-items-center"
+      >
+        <!-- Profile 1: Bride's Side -->
+        <button
+          type="button"
+          data-profile="Bride's Side"
+          class="profile-card flex flex-col items-center gap-3 group cursor-pointer focus:outline-none"
+        >
+          <div
+            class="profile-avatar w-24 h-24 sm:w-32 sm:h-32 rounded-xl border-2 border-transparent bg-gradient-to-br from-rose-400 via-pink-500 to-amber-300 flex items-center justify-center transition-all duration-300 shadow-xl"
+          >
+            <svg
+              class="w-11 h-11 sm:w-14 sm:h-14 text-white drop-shadow"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              />
+            </svg>
+          </div>
+          <span
+            class="profile-name text-xs sm:text-sm font-medium text-ott-silver transition-colors"
+            >Bride's Side</span
+          >
+        </button>
+
+        <!-- Profile 2: Groom's Side -->
+        <button
+          type="button"
+          data-profile="Groom's Side"
+          class="profile-card flex flex-col items-center gap-3 group cursor-pointer focus:outline-none"
+        >
+          <div
+            class="profile-avatar w-24 h-24 sm:w-32 sm:h-32 rounded-xl border-2 border-transparent bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center transition-all duration-300 shadow-xl"
+          >
+            <svg
+              class="w-11 h-11 sm:w-14 sm:h-14 text-white drop-shadow"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+              />
+            </svg>
+          </div>
+          <span
+            class="profile-name text-xs sm:text-sm font-medium text-ott-silver transition-colors"
+            >Groom's Side</span
+          >
+        </button>
+
+        <!-- Profile 3: Special Guest -->
+        <button
+          type="button"
+          data-profile="Special Guest"
+          class="profile-card flex flex-col items-center gap-3 group cursor-pointer focus:outline-none"
+        >
+          <div
+            class="profile-avatar w-24 h-24 sm:w-32 sm:h-32 rounded-xl border-2 border-transparent bg-gradient-to-br from-ott-red via-[#9B060E] to-[#1A1A1A] flex items-center justify-center transition-all duration-300 shadow-xl"
+          >
+            <svg
+              class="w-11 h-11 sm:w-14 sm:h-14 text-white drop-shadow"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+              />
+            </svg>
+          </div>
+          <span
+            class="profile-name text-xs sm:text-sm font-medium text-ott-silver transition-colors"
+            >Special Guest</span
+          >
+        </button>
+      </div>
+
+      <p class="text-[11px] tracking-[0.2em] uppercase text-white/40 mt-10">
+        Tap a profile to start streaming
+      </p>
+    </div>
+
+    <!-- Subtle Welcome Toast -->
+    <div
+      id="welcome-toast"
+      class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-6 opacity-0 pointer-events-none z-[110] px-5 py-2.5 rounded-full bg-black/85 border border-white/20 backdrop-blur-md text-xs sm:text-sm font-semibold text-white shadow-2xl flex items-center gap-2 transition-all duration-300"
+    >
+      <span class="w-2 h-2 rounded-full bg-ott-red"></span>
+      <span id="welcome-toast-text">Welcome!</span>
+    </div>
+
+    <!-- ============================================
+       1. GLASSMORPHIC STICKY TOP OTT NAVBAR
+  ============================================ -->
+    <header
+      id="ott-navbar"
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-gradient-to-b from-black/90 via-black/60 to-transparent backdrop-blur-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4"
+      >
+        <!-- Brand Badge -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <span
+            class="font-display text-3xl sm:text-4xl text-ott-red tracking-wider leading-none"
+            >L</span
+          >
+          <div class="leading-none">
+            <span
+              class="block text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-white"
+              >Live Invitation</span
+            >
+            <span
+              class="block text-[9px] font-bold tracking-[0.26em] uppercase text-ott-red mt-0.5"
+              >Originals</span
+            >
+          </div>
+        </a>
+
+        <!-- Quick Nav Links -->
+        <nav
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-white/80"
+        >
+          <a href="#episodes" class="hover:text-white transition-colors"
+            >Episodes</a
+          >
+          <a href="#cast" class="hover:text-white transition-colors">Cast</a>
+          <a href="#venue" class="hover:text-white transition-colors">Venue</a>
+          <a href="#rsvp" class="hover:text-white transition-colors">RSVP</a>
+        </nav>
+
+        <!-- Right Navbar Controls -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="switch-profile-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wide transition cursor-pointer"
+            title="Switch Guest Profile"
+          >
+            <span class="hidden sm:inline">Switch Profile</span>
+            <span class="sm:hidden">Profile</span>
+          </button>
+
+          <!-- Music Toggle Button -->
+          <button
+            id="music-toggle"
+            type="button"
+            aria-label="Toggle Background Music"
+            class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold tracking-wide transition cursor-pointer"
+          >
+            <span id="eq-indicator" class="flex items-end gap-[2px] h-4">
+              <span class="eq-bar eq-bar-1 h-1.5"></span>
+              <span class="eq-bar eq-bar-2 h-2.5"></span>
+              <span class="eq-bar eq-bar-3 h-1.5"></span>
+            </span>
+            <span id="music-label" class="hidden sm:inline">Sound Off</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============================================
+         2. HERO BILLBOARD SECTION
+    ============================================ -->
+      <section
+        class="relative min-h-[92vh] sm:min-h-[95vh] flex items-end pb-14 sm:pb-20 pt-28 overflow-hidden bg-ott-deep"
+      >
+        <!-- Background Couple Image -->
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
+          onerror="
+            this.onerror = null;
+            this.src =
+              'https://placehold.co/1600x900/0B0B0B/E50914?text=Rohan+Weds+Kareena';
+          "
+          alt="Rohan and Kareena Wedding Billboard"
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center opacity-75"
+        />
+        <!-- Vignette Overlay -->
+        <div class="hero-vignette absolute inset-0"></div>
+
+        <!-- Billboard Content -->
+        <div
+          class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full"
+        >
+          <div class="max-w-2xl">
+            <!-- Series Badge -->
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span
+                class="font-display text-2xl sm:text-3xl text-ott-red leading-none"
+                >N</span
+              >
+              <span
+                class="text-[11px] sm:text-xs font-bold tracking-[0.32em] uppercase text-white/90"
+              >
+                Series &bull; Wedding Special
+              </span>
+            </div>
+
+            <!-- Huge Bold Cinematic Title -->
+            <h1
+              class="font-display text-5xl sm:text-7xl lg:text-8xl tracking-wide leading-[0.95] text-white drop-shadow-2xl mb-4"
+            >
+              Rohan Weds Kareena
+            </h1>
+
+            <!-- Metadata Row -->
+            <div
+              class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-semibold text-ott-silver mb-5"
+            >
+              <span class="text-[#46D369] font-bold">99% Match</span>
+              <span>2027</span>
+              <span
+                class="px-1.5 py-0.5 rounded border border-white/35 text-[10px] text-white uppercase"
+                >U/A</span
+              >
+              <span>3 Episodes</span>
+              <span
+                class="px-1.5 py-0.5 rounded border border-white/35 text-[10px] text-white uppercase"
+                >4K Ultra HD</span
+              >
+              <span>Royal Edition</span>
+            </div>
+
+            <!-- Short Cinematic Synopsis -->
+            <p
+              class="text-sm sm:text-lg text-white/85 leading-relaxed mb-6 max-w-xl"
+            >
+              Two families, three unforgettable nights, and one forever story.
+              Join us live in Udaipur as Rohan &amp; Kareena tie the knot.
+            </p>
+
+            <!-- Live Release Countdown Pill -->
+            <div
+              class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-black/65 border border-white/15 backdrop-blur-md mb-7"
+            >
+              <span
+                class="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-ott-red flex items-center gap-1.5"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-ott-red animate-pulse"
+                ></span>
+                Premieres in:
+              </span>
+              <div
+                class="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-white"
+              >
+                <span
+                  ><strong id="cd-days">00</strong
+                  ><span class="text-ott-silver font-normal text-[10px] ml-0.5"
+                    >d</span
+                  ></span
+                >
+                <span class="text-white/30">&bull;</span>
+                <span
+                  ><strong id="cd-hours">00</strong
+                  ><span class="text-ott-silver font-normal text-[10px] ml-0.5"
+                    >h</span
+                  ></span
+                >
+                <span class="text-white/30">&bull;</span>
+                <span
+                  ><strong id="cd-mins">00</strong
+                  ><span class="text-ott-silver font-normal text-[10px] ml-0.5"
+                    >m</span
+                  ></span
+                >
+                <span class="text-white/30">&bull;</span>
+                <span
+                  ><strong id="cd-secs">00</strong
+                  ><span class="text-ott-silver font-normal text-[10px] ml-0.5"
+                    >s</span
+                  ></span
+                >
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#episodes"
+                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-white hover:bg-white/85 text-black font-bold text-sm sm:text-base transition shadow-xl"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Play Invite</span>
+              </a>
+
+              <a
+                href="#rsvp"
+                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold text-sm sm:text-base transition border border-white/15"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+                <span>RSVP / My List</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         3. EPISODES SECTION (WEDDING EVENTS)
+    ============================================ -->
+      <section
+        id="episodes"
+        class="py-16 sm:py-20 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto"
+      >
+        <div
+          class="flex items-end justify-between gap-4 mb-8 border-b border-white/10 pb-4"
+        >
+          <div>
+            <p
+              class="text-xs font-bold tracking-[0.25em] uppercase text-ott-red mb-1"
+            >
+              Season 1
+            </p>
+            <h2
+              class="font-display text-3xl sm:text-5xl tracking-wide text-white"
+            >
+              Episodes
+            </h2>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-ott-silver"
+            >3 Events &bull; Udaipur</span
+          >
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Episode 1: Haldi -->
+          <article
+            class="episode-card bg-ott-card hover:bg-ott-cardHover rounded-xl overflow-hidden border border-white/10 hover:border-white/25 transition-all duration-300 hover:-translate-y-1 shadow-xl"
+          >
+            <div class="relative aspect-video overflow-hidden bg-ott-deep">
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/640x360/1C1C1C/FACC15?text=S1+E1+Haldi';
+                "
+                alt="The Haldi Chaos"
+                class="episode-thumb w-full h-full object-cover transition-transform duration-500"
+              />
+              <div
+                class="play-overlay absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 scale-95 transition-all duration-300"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center shadow-lg"
+                >
+                  <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold tracking-wider uppercase text-white"
+                >S1 E1</span
+              >
+              <span
+                class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[10px] font-semibold text-white/90"
+                >10:00 AM</span
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white leading-snug">
+                  The Haldi Chaos
+                </h3>
+                <span class="text-xs font-semibold text-ott-red shrink-0"
+                  >14 Feb</span
+                >
+              </div>
+              <p class="text-xs text-ott-silver leading-relaxed mb-4">
+                Marigolds, sunshine, music, and splashes of turmeric! Kick off
+                the celebrations poolside with endless laughter.
+              </p>
+              <div
+                class="space-y-1.5 pt-3 border-t border-white/10 text-xs text-white/80"
+              >
+                <p>
+                  <strong class="text-ott-silver font-medium">Venue:</strong>
+                  Poolside Lawn
+                </p>
+                <p>
+                  <strong class="text-ott-silver font-medium"
+                    >Dress Code:</strong
+                  >
+                  <span class="text-amber-300 font-semibold"
+                    >Sunlit Yellow</span
+                  >
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Episode 2: Sangeet -->
+          <article
+            class="episode-card bg-ott-card hover:bg-ott-cardHover rounded-xl overflow-hidden border border-white/10 hover:border-white/25 transition-all duration-300 hover:-translate-y-1 shadow-xl"
+          >
+            <div class="relative aspect-video overflow-hidden bg-ott-deep">
+              <img
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/640x360/1C1C1C/E50914?text=S1+E2+Sangeet';
+                "
+                alt="Sangeet Night"
+                class="episode-thumb w-full h-full object-cover transition-transform duration-500"
+              />
+              <div
+                class="play-overlay absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 scale-95 transition-all duration-300"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center shadow-lg"
+                >
+                  <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold tracking-wider uppercase text-white"
+                >S1 E2</span
+              >
+              <span
+                class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[10px] font-semibold text-white/90"
+                >7:30 PM</span
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white leading-snug">
+                  Sangeet Night
+                </h3>
+                <span class="text-xs font-semibold text-ott-red shrink-0"
+                  >14 Feb</span
+                >
+              </div>
+              <p class="text-xs text-ott-silver leading-relaxed mb-4">
+                Dazzling lights, blockbuster dance battles, live DJ beats, and a
+                night full of glamorous Bollywood energy.
+              </p>
+              <div
+                class="space-y-1.5 pt-3 border-t border-white/10 text-xs text-white/80"
+              >
+                <p>
+                  <strong class="text-ott-silver font-medium">Venue:</strong>
+                  Grand Ballroom
+                </p>
+                <p>
+                  <strong class="text-ott-silver font-medium"
+                    >Dress Code:</strong
+                  >
+                  <span class="text-pink-300 font-semibold"
+                    >Indo-Western Glam</span
+                  >
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Episode 3: Grand Finale -->
+          <article
+            class="episode-card bg-ott-card hover:bg-ott-cardHover rounded-xl overflow-hidden border border-ott-red/40 hover:border-ott-red transition-all duration-300 hover:-translate-y-1 shadow-xl"
+          >
+            <div class="relative aspect-video overflow-hidden bg-ott-deep">
+              <img
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/640x360/1C1C1C/FFFFFF?text=S1+E3+Finale';
+                "
+                alt="The Grand Finale Wedding and Reception"
+                class="episode-thumb w-full h-full object-cover transition-transform duration-500"
+              />
+              <div
+                class="play-overlay absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 scale-95 transition-all duration-300"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-ott-red text-white flex items-center justify-center shadow-lg"
+                >
+                  <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 rounded bg-ott-red text-[10px] font-bold tracking-wider uppercase text-white"
+                >S1 E3 &bull; Finale</span
+              >
+              <span
+                class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[10px] font-semibold text-white/90"
+                >6:00 PM</span
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white leading-snug">
+                  The Grand Finale
+                </h3>
+                <span class="text-xs font-semibold text-ott-red shrink-0"
+                  >15 Feb</span
+                >
+              </div>
+              <p class="text-xs text-ott-silver leading-relaxed mb-4">
+                The royal wedding pheras under the stars followed by a grand
+                gala reception celebrating our forever beginning.
+              </p>
+              <div
+                class="space-y-1.5 pt-3 border-t border-white/10 text-xs text-white/80"
+              >
+                <p>
+                  <strong class="text-ott-silver font-medium">Venue:</strong>
+                  Royal Courtyard
+                </p>
+                <p>
+                  <strong class="text-ott-silver font-medium"
+                    >Dress Code:</strong
+                  >
+                  <span class="text-amber-200 font-semibold">Royal Ethnic</span>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. CAST & CREW SECTION
+    ============================================ -->
+      <section
+        id="cast"
+        class="py-14 sm:py-18 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto border-t border-white/10"
+      >
+        <div class="mb-8">
+          <p
+            class="text-xs font-bold tracking-[0.25em] uppercase text-ott-red mb-1"
+          >
+            Starring
+          </p>
+          <h2
+            class="font-display text-3xl sm:text-5xl tracking-wide text-white"
+          >
+            Cast &amp; Crew
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Groom -->
+          <div
+            class="group bg-ott-card rounded-xl overflow-hidden border border-white/10 hover:border-ott-red/60 transition-all"
+          >
+            <div class="aspect-[4/5] overflow-hidden bg-ott-deep">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/400x500/1C1C1C/FFFFFF?text=Rohan';
+                "
+                alt="Rohan Verma"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                Rohan Verma
+              </h3>
+              <p class="text-xs text-ott-red font-semibold mt-0.5">The Groom</p>
+            </div>
+          </div>
+
+          <!-- Bride -->
+          <div
+            class="group bg-ott-card rounded-xl overflow-hidden border border-white/10 hover:border-ott-red/60 transition-all"
+          >
+            <div class="aspect-[4/5] overflow-hidden bg-ott-deep">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/400x500/1C1C1C/FFFFFF?text=Kareena';
+                "
+                alt="Kareena Sharma"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                Kareena Sharma
+              </h3>
+              <p class="text-xs text-ott-red font-semibold mt-0.5">The Bride</p>
+            </div>
+          </div>
+
+          <!-- Groom's Parents -->
+          <div
+            class="group bg-ott-card rounded-xl overflow-hidden border border-white/10 hover:border-white/30 transition-all"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-ott-deep flex items-center justify-center bg-gradient-to-br from-[#232323] to-[#111]"
+            >
+              <div class="text-center px-4">
+                <div
+                  class="w-16 h-16 mx-auto rounded-full bg-ott-red/15 border border-ott-red/40 flex items-center justify-center font-display text-2xl text-white mb-2"
+                >
+                  V
+                </div>
+                <p
+                  class="text-[11px] uppercase tracking-widest text-ott-silver"
+                >
+                  Executive Producers
+                </p>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                Mr. &amp; Mrs. Verma
+              </h3>
+              <p class="text-xs text-ott-silver font-medium mt-0.5">
+                Groom's Parents
+              </p>
+            </div>
+          </div>
+
+          <!-- Bride's Parents -->
+          <div
+            class="group bg-ott-card rounded-xl overflow-hidden border border-white/10 hover:border-white/30 transition-all"
+          >
+            <div
+              class="aspect-[4/5] overflow-hidden bg-ott-deep flex items-center justify-center bg-gradient-to-br from-[#232323] to-[#111]"
+            >
+              <div class="text-center px-4">
+                <div
+                  class="w-16 h-16 mx-auto rounded-full bg-ott-red/15 border border-ott-red/40 flex items-center justify-center font-display text-2xl text-white mb-2"
+                >
+                  S
+                </div>
+                <p
+                  class="text-[11px] uppercase tracking-widest text-ott-silver"
+                >
+                  Executive Producers
+                </p>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                Mr. &amp; Mrs. Sharma
+              </h3>
+              <p class="text-xs text-ott-silver font-medium mt-0.5">
+                Bride's Parents
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. LOCATION / FILMING SET (Small Map + "View on Map")
+    ============================================ -->
+      <section
+        id="venue"
+        class="py-16 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto border-t border-white/10"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <p
+              class="text-xs font-bold tracking-[0.25em] uppercase text-ott-red mb-1"
+            >
+              Filming Set
+            </p>
+            <h2
+              class="font-display text-3xl sm:text-5xl tracking-wide text-white mb-4"
+            >
+              The Venue
+            </h2>
+            <p class="text-lg sm:text-xl font-bold text-white mb-1">
+              The Oberoi Udaivilas
+            </p>
+            <p class="text-sm text-ott-silver leading-relaxed mb-5">
+              Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001
+            </p>
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-ott-card border border-white/10 text-xs text-white/85"
+            >
+              <span>📍</span>
+              <span
+                >On the banks of Lake Pichola &bull; Valet Parking
+                Available</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="bg-ott-card rounded-2xl border border-white/10 p-4 sm:p-5 shadow-2xl"
+          >
+            <!-- Small Interactive Embedded Google Map (~220px height) -->
+            <div
+              class="w-full h-[220px] rounded-xl overflow-hidden border border-white/10 mb-4 bg-ott-deep"
+            >
+              <iframe
+                title="The Oberoi Udaivilas Udaipur Map"
+                src="https://maps.google.com/maps?q=The%20Oberoi%20Udaivilas%20Udaipur%20Rajasthan&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <!-- Prominent "View on Map" Button Directly Below Small Map -->
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=The+Oberoi+Udaivilas+Udaipur+Rajasthan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-md bg-ott-red hover:bg-ott-redHover text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg transition"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              View on Map
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         6. MY LIST / CONFIRM ATTENDANCE (RSVP FORM)
+    ============================================ -->
+      <section
+        id="rsvp"
+        class="py-16 sm:py-20 px-4 sm:px-6 lg:px-10 max-w-3xl mx-auto border-t border-white/10"
+      >
+        <div class="text-center mb-8">
+          <p
+            class="text-xs font-bold tracking-[0.25em] uppercase text-ott-red mb-1"
+          >
+            My List
+          </p>
+          <h2
+            class="font-display text-4xl sm:text-5xl tracking-wide text-white mb-2"
+          >
+            Confirm Attendance
+          </h2>
+          <p class="text-sm text-ott-silver">
+            Add yourself to our guest list so we can reserve the best seats for
+            you.
+          </p>
+        </div>
+
+        <form
+          id="rsvp-form"
+          class="bg-ott-card rounded-2xl border border-white/10 p-6 sm:p-8 shadow-2xl space-y-5"
+        >
+          <div>
+            <label
+              for="rsvp-name"
+              class="block text-xs font-semibold uppercase tracking-wider text-ott-silver mb-2"
+              >Full Name *</label
+            >
+            <input
+              id="rsvp-name"
+              type="text"
+              required
+              placeholder="e.g. Aditya &amp; Neha Kapoor"
+              class="w-full rounded-md bg-ott-deep border border-white/20 px-4 py-3 text-sm text-white placeholder-white/35 focus:outline-none focus:border-ott-red focus:ring-1 focus:ring-ott-red transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                for="rsvp-status"
+                class="block text-xs font-semibold uppercase tracking-wider text-ott-silver mb-2"
+                >Attendance Status</label
+              >
+              <select
+                id="rsvp-status"
+                class="w-full rounded-md bg-ott-deep border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-ott-red focus:ring-1 focus:ring-ott-red transition"
+              >
+                <option value="Will Attend">Will Attend</option>
+                <option value="Can't Make It">Can't Make It</option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="rsvp-guests"
+                class="block text-xs font-semibold uppercase tracking-wider text-ott-silver mb-2"
+                >Number of Guests</label
+              >
+              <input
+                id="rsvp-guests"
+                type="number"
+                min="1"
+                max="15"
+                value="2"
+                class="w-full rounded-md bg-ott-deep border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-ott-red focus:ring-1 focus:ring-ott-red transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="rsvp-wishes"
+              class="block text-xs font-semibold uppercase tracking-wider text-ott-silver mb-2"
+              >Best Wishes Message</label
+            >
+            <textarea
+              id="rsvp-wishes"
+              rows="3"
+              placeholder="Can't wait for the blockbuster wedding of the year!"
+              class="w-full rounded-md bg-ott-deep border border-white/20 px-4 py-3 text-sm text-white placeholder-white/35 focus:outline-none focus:border-ott-red focus:ring-1 focus:ring-ott-red transition resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-md bg-ott-red hover:bg-ott-redHover text-white font-bold text-sm tracking-wider uppercase shadow-lg transition cursor-pointer"
+          >
+            Confirm Attendance
+          </button>
+
+          <!-- Client-side Success Banner -->
+          <div
+            id="rsvp-success"
+            class="hidden rounded-lg bg-[#46D369]/15 border border-[#46D369]/50 p-4 text-center"
+          >
+            <p class="text-sm font-bold text-[#46D369]">
+              Added to Guest List! Thank you for confirming.
+            </p>
+            <p id="rsvp-success-detail" class="text-xs text-white/80 mt-1"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- ============================================
+       7. MINIMAL FOOTER
+  ============================================ -->
+    <footer class="border-t border-white/10 bg-ott-deep py-8 px-4 text-center">
+      <p class="font-display text-xl tracking-[0.2em] text-ott-red mb-1">
+        LIVE INVITATION ORIGINALS
+      </p>
+      <p class="text-xs text-ott-silver">
+        Made with <span class="text-ott-red">♥</span> by
+        <a
+          href="https://liveinvitation.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white hover:underline font-semibold"
+          >liveinvitation.in</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Interactive "Who's Watching?" Intro Screen + Cinematic Ta-Dum Chime
+        const profileIntro = document.getElementById("profile-intro");
+        const switchProfileBtn = document.getElementById("switch-profile-btn");
+        const welcomeToast = document.getElementById("welcome-toast");
+        const welcomeToastText = document.getElementById("welcome-toast-text");
+        let toastTimer = null;
+
+        function playTaDumChime() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            if (ctx.state === "suspended") ctx.resume();
+            const now = ctx.currentTime;
+
+            // Deep initial thump ("Ta-")
+            const thump = ctx.createOscillator();
+            const thumpGain = ctx.createGain();
+            thump.type = "sine";
+            thump.frequency.setValueAtTime(110, now);
+            thump.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+            thumpGain.gain.setValueAtTime(0.0001, now);
+            thumpGain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+            thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            thump.connect(thumpGain);
+            thumpGain.connect(ctx.destination);
+            thump.start(now);
+            thump.stop(now + 0.28);
+
+            // Wide cinematic chord ("-Dum!")
+            [130.81, 196.0, 261.63, 329.63].forEach((freq) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + 0.18);
+              gain.gain.setValueAtTime(0.0001, now + 0.18);
+              gain.gain.exponentialRampToValueAtTime(0.055, now + 0.28);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + 0.18);
+              osc.stop(now + 1.9);
+            });
+          } catch (err) {
+            // Ignore browser autoplay restrictions gracefully
+          }
+        }
+
+        document.body.style.overflowY = "hidden";
+
+        document.querySelectorAll("[data-profile]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const profile = btn.getAttribute("data-profile");
+            playTaDumChime();
+            profileIntro.classList.add("is-hidden");
+            document.body.style.overflowY = "auto";
+
+            welcomeToastText.textContent = `Welcome, ${profile}!`;
+            welcomeToast.classList.remove("opacity-0", "-translate-y-6");
+            welcomeToast.classList.add("opacity-100", "translate-y-0");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+              welcomeToast.classList.add("opacity-0", "-translate-y-6");
+              welcomeToast.classList.remove("opacity-100", "translate-y-0");
+            }, 3400);
+          });
+        });
+
+        switchProfileBtn.addEventListener("click", () => {
+          profileIntro.classList.remove("is-hidden");
+          document.body.style.overflowY = "hidden";
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+
+        // Navbar background darkening on scroll
+        const navbar = document.getElementById("ott-navbar");
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (window.scrollY > 40) {
+              navbar.classList.add(
+                "bg-black/95",
+                "border-b",
+                "border-white/10",
+              );
+              navbar.classList.remove("bg-gradient-to-b");
+            } else {
+              navbar.classList.remove(
+                "bg-black/95",
+                "border-b",
+                "border-white/10",
+              );
+              navbar.classList.add("bg-gradient-to-b");
+            }
+          },
+          { passive: true },
+        );
+
+        // Live Countdown Timer to 14 Feb 2027, 10:00 IST
+        const premiereDate = new Date("2027-02-14T10:00:00+05:30").getTime();
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+          const diff = Math.max(0, premiereDate - Date.now());
+          dEl.textContent = String(Math.floor(diff / 86400000)).padStart(
+            2,
+            "0",
+          );
+          hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(
+            2,
+            "0",
+          );
+          mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(
+            2,
+            "0",
+          );
+          sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(
+            2,
+            "0",
+          );
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Soft Web Audio Romantic Chime Loop Toggle (No external URLs)
+        const musicBtn = document.getElementById("music-toggle");
+        const musicLabel = document.getElementById("music-label");
+        const eqIndicator = document.getElementById("eq-indicator");
+        let isPlaying = false;
+        let audioCtx = null;
+        let loopTimer = null;
+
+        function playSoftChord() {
+          if (!isPlaying) return;
+          try {
+            if (!audioCtx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return;
+              audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const notes = [261.63, 329.63, 392.0, 493.88];
+            notes.forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(
+                freq,
+                audioCtx.currentTime + i * 0.22,
+              );
+              gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.22);
+              gain.gain.exponentialRampToValueAtTime(
+                0.025,
+                audioCtx.currentTime + i * 0.22 + 0.15,
+              );
+              gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audioCtx.currentTime + i * 0.22 + 2.2,
+              );
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(audioCtx.currentTime + i * 0.22);
+              osc.stop(audioCtx.currentTime + i * 0.22 + 2.3);
+            });
+          } catch (err) {
+            // Ignore audio restrictions silently
+          }
+        }
+
+        musicBtn.addEventListener("click", () => {
+          isPlaying = !isPlaying;
+          if (isPlaying) {
+            eqIndicator.classList.add("playing");
+            musicLabel.textContent = "Sound On";
+            playSoftChord();
+            loopTimer = setInterval(playSoftChord, 3200);
+          } else {
+            eqIndicator.classList.remove("playing");
+            musicLabel.textContent = "Sound Off";
+            if (loopTimer) clearInterval(loopTimer);
+          }
+        });
+
+        // RSVP Form Client-Side Submission
+        const rsvpForm = document.getElementById("rsvp-form");
+        const rsvpSuccess = document.getElementById("rsvp-success");
+        const rsvpDetail = document.getElementById("rsvp-success-detail");
+
+        rsvpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("rsvp-name").value.trim() || "Guest";
+          const status = document.getElementById("rsvp-status").value;
+          const count = document.getElementById("rsvp-guests").value;
+
+          rsvpDetail.textContent =
+            status === "Will Attend"
+              ? `${name}, your pass for ${count} guest(s) is confirmed!`
+              : `Thank you, ${name}! We appreciate your warm wishes.`;
+          rsvpSuccess.classList.remove("hidden");
+          rsvpForm.reset();
+        });
+      })();
+    </script>
+  </body>
+</html>

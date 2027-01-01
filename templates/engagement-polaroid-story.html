@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engagement Polaroid Love Story Invite | Live Invitation</title>
+    <meta
+      name="description"
+      content="Our Polaroid Love Story — Join us for the Engagement & Ring Ceremony of Rohan & Kareena on 28 January 2027."
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Caveat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              linen: {
+                DEFAULT: "#FAF6F0",
+                dark: "#F1EAE0",
+                card: "#FFFDF9",
+              },
+              blush: {
+                DEFAULT: "#D8A7B1",
+                deep: "#B97F8C",
+                soft: "#F4E3E7",
+              },
+              sage: {
+                DEFAULT: "#8A9A86",
+                deep: "#6C7D68",
+                soft: "#E7ECE5",
+              },
+              antique: {
+                DEFAULT: "#C5A059",
+                soft: "#EFE5CE",
+              },
+              espresso: {
+                DEFAULT: "#2C2623",
+                muted: "#5F5550",
+                light: "#8A7F79",
+              },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              hand: ['"Caveat"', "cursive"],
+              sans: ['"Inter"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #faf6f0;
+        background-image:
+          radial-gradient(rgba(197, 160, 89, 0.16) 1px, transparent 1px),
+          radial-gradient(rgba(216, 167, 177, 0.1) 1px, transparent 1px);
+        background-size: 24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+        color: #2c2623;
+        font-family: "Inter", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Initial Tied Linen Envelope Overlay */
+      #envelope-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: radial-gradient(
+          circle at 50% 30%,
+          #fffdf9 0%,
+          #f3ece2 65%,
+          #e7ddd0 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        transition:
+          opacity 0.7s ease,
+          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.7s ease;
+      }
+      #envelope-overlay.is-open {
+        opacity: 0;
+        transform: scale(1.05);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Linen Envelope Box */
+      .linen-envelope {
+        background: linear-gradient(145deg, #fffdf9 0%, #f5ede2 100%);
+        box-shadow:
+          0 25px 60px rgba(44, 38, 35, 0.14),
+          inset 0 0 0 1px rgba(197, 160, 89, 0.35);
+      }
+
+      /* Dusty Rose Wax Seal */
+      .wax-seal {
+        background: radial-gradient(
+          circle at 35% 30%,
+          #e7bdc6 0%,
+          #d8a7b1 45%,
+          #b07280 100%
+        );
+        box-shadow:
+          0 8px 18px rgba(176, 114, 128, 0.45),
+          inset 0 2px 5px rgba(255, 255, 255, 0.45),
+          inset 0 -3px 6px rgba(92, 46, 56, 0.35);
+      }
+
+      /* Fairy String Lights */
+      @keyframes bulbGlow {
+        0%,
+        100% {
+          opacity: 0.95;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(0.92);
+        }
+      }
+      .fairy-bulb {
+        width: 10px;
+        height: 14px;
+        border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+        background: radial-gradient(
+          circle at 40% 35%,
+          #fffbeb 0%,
+          #fde68a 55%,
+          #d4a359 100%
+        );
+        box-shadow:
+          0 0 10px rgba(245, 208, 120, 0.9),
+          0 0 22px rgba(245, 208, 120, 0.55);
+        animation: bulbGlow 2.8s ease-in-out infinite;
+      }
+      .fairy-bulb:nth-child(even) {
+        animation-delay: 1.4s;
+      }
+
+      /* Polaroid Cards & Hover Straightening */
+      .polaroid {
+        background-color: #fffdf9;
+        padding: 12px 12px 42px 12px;
+        box-shadow:
+          0 12px 28px rgba(44, 38, 35, 0.14),
+          0 2px 6px rgba(44, 38, 35, 0.08);
+        border: 1px solid rgba(44, 38, 35, 0.06);
+        transition:
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.45s ease;
+      }
+      .polaroid-left {
+        transform: rotate(-4deg);
+      }
+      .polaroid-center {
+        transform: rotate(2deg) translateY(8px);
+      }
+      .polaroid-right {
+        transform: rotate(-3deg);
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) translateY(-6px) scale(1.03);
+        box-shadow:
+          0 22px 40px rgba(44, 38, 35, 0.2),
+          0 4px 10px rgba(44, 38, 35, 0.1);
+        z-index: 20;
+      }
+
+      /* Wooden Clothespin */
+      .clothespin {
+        width: 14px;
+        height: 36px;
+        background: linear-gradient(
+          90deg,
+          #c9a97e 0%,
+          #dfc39b 50%,
+          #b89364 100%
+        );
+        border-radius: 3px;
+        box-shadow: 0 3px 6px rgba(44, 38, 35, 0.25);
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+      }
+      .clothespin::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(92, 68, 42, 0.45);
+      }
+
+      /* Washi Tape Accent for Scrapbook Cards */
+      .washi-tape {
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 82px;
+        height: 22px;
+        background: rgba(216, 167, 177, 0.55);
+        backdrop-filter: blur(2px);
+        border-left: 2px dotted rgba(255, 255, 255, 0.5);
+        border-right: 2px dotted rgba(255, 255, 255, 0.5);
+        box-shadow: 0 2px 4px rgba(44, 38, 35, 0.08);
+      }
+      .washi-tape.sage {
+        background: rgba(138, 154, 134, 0.48);
+        transform: translateX(-50%) rotate(2.5deg);
+      }
+      .washi-tape.gold {
+        background: rgba(197, 160, 89, 0.42);
+        transform: translateX(-50%) rotate(-1deg);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen antialiased selection:bg-blush-soft selection:text-espresso"
+  >
+    <!-- ============================================
+       1. TAP-TO-OPEN LINEN ENVELOPE OVERLAY
+  ============================================ -->
+    <div
+      id="envelope-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Open Rohan and Kareena Engagement Invitation"
+    >
+      <div
+        class="linen-envelope w-full max-w-sm rounded-3xl p-8 text-center relative overflow-hidden"
+      >
+        <!-- Subtle Twine Cross Ribbon -->
+        <div
+          class="absolute inset-x-0 top-1/2 h-[2px] bg-antique/35 pointer-events-none"
+        ></div>
+        <div
+          class="absolute inset-y-0 left-1/2 w-[2px] bg-antique/35 pointer-events-none"
+        ></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <p class="font-hand text-2xl text-blush-deep mb-1">Save the Date</p>
+          <h2
+            class="font-serif text-3xl font-bold text-espresso tracking-wide mb-6"
+          >
+            Rohan
+            <span class="italic font-normal text-antique">&amp;</span> Kareena
+          </h2>
+
+          <!-- Dusty Rose Wax Seal -->
+          <button
+            id="open-story-btn"
+            type="button"
+            class="wax-seal w-24 h-24 rounded-full flex items-center justify-center border-2 border-white/30 hover:scale-105 active:scale-95 transition-transform cursor-pointer mb-6"
+            aria-label="Break wax seal and open invitation"
+          >
+            <span
+              class="font-serif text-xl font-bold tracking-wider text-white drop-shadow"
+              >R &amp; K</span
+            >
+          </button>
+
+          <p
+            class="text-xs uppercase tracking-[0.25em] text-espresso-muted mb-5"
+          >
+            Engagement &amp; Ring Ceremony
+          </p>
+
+          <button
+            id="open-story-text-btn"
+            type="button"
+            class="px-7 py-3 rounded-full bg-espresso hover:bg-blush-deep text-linen text-xs font-semibold tracking-[0.2em] uppercase shadow-md transition-colors cursor-pointer"
+          >
+            Open Our Story
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Sticky Top Navbar -->
+    <header
+      class="sticky top-0 z-40 bg-linen/85 backdrop-blur-md border-b border-antique/20"
+    >
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between"
+      >
+        <a
+          href="#top"
+          class="font-serif text-sm font-bold tracking-wider text-espresso"
+        >
+          R <span class="text-antique italic font-normal">&amp;</span> K
+        </a>
+        <nav
+          class="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-wider text-espresso-muted"
+        >
+          <a href="#story" class="hover:text-blush-deep transition">Story</a>
+          <a href="#venue" class="hover:text-blush-deep transition">Venue</a>
+          <a
+            href="#rsvp"
+            class="px-3.5 py-1.5 rounded-full bg-blush-soft text-espresso hover:bg-blush hover:text-white transition"
+            >RSVP</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <!-- ============================================
+         2. HERO: FAIRY LIGHTS & POLAROID CLOTHESLINE
+    ============================================ -->
+      <section class="relative pt-10 pb-14 text-center overflow-visible">
+        <!-- Warm Glowing Fairy String Lights -->
+        <div
+          class="relative w-full max-w-3xl mx-auto mb-8 h-8 flex items-start justify-between px-4"
+          aria-hidden="true"
+        >
+          <svg
+            class="absolute inset-x-0 top-0 w-full h-8 overflow-visible"
+            viewBox="0 0 600 40"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,4 Q150,36 300,10 T600,4"
+              fill="none"
+              stroke="#8A7F79"
+              stroke-width="1.5"
+              stroke-opacity="0.6"
+            />
+          </svg>
+          <span class="fairy-bulb mt-1"></span>
+          <span class="fairy-bulb mt-3"></span>
+          <span class="fairy-bulb mt-4"></span>
+          <span class="fairy-bulb mt-3"></span>
+          <span class="fairy-bulb mt-2"></span>
+          <span class="fairy-bulb mt-3"></span>
+          <span class="fairy-bulb mt-4"></span>
+          <span class="fairy-bulb mt-2"></span>
+          <span class="fairy-bulb mt-1"></span>
+        </div>
+
+        <p class="font-hand text-2xl sm:text-3xl text-sage-deep mb-1">
+          We said yes to forever
+        </p>
+        <h1
+          class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-tight mb-3"
+        >
+          Rohan
+          <span class="italic font-normal text-blush-deep">&amp;</span> Kareena
+        </h1>
+        <p
+          class="text-xs sm:text-sm uppercase tracking-[0.26em] text-espresso-muted mb-12"
+        >
+          Engagement &amp; Ring Ceremony &bull; 28 January 2027
+        </p>
+
+        <!-- Twine Clothesline Holding 3 Tilted Polaroids -->
+        <div class="relative max-w-4xl mx-auto pt-4 pb-6">
+          <!-- Twine Line -->
+          <div
+            class="hidden md:block absolute top-4 inset-x-4 h-[2px] bg-gradient-to-r from-transparent via-espresso-light/60 to-transparent"
+          ></div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6 items-center justify-items-center"
+          >
+            <!-- Polaroid 1 -->
+            <figure
+              class="polaroid polaroid-left w-64 sm:w-60 relative rounded-sm"
+            >
+              <span class="clothespin" aria-hidden="true"></span>
+              <div class="w-full h-56 overflow-hidden bg-blush-soft">
+                <img
+                  src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/400x400/F4E3E7/2C2623?text=Our+First+Coffee';
+                  "
+                  alt="Our First Coffee"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption
+                class="font-hand text-2xl text-espresso mt-3 text-center leading-none"
+              >
+                Our First Coffee
+              </figcaption>
+            </figure>
+
+            <!-- Polaroid 2 -->
+            <figure
+              class="polaroid polaroid-center w-64 sm:w-60 relative rounded-sm"
+            >
+              <span class="clothespin" aria-hidden="true"></span>
+              <div class="w-full h-56 overflow-hidden bg-antique-soft">
+                <img
+                  src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/400x400/EFE5CE/2C2623?text=The+Proposal';
+                  "
+                  alt="The Proposal Ring"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption
+                class="font-hand text-2xl text-espresso mt-3 text-center leading-none"
+              >
+                The Proposal
+              </figcaption>
+            </figure>
+
+            <!-- Polaroid 3 -->
+            <figure
+              class="polaroid polaroid-right w-64 sm:w-60 relative rounded-sm"
+            >
+              <span class="clothespin" aria-hidden="true"></span>
+              <div class="w-full h-56 overflow-hidden bg-sage-soft">
+                <img
+                  src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/400x400/E7ECE5/2C2623?text=Forever+Starts+Here';
+                  "
+                  alt="Forever Starts Here"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption
+                class="font-hand text-2xl text-espresso mt-3 text-center leading-none"
+              >
+                Forever Starts Here
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         3. LIVE COUNTDOWN TIMER
+    ============================================ -->
+      <section class="reveal my-10">
+        <div
+          class="max-w-2xl mx-auto rounded-3xl bg-linen-card border border-antique/30 p-6 sm:p-8 text-center shadow-lg relative"
+        >
+          <span class="washi-tape gold" aria-hidden="true"></span>
+          <p class="font-hand text-2xl text-antique mb-1">
+            Counting down every moment
+          </p>
+          <h2
+            class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-5"
+          >
+            Until the Ring Ceremony
+          </h2>
+
+          <div class="grid grid-cols-4 gap-3">
+            <div
+              class="rounded-2xl bg-linen-dark/80 border border-antique/20 py-3.5"
+            >
+              <span
+                id="cd-days"
+                class="block font-serif text-2xl sm:text-4xl font-bold text-espresso"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-espresso-light"
+                >Days</span
+              >
+            </div>
+            <div
+              class="rounded-2xl bg-linen-dark/80 border border-antique/20 py-3.5"
+            >
+              <span
+                id="cd-hours"
+                class="block font-serif text-2xl sm:text-4xl font-bold text-espresso"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-espresso-light"
+                >Hrs</span
+              >
+            </div>
+            <div
+              class="rounded-2xl bg-linen-dark/80 border border-antique/20 py-3.5"
+            >
+              <span
+                id="cd-mins"
+                class="block font-serif text-2xl sm:text-4xl font-bold text-espresso"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-espresso-light"
+                >Mins</span
+              >
+            </div>
+            <div
+              class="rounded-2xl bg-linen-dark/80 border border-antique/20 py-3.5"
+            >
+              <span
+                id="cd-secs"
+                class="block font-serif text-2xl sm:text-4xl font-bold text-espresso"
+                >00</span
+              >
+              <span
+                class="text-[10px] uppercase tracking-widest text-espresso-light"
+                >Secs</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. SCRAPBOOK TIMELINE ("HOW WE GOT HERE" + SCHEDULE)
+    ============================================ -->
+      <section id="story" class="reveal py-12 space-y-10">
+        <div class="text-center">
+          <p class="font-hand text-2xl text-blush-deep">
+            Our Journey &amp; Evening
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+            Ring Ceremony Schedule
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-2">
+          <!-- Event 1: Ring Exchange -->
+          <article
+            class="relative rounded-2xl bg-linen-card border border-blush/35 p-6 shadow-md hover:-translate-y-1 transition-transform"
+          >
+            <span class="washi-tape" aria-hidden="true"></span>
+            <p
+              class="text-[11px] font-semibold uppercase tracking-[0.2em] text-blush-deep mb-2 mt-2"
+            >
+              06:00 PM
+            </p>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-2">
+              Ring Exchange
+            </h3>
+            <p class="text-xs sm:text-sm text-espresso-muted leading-relaxed">
+              A romantic sunset ceremony in the rose courtyard as we exchange
+              rings and promises for a lifetime.
+            </p>
+          </article>
+
+          <!-- Event 2: Cocktail Dinner -->
+          <article
+            class="relative rounded-2xl bg-linen-card border border-sage/35 p-6 shadow-md hover:-translate-y-1 transition-transform"
+          >
+            <span class="washi-tape sage" aria-hidden="true"></span>
+            <p
+              class="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage-deep mb-2 mt-2"
+            >
+              07:30 PM
+            </p>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-2">
+              Cocktail Dinner
+            </h3>
+            <p class="text-xs sm:text-sm text-espresso-muted leading-relaxed">
+              Toasts, warm laughter, acoustic melodies, and a curated dinner
+              feast under fairy-lit skies.
+            </p>
+          </article>
+
+          <!-- Event 3: After-Party -->
+          <article
+            class="relative rounded-2xl bg-linen-card border border-antique/40 p-6 shadow-md hover:-translate-y-1 transition-transform"
+          >
+            <span class="washi-tape gold" aria-hidden="true"></span>
+            <p
+              class="text-[11px] font-semibold uppercase tracking-[0.2em] text-antique mb-2 mt-2"
+            >
+              09:30 PM
+            </p>
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-2">
+              After-Party
+            </h3>
+            <p class="text-xs sm:text-sm text-espresso-muted leading-relaxed">
+              Kick off your heels and celebrate with us on the dance floor with
+              our favourite playlists and late-night treats.
+            </p>
+          </article>
+        </div>
+
+        <!-- Dress Code Scrapbook Badge -->
+        <div
+          class="max-w-lg mx-auto rounded-2xl bg-sage-soft/75 border border-sage/35 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-sm"
+        >
+          <div>
+            <p
+              class="text-[10px] font-semibold uppercase tracking-[0.24em] text-sage-deep"
+            >
+              Dress Code
+            </p>
+            <p class="font-serif text-xl font-bold text-espresso">
+              Pastel &amp; Ivory
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span
+              class="w-7 h-7 rounded-full bg-[#FFFDF9] border border-espresso/15 shadow-sm"
+              title="Ivory"
+            ></span>
+            <span
+              class="w-7 h-7 rounded-full bg-blush border border-white shadow-sm"
+              title="Blush Rose"
+            ></span>
+            <span
+              class="w-7 h-7 rounded-full bg-sage border border-white shadow-sm"
+              title="Sage Green"
+            ></span>
+            <span
+              class="w-7 h-7 rounded-full bg-antique-soft border border-antique/30 shadow-sm"
+              title="Champagne"
+            ></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. VENUE SECTION (Small Map + "View on Map")
+    ============================================ -->
+      <section id="venue" class="reveal py-12">
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-6">
+            <p class="font-hand text-2xl text-sage-deep">Where we celebrate</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+              The Courtyard Venue
+            </h2>
+            <p class="text-sm text-espresso-muted mt-1">
+              Taj Palace, Sardar Patel Marg, Diplomatic Enclave, New Delhi
+            </p>
+          </div>
+
+          <div
+            class="relative rounded-3xl bg-linen-card border border-antique/35 p-4 sm:p-5 shadow-lg"
+          >
+            <span class="washi-tape sage" aria-hidden="true"></span>
+
+            <!-- Small Interactive Embedded Google Map -->
+            <div
+              class="w-full h-56 rounded-2xl overflow-hidden border border-espresso/10 mb-4 bg-linen-dark mt-2"
+            >
+              <iframe
+                title="Taj Palace New Delhi Map"
+                src="https://maps.google.com/maps?q=Taj%20Palace%20New%20Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <!-- Prominent "View on Map" Button Directly Below Small Map -->
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Taj+Palace+New+Delhi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-6 rounded-xl bg-espresso hover:bg-blush-deep text-linen font-semibold text-xs tracking-[0.2em] uppercase flex items-center justify-center gap-2 shadow-md transition-colors"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              View on Map
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         6. INTERACTIVE GUEST RSVP FORM
+    ============================================ -->
+      <section id="rsvp" class="reveal py-12">
+        <div class="max-w-xl mx-auto">
+          <div class="text-center mb-6">
+            <p class="font-hand text-2xl text-blush-deep">
+              Leave a note in our scrapbook
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+              Kindly RSVP
+            </h2>
+          </div>
+
+          <form
+            id="rsvp-form"
+            class="relative rounded-3xl bg-linen-card border border-blush/40 p-6 sm:p-8 shadow-lg space-y-4"
+          >
+            <span class="washi-tape" aria-hidden="true"></span>
+
+            <div class="pt-2">
+              <label
+                for="rsvp-name"
+                class="block text-xs font-semibold uppercase tracking-wider text-espresso-muted mb-1.5"
+                >Full Name *</label
+              >
+              <input
+                id="rsvp-name"
+                type="text"
+                required
+                placeholder="e.g. Ananya &amp; Kabir Verma"
+                class="w-full rounded-xl bg-linen border border-antique/35 px-4 py-3 text-sm text-espresso placeholder-espresso-light/70 focus:outline-none focus:border-blush-deep transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="rsvp-status"
+                  class="block text-xs font-semibold uppercase tracking-wider text-espresso-muted mb-1.5"
+                  >Attending</label
+                >
+                <select
+                  id="rsvp-status"
+                  class="w-full rounded-xl bg-linen border border-antique/35 px-4 py-3 text-sm text-espresso focus:outline-none focus:border-blush-deep transition"
+                >
+                  <option value="Will Attend">Joyfully Attending</option>
+                  <option value="Can't Make It">Sending Love From Afar</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="rsvp-guests"
+                  class="block text-xs font-semibold uppercase tracking-wider text-espresso-muted mb-1.5"
+                  >Guest Count</label
+                >
+                <input
+                  id="rsvp-guests"
+                  type="number"
+                  min="1"
+                  max="15"
+                  value="2"
+                  class="w-full rounded-xl bg-linen border border-antique/35 px-4 py-3 text-sm text-espresso focus:outline-none focus:border-blush-deep transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="rsvp-blessings"
+                class="block text-xs font-semibold uppercase tracking-wider text-espresso-muted mb-1.5"
+                >Blessings &amp; Wishes</label
+              >
+              <textarea
+                id="rsvp-blessings"
+                rows="3"
+                placeholder="Write a sweet memory or blessing for Rohan &amp; Kareena..."
+                class="w-full rounded-xl bg-linen border border-antique/35 px-4 py-3 text-sm text-espresso placeholder-espresso-light/70 focus:outline-none focus:border-blush-deep transition resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-full bg-blush-deep hover:bg-espresso text-white font-semibold text-xs tracking-[0.22em] uppercase shadow-md transition-colors cursor-pointer"
+            >
+              Pin My RSVP
+            </button>
+          </form>
+
+          <!-- Polaroid-Style RSVP Confirmation Card -->
+          <div
+            id="rsvp-polaroid-confirm"
+            class="hidden mt-8 max-w-xs mx-auto polaroid rounded-sm text-center"
+            style="transform: rotate(-1.5deg)"
+          >
+            <div
+              class="w-full py-8 px-4 bg-blush-soft/70 border border-blush/30 flex flex-col items-center justify-center"
+            >
+              <span class="text-3xl mb-2">💌</span>
+              <p class="font-serif text-lg font-bold text-espresso">
+                Thank You!
+              </p>
+              <p
+                id="rsvp-confirm-text"
+                class="text-xs text-espresso-muted mt-1.5 leading-relaxed"
+              ></p>
+            </div>
+            <p class="font-hand text-2xl text-blush-deep mt-3">
+              Added to our story &hearts;
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer
+      class="border-t border-antique/25 bg-linen-dark/70 py-7 px-4 text-center"
+    >
+      <p class="text-xs text-espresso-muted">
+        Crafted with <span class="text-blush-deep">♥</span> by
+        <strong class="text-espresso">Live Invitation</strong> &bull;
+        <a
+          href="https://liveinvitation.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blush-deep hover:underline font-medium"
+          >liveinvitation.in</a
+        >
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Tap-to-Open Linen Envelope Cover
+        const overlay = document.getElementById("envelope-overlay");
+        const sealBtn = document.getElementById("open-story-btn");
+        const textBtn = document.getElementById("open-story-text-btn");
+
+        document.body.style.overflowY = "hidden";
+
+        function openInvitation() {
+          overlay.classList.add("is-open");
+          document.body.style.overflowY = "auto";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        sealBtn.addEventListener("click", openInvitation);
+        textBtn.addEventListener("click", openInvitation);
+
+        // Live Countdown Timer to 28 January 2027 (28 Days from Dec 31, 2026)
+        const ceremonyTime = new Date("2027-01-28T18:00:00+05:30").getTime();
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+          const diff = Math.max(0, ceremonyTime - Date.now());
+          dEl.textContent = String(Math.floor(diff / 86400000)).padStart(
+            2,
+            "0",
+          );
+          hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(
+            2,
+            "0",
+          );
+          mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(
+            2,
+            "0",
+          );
+          sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(
+            2,
+            "0",
+          );
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Scroll-Reveal Animation
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 },
+          );
+          revealItems.forEach((el) => observer.observe(el));
+        } else {
+          revealItems.forEach((el) => el.classList.add("visible"));
+        }
+
+        // Interactive RSVP Form -> Polaroid Confirmation Card
+        const rsvpForm = document.getElementById("rsvp-form");
+        const confirmCard = document.getElementById("rsvp-polaroid-confirm");
+        const confirmText = document.getElementById("rsvp-confirm-text");
+
+        rsvpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("rsvp-name").value.trim() || "Dear Friend";
+          const status = document.getElementById("rsvp-status").value;
+          const count = document.getElementById("rsvp-guests").value;
+
+          confirmText.textContent =
+            status === "Will Attend"
+              ? `We can't wait to celebrate with you, ${name}! Reserved for ${count} guest(s).`
+              : `Thank you for your warm wishes, ${name}. You'll be in our hearts!`;
+
+          confirmCard.classList.remove("hidden");
+          confirmCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          rsvpForm.reset();
+        });
+      })();
+    </script>
+  </body>
+</html>

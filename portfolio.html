@@ -1,0 +1,2735 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — All Live Templates | Live Invitation</title>
+    <meta
+      name="description"
+      content="Explore all 12 interactive, animated digital invitation templates at liveinvitation.in — Passport, Netflix, Vintage Newspaper, Scratch Card, Birthday Bash, Engagement, Royal Weddings & Griha Pravesh."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta
+      name="description"
+      content="Explore 12+ interactive digital invitation templates including Passport, Netflix, Vintage Newspaper, Polaroid, Birthday & Griha Pravesh web invites. Starting at ₹299!"
+    />
+
+    <!-- Open Graph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://liveinvitation.in/portfolio.html"
+    />
+    <meta property="og:site_name" content="Live Invitation" />
+    <meta
+      property="og:title"
+      content="12+ Live Digital Invitation Templates | Live Invitation"
+    />
+    <meta
+      property="og:description"
+      content="Explore Passport, Netflix, Vintage Newspaper, Scratch Card, Polaroid & Royal Wedding web invite demos."
+    />
+    <meta
+      property="og:image"
+      content="https://liveinvitation.in/assets/images/og-preview.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                950: "#050812",
+                900: "#070B18",
+                800: "#0B132B",
+                700: "#121E3F",
+                600: "#1B2B56",
+              },
+              gold: {
+                100: "#FDF5D7",
+                200: "#F3D97E",
+                300: "#E5C158",
+                400: "#D4AF37",
+                500: "#B59124",
+                600: "#8F7016",
+              },
+              ivory: "#FDFBF7",
+              whatsapp: "#25D366",
+            },
+            fontFamily: {
+              cinzel: ['"Cinzel"', "Georgia", "serif"],
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* ============================================
+       GLOBAL ROYAL NAVY & GOLD THEME
+    ============================================ */
+      :root {
+        --navy-deep: #070b18;
+        --navy-mid: #0b132b;
+        --gold: #d4af37;
+        --gold-light: #f3d97e;
+        --ivory: #fdfbf7;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: var(--navy-deep);
+        color: var(--ivory);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Ambient luxury radial glow backdrop */
+      .bg-royal-canvas {
+        background-color: #070b18;
+        background-image:
+          radial-gradient(
+            circle at 18% 8%,
+            rgba(212, 175, 55, 0.11) 0%,
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 82% 28%,
+            rgba(27, 43, 86, 0.45) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 50% 75%,
+            rgba(212, 175, 55, 0.06) 0%,
+            transparent 50%
+          );
+      }
+
+      /* Shimmering Gold Foil Text */
+      .text-gold-foil {
+        background: linear-gradient(
+          135deg,
+          #bf953f 0%,
+          #fcf6ba 25%,
+          #d4af37 50%,
+          #fbf5b7 75%,
+          #aa771c 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: goldShimmer 5.5s linear infinite;
+      }
+
+      @keyframes goldShimmer {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      /* Glassmorphic gold-bordered card */
+      .glass-card {
+        background: linear-gradient(
+          145deg,
+          rgba(18, 30, 63, 0.62),
+          rgba(7, 11, 24, 0.85)
+        );
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        transition:
+          border-color 0.35s ease,
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(212, 175, 55, 0.58);
+        box-shadow:
+          0 18px 46px rgba(0, 0, 0, 0.58),
+          0 0 26px rgba(212, 175, 55, 0.12);
+      }
+
+      /* Gold CTA Button */
+      .btn-gold {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          #b59124 0%,
+          #d4af37 50%,
+          #f3d97e 100%
+        );
+        color: #070b18;
+        font-weight: 700;
+        box-shadow: 0 8px 26px rgba(212, 175, 55, 0.32);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 34px rgba(212, 175, 55, 0.48);
+      }
+
+      /* Category Filter Pills */
+      .filter-tab {
+        transition: all 0.25s ease;
+      }
+      .filter-tab.active-tab {
+        background: linear-gradient(
+          135deg,
+          #b59124 0%,
+          #d4af37 50%,
+          #f3d97e 100%
+        );
+        color: #070b18;
+        border-color: #f3d97e;
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32);
+        font-weight: 700;
+      }
+
+      /* Template Card Filtering Transition */
+      .template-item {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .template-item.is-hidden {
+        display: none;
+      }
+
+      /* ============================================
+       REALISTIC SMARTPHONE FRAME & AUTO-SCROLL
+    ============================================ */
+      .phone-frame {
+        position: relative;
+        width: 244px;
+        height: 492px;
+        margin: 0 auto;
+        border-radius: 38px;
+        padding: 10px;
+        background: linear-gradient(
+          145deg,
+          #2b3552 0%,
+          #111626 45%,
+          #2a334e 100%
+        );
+        box-shadow:
+          0 25px 55px rgba(0, 0, 0, 0.7),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+          inset 0 0 0 3px rgba(0, 0, 0, 0.65);
+        transition:
+          transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.4s ease;
+      }
+
+      .phone-frame:hover {
+        transform: translateY(-6px);
+        box-shadow:
+          0 32px 68px rgba(0, 0, 0, 0.8),
+          0 0 30px rgba(212, 175, 55, 0.18),
+          inset 0 0 0 1.5px rgba(212, 175, 55, 0.5);
+      }
+
+      .phone-screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 29px;
+        overflow: hidden;
+        background: #070b18;
+      }
+
+      /* Dynamic Island Notch */
+      .dynamic-island {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 68px;
+        height: 18px;
+        border-radius: 999px;
+        background: #000000;
+        z-index: 20;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      .dynamic-island::after {
+        content: "";
+        position: absolute;
+        right: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #2a3e6b, #090d1a);
+      }
+
+      /* Fast Smooth Vertical Auto-Scroll (7.5s) */
+      .preview-track {
+        will-change: transform;
+        animation: autoScrollVertical 7.5s ease-in-out infinite alternate;
+      }
+
+      /* Stagger delays so phones feel alive & organic */
+      .delay-scroll-1 {
+        animation-delay: 0s;
+      }
+      .delay-scroll-2 {
+        animation-delay: -1.2s;
+      }
+      .delay-scroll-3 {
+        animation-delay: -2.4s;
+      }
+      .delay-scroll-4 {
+        animation-delay: -3.6s;
+      }
+      .delay-scroll-5 {
+        animation-delay: -4.8s;
+      }
+      .delay-scroll-6 {
+        animation-delay: -6s;
+      }
+
+      /* Pause smoothly on hover or active touch */
+      .phone-frame:hover .preview-track,
+      .phone-frame:active .preview-track,
+      .phone-frame.paused .preview-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes autoScrollVertical {
+        0%,
+        6% {
+          transform: translateY(0%);
+        }
+        94%,
+        100% {
+          transform: translateY(calc(-100% + 472px));
+        }
+      }
+
+      /* Floating WhatsApp Pulse */
+      @keyframes waPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+      .wa-float-btn {
+        animation: waPulse 2.4s infinite;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050812;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(212, 175, 55, 0.45);
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d4af37;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-royal-canvas text-ivory antialiased selection:bg-gold-400 selection:text-navy-950"
+  >
+    <!-- ============================================
+       1. STICKY NAVIGATION BAR
+  ============================================ -->
+    <header
+      class="sticky top-0 z-50 border-b border-gold-400/20 bg-navy-900/85 backdrop-blur-xl"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
+      >
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="assets/images/logo.png"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://placehold.co/88x88/0B132B/D4AF37?text=LI';
+            "
+            alt="Live Invitation Logo"
+            class="h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-lg"
+          />
+          <div class="leading-none">
+            <span
+              class="block font-cinzel font-bold text-base sm:text-lg max-[600px]:text-[10px] tracking-[0.16em] max-[600px]:tracking-[0.1em] text-gold-foil"
+              >LIVE INVITATION</span
+            >
+            <span
+              class="block text-[10px] max-[600px]:text-[8px] tracking-[0.22em] max-[600px]:tracking-[0.16em] text-ivory/55 uppercase mt-1 max-[600px]:mt-0.5"
+              >liveinvitation.in</span
+            >
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav
+          class="hidden lg:flex items-center gap-7 text-sm font-medium text-ivory/80"
+        >
+          <a href="index.html" class="hover:text-gold-200 transition-colors"
+            >Home</a
+          >
+          <a
+            href="portfolio.html"
+            class="text-gold-300 font-semibold border-b border-gold-300/70 pb-0.5"
+            >Portfolio</a
+          >
+          <a
+            href="index.html#pricing"
+            class="hover:text-gold-200 transition-colors"
+            >Pricing</a
+          >
+          <a
+            href="index.html#order-form"
+            class="hover:text-gold-200 transition-colors"
+            >Order Form</a
+          >
+        </nav>
+
+        <!-- Header Right Actions -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="
+              openWhatsApp(
+                'Hi Live Invitation! I am browsing your 12 templates and would like to book one.',
+              )
+            "
+            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-whatsapp/20 cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4 fill-current shrink-0"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"
+              />
+            </svg>
+            <span class="hidden sm:inline">Chat on WhatsApp</span>
+            <span class="sm:hidden">WhatsApp</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="lg:hidden p-2 rounded-xl border border-gold-400/30 text-gold-200 hover:bg-navy-800 cursor-pointer"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden border-t border-gold-400/15 bg-navy-900/95 px-5 py-4 space-y-3 text-sm font-medium text-ivory/85"
+      >
+        <a href="index.html" class="block py-1.5 hover:text-gold-200">Home</a>
+        <a
+          href="portfolio.html"
+          class="block py-1.5 text-gold-300 font-semibold"
+          >Portfolio</a
+        >
+        <a href="index.html#pricing" class="block py-1.5 hover:text-gold-200"
+          >Pricing</a
+        >
+        <a href="index.html#order-form" class="block py-1.5 hover:text-gold-200"
+          >Order Form</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================
+         2. HEADER BANNER & FILTER TABS
+    ============================================ -->
+      <section class="pt-14 pb-10 sm:pt-20 sm:pb-12 px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+          <p
+            class="font-cinzel text-gold-300 text-xs tracking-[0.32em] uppercase mb-3"
+          >
+            Complete Template Collection
+          </p>
+          <h1
+            class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory leading-tight mb-4"
+          >
+            Explore All
+            <span class="text-gold-foil italic">12 Live Invitations</span>
+          </h1>
+          <p class="text-sm sm:text-base text-ivory/70 max-w-2xl mx-auto mb-9">
+            Hover or tap any smartphone frame to pause the auto-scroll preview.
+            Click <strong class="text-gold-200">Live Demo</strong> to open the
+            full interactive experience.
+          </p>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div
+            class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+            role="tablist"
+            aria-label="Filter templates by category"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-tab active-tab px-5 py-2.5 rounded-full border border-gold-400/35 bg-navy-800/70 text-xs sm:text-sm text-ivory/85 cursor-pointer"
+            >
+              All (12)
+            </button>
+            <button
+              type="button"
+              data-filter="unique"
+              class="filter-tab px-5 py-2.5 rounded-full border border-gold-400/35 bg-navy-800/70 hover:border-gold-300/60 text-xs sm:text-sm text-ivory/85 cursor-pointer"
+            >
+              Unique / Viral (6)
+            </button>
+            <button
+              type="button"
+              data-filter="wedding"
+              class="filter-tab px-5 py-2.5 rounded-full border border-gold-400/35 bg-navy-800/70 hover:border-gold-300/60 text-xs sm:text-sm text-ivory/85 cursor-pointer"
+            >
+              Wedding (8)
+            </button>
+            <button
+              type="button"
+              data-filter="events"
+              class="filter-tab px-5 py-2.5 rounded-full border border-gold-400/35 bg-navy-800/70 hover:border-gold-300/60 text-xs sm:text-sm text-ivory/85 cursor-pointer"
+            >
+              Events (4)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         3. ALL 12 TEMPLATES SMARTPHONE GRID
+    ============================================ -->
+      <section class="py-10 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div
+            id="portfolio-grid"
+            class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-14"
+          >
+            <!-- 1. Royal Passport / Boarding Pass -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-1 text-center"
+                    style="background: #faf6ee; color: #0f172a"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-7 border-b-2 border-gold-400/50"
+                      style="
+                        background: linear-gradient(
+                          155deg,
+                          #0c152b 0%,
+                          #070b18 65%,
+                          #050812 100%
+                        );
+                        color: #f3d97e;
+                      "
+                    >
+                      <p
+                        class="text-[7px] tracking-[0.3em] uppercase text-gold-200/75 mb-2"
+                      >
+                        Republic of Love
+                      </p>
+                      <div
+                        class="w-11 h-11 mx-auto rounded-full border border-gold-300/75 bg-gold-400/10 flex items-center justify-center text-base mb-2.5"
+                      >
+                        🌐
+                      </div>
+                      <h4
+                        class="font-cinzel text-base font-bold tracking-[0.12em] text-gold-200 leading-tight"
+                      >
+                        PASSPORT<br />TO FOREVER
+                      </h4>
+                      <p class="font-serif italic text-xs text-gold-100 mt-1.5">
+                        Aarav &amp; Meera
+                      </p>
+                      <p
+                        class="font-mono text-[8px] text-gold-200/65 uppercase tracking-widest mt-1"
+                      >
+                        14 Feb 2027 &bull; Udaipur
+                      </p>
+                      <div
+                        class="mt-3 inline-block px-4 py-1.5 rounded-full bg-gold-400 text-navy-950 text-[7px] font-bold uppercase tracking-wider"
+                      >
+                        Open Passport
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-4 border-b border-dashed border-gold-400/40"
+                    >
+                      <p
+                        class="font-mono text-[7px] uppercase tracking-[0.22em] text-navy-800/70 mb-1"
+                      >
+                        Official Wedding Visa
+                      </p>
+                      <div
+                        class="rounded-xl bg-white border border-gold-400/40 p-2.5 text-left font-mono text-[8px] space-y-1 shadow-sm"
+                      >
+                        <p>
+                          <span class="text-slate-400">TO:</span>
+                          <b>Udaipur, Rajasthan</b>
+                        </p>
+                        <p>
+                          <span class="text-slate-400">PASS:</span>
+                          <b>AM-1402-27</b>
+                        </p>
+                        <p>
+                          <span class="text-slate-400">DATE:</span>
+                          <b>14 Feb 2027</b>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-4 py-4 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-white border border-gold-400/45 overflow-hidden shadow-sm"
+                      >
+                        <div
+                          class="bg-amber-500 text-navy-950 px-2.5 py-1 text-[8px] font-bold flex justify-between"
+                        >
+                          <span>🌼 HALDI</span><span>AM-101</span>
+                        </div>
+                        <div
+                          class="p-2 font-mono text-[8px] flex justify-between"
+                        >
+                          <span>13 Feb</span><span>10:30 AM</span
+                          ><span>Yellow</span>
+                        </div>
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-gold-400/45 overflow-hidden shadow-sm"
+                      >
+                        <div
+                          class="bg-navy-800 text-gold-200 px-2.5 py-1 text-[8px] font-bold flex justify-between"
+                        >
+                          <span>✨ SANGEET</span><span>AM-102</span>
+                        </div>
+                        <div
+                          class="p-2 font-mono text-[8px] flex justify-between"
+                        >
+                          <span>13 Feb</span><span>07:00 PM</span
+                          ><span>Glam</span>
+                        </div>
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border-2 border-gold-400 overflow-hidden shadow-sm"
+                      >
+                        <div
+                          class="bg-navy-900 text-gold-200 px-2.5 py-1 text-[8px] font-bold flex justify-between"
+                        >
+                          <span>💍 WEDDING</span><span>AM-103</span>
+                        </div>
+                        <div
+                          class="p-2 font-mono text-[8px] flex justify-between"
+                        >
+                          <span>14 Feb</span><span>06:00 PM</span
+                          ><span>Royal</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 bg-navy-900 text-gold-200">
+                      <p class="font-serif text-xs mb-2">Taj Lake Palace</p>
+                      <div
+                        class="py-1.5 rounded-full bg-gold-400 text-navy-950 text-[8px] uppercase font-bold"
+                      >
+                        Check-In Now
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Royal Passport / Boarding Pass
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Destination Wedding
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Boarding Pass</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Visa Stamp</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/royal-passport-boarding-pass.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Royal Passport / Boarding Pass* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Netflix / OTT Streaming Invite -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-2 text-center"
+                    style="background: #141414; color: #ffffff"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-6 border-b border-white/10"
+                      style="
+                        background: radial-gradient(
+                          circle at top,
+                          #222 0%,
+                          #0b0b0b 100%
+                        );
+                      "
+                    >
+                      <p
+                        class="font-cinzel text-lg font-extrabold tracking-[0.14em] text-[#E50914] leading-none"
+                      >
+                        R &amp; K
+                      </p>
+                      <p
+                        class="text-[7px] tracking-[0.3em] uppercase text-white/55 mt-1 mb-3"
+                      >
+                        Who's Watching?
+                      </p>
+                      <div class="grid grid-cols-3 gap-2">
+                        <div
+                          class="rounded-lg bg-gradient-to-br from-rose-400 to-pink-600 h-11 flex items-center justify-center text-[8px] font-bold"
+                        >
+                          Bride
+                        </div>
+                        <div
+                          class="rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-600 h-11 flex items-center justify-center text-[8px] font-bold"
+                        >
+                          Groom
+                        </div>
+                        <div
+                          class="rounded-lg bg-gradient-to-br from-[#E50914] to-black h-11 flex items-center justify-center text-[8px] font-bold border border-white/30"
+                        >
+                          Guest
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-6 text-left"
+                      style="
+                        background: linear-gradient(
+                          180deg,
+                          #1f1f1f 0%,
+                          #141414 100%
+                        );
+                      "
+                    >
+                      <p
+                        class="text-[7px] font-bold tracking-[0.28em] uppercase text-[#E50914] mb-1"
+                      >
+                        N &bull; Wedding Special
+                      </p>
+                      <h4 class="font-serif text-lg font-bold leading-tight">
+                        Rohan Weds Kareena
+                      </h4>
+                      <p class="text-[8px] text-[#46D369] font-bold mt-1">
+                        99% Match &bull; 3 Episodes &bull; 4K
+                      </p>
+                      <div class="flex gap-2 mt-3">
+                        <span
+                          class="px-3 py-1 rounded bg-white text-black text-[8px] font-bold"
+                          >▶ Play</span
+                        >
+                        <span
+                          class="px-3 py-1 rounded bg-white/20 text-white text-[8px] font-bold"
+                          >+ My List</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-4 space-y-2 text-left">
+                      <p
+                        class="text-[8px] font-bold tracking-[0.2em] uppercase text-[#E50914]"
+                      >
+                        Season 1 &bull; Episodes
+                      </p>
+                      <div
+                        class="rounded-lg bg-[#1C1C1C] border border-white/10 p-2.5"
+                      >
+                        <b class="text-[9px] block">S1 E1: The Haldi Chaos</b
+                        ><span class="text-[7px] text-white/60"
+                          >14 Feb &bull; 10:00 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-lg bg-[#1C1C1C] border border-white/10 p-2.5"
+                      >
+                        <b class="text-[9px] block">S1 E2: Sangeet Night</b
+                        ><span class="text-[7px] text-white/60"
+                          >14 Feb &bull; 7:30 PM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-lg bg-[#1C1C1C] border border-[#E50914]/50 p-2.5"
+                      >
+                        <b class="text-[9px] block">S1 E3: The Grand Finale</b
+                        ><span class="text-[7px] text-white/60"
+                          >15 Feb &bull; 6:00 PM</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-5 bg-[#0B0B0B] border-t border-white/10"
+                    >
+                      <p class="text-[9px] text-white/80 mb-2">
+                        The Oberoi Udaivilas
+                      </p>
+                      <div
+                        class="py-1.5 rounded bg-[#E50914] text-white text-[8px] uppercase font-bold"
+                      >
+                        Confirm Attendance
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Netflix / OTT Streaming Invite
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Cinematic Wedding
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Profile Intro</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Episodes</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/netflix-ott-wedding.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Netflix / OTT Streaming Invite* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Vintage Newspaper / Magazine -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-3 text-center"
+                    style="background: #f7f3e8; color: #1a1a1a"
+                  >
+                    <div class="px-4 pt-12 pb-5 border-b-2 border-[#1A1A1A]">
+                      <p
+                        class="text-[7px] uppercase tracking-[0.25em] text-[#9E7B2E] font-bold mb-1"
+                      >
+                        Special Wedding Edition
+                      </p>
+                      <h4
+                        class="font-cinzel text-base font-extrabold tracking-wide leading-tight"
+                      >
+                        THE WEDDING<br />TIMES
+                      </h4>
+                      <div
+                        class="border-y border-[#1A1A1A] py-1 my-2 text-[7px] uppercase tracking-widest"
+                      >
+                        Vol. 01 &bull; Udaipur &bull; 14 Feb
+                      </div>
+                      <h5
+                        class="font-serif italic text-sm font-bold leading-snug"
+                      >
+                        Rohan &amp; Kareena<br />Tie the Knot!
+                      </h5>
+                    </div>
+                    <div class="px-4 py-4 border-b border-[#C8BEA8]">
+                      <div
+                        class="w-full h-24 bg-[#EFE9D8] border border-[#1A1A1A] p-1 mb-2"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=60"
+                          onerror="
+                            this.onerror = null;
+                            this.src =
+                              'https://placehold.co/300x180/EFE9D8/1A1A1A?text=Rohan+%26+Kareena';
+                          "
+                          alt="Wedding Times Preview"
+                          class="w-full h-full object-cover grayscale contrast-125"
+                        />
+                      </div>
+                      <p
+                        class="text-[8px] text-left leading-relaxed text-[#4A463E]"
+                      >
+                        Two beloved families unite for three unforgettable days
+                        of celebration, music, and joy.
+                      </p>
+                    </div>
+                    <div class="px-4 py-4 space-y-2 text-left">
+                      <div
+                        class="border-b border-dotted border-[#C8BEA8] pb-1.5"
+                      >
+                        <b class="text-[9px] block">Haldi Morning</b
+                        ><span class="text-[7px] text-[#6E685C]"
+                          >13 Feb &bull; 10:30 AM &bull; Yellow</span
+                        >
+                      </div>
+                      <div
+                        class="border-b border-dotted border-[#C8BEA8] pb-1.5"
+                      >
+                        <b class="text-[9px] block">Sangeet Night</b
+                        ><span class="text-[7px] text-[#6E685C]"
+                          >13 Feb &bull; 07:30 PM &bull; Glam</span
+                        >
+                      </div>
+                      <div class="pb-1">
+                        <b class="text-[9px] block">The Royal Wedding</b
+                        ><span class="text-[7px] text-[#6E685C]"
+                          >14 Feb &bull; 06:00 PM &bull; Royal</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-5 bg-[#FAF7F0] border-t-2 border-dashed border-[#1A1A1A]"
+                    >
+                      <p class="font-serif text-xs font-bold mb-2">
+                        Clip &amp; Reply Coupon
+                      </p>
+                      <div
+                        class="py-1.5 bg-[#1A1A1A] text-[#F7F3E8] text-[8px] uppercase font-bold tracking-widest"
+                      >
+                        Confirm Attendance
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Vintage Newspaper / Magazine
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Editorial Wedding
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >News Columns</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Trivia Quiz</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Coupon RSVP</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/vintage-newspaper-wedding.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Vintage Newspaper / Magazine* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Scratch-to-Reveal & WhatsApp Story -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-4 text-center"
+                    style="background: #0b141a; color: #faf7f0"
+                  >
+                    <div class="px-4 pt-12 pb-6 border-b border-gold-400/20">
+                      <p
+                        class="text-[7px] uppercase tracking-[0.26em] text-gold-300 mb-1"
+                      >
+                        Save The Date
+                      </p>
+                      <h4 class="font-serif text-lg font-bold mb-3">
+                        Rohan &amp; Kareena
+                      </h4>
+                      <div
+                        class="rounded-2xl p-4 border-2 border-gold-400/60 shadow-lg"
+                        style="
+                          background: linear-gradient(
+                            135deg,
+                            #b59124,
+                            #f3d97e,
+                            #d4af37
+                          );
+                        "
+                      >
+                        <p
+                          class="font-cinzel text-[10px] font-extrabold text-navy-950 tracking-wider"
+                        >
+                          SCRATCH TO REVEAL
+                        </p>
+                        <p
+                          class="text-[8px] font-semibold text-navy-950/75 mt-1"
+                        >
+                          14 Feb 2027 &bull; Jaipur
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-4 space-y-2 text-left">
+                      <div
+                        class="flex items-center gap-2 bg-[#1F2C34] px-2.5 py-1.5 rounded-lg mb-2"
+                      >
+                        <span
+                          class="w-5 h-5 rounded-full bg-gold-400/20 text-[7px] font-bold text-gold-200 flex items-center justify-center"
+                          >R&amp;K</span
+                        >
+                        <span class="text-[8px] font-semibold"
+                          >Family Wedding Group</span
+                        >
+                      </div>
+                      <div
+                        class="ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-[#005C4B] px-2.5 py-1.5 text-[8px]"
+                      >
+                        Big news incoming! 🙈
+                      </div>
+                      <div
+                        class="mr-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#202C33] px-2.5 py-1.5 text-[8px]"
+                      >
+                        He popped the question! 💍
+                      </div>
+                      <div
+                        class="mr-auto max-w-[85%] rounded-xl rounded-tl-sm bg-[#202C33] px-2.5 py-1.5 text-[8px]"
+                      >
+                        Jaipur is locked! 🏰
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-5 bg-[#1F2C34] border-t border-gold-400/20"
+                    >
+                      <p class="font-serif text-xs text-gold-200 mb-2">
+                        Rambagh Palace
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-[#25D366] text-[#0B141A] text-[8px] uppercase font-bold"
+                      >
+                        Send RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Scratch Card &amp; WhatsApp Story
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Interactive Wedding
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Scratch Foil</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Confetti</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Chat Story</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/scratch-whatsapp-story.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Scratch-to-Reveal & WhatsApp Story* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Neon Birthday Bash (Aarav Turns 25 - VIP Party Pass) -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique events"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-5 text-center"
+                    style="background: #060714; color: #ffffff"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-8"
+                      style="
+                        background: radial-gradient(
+                          circle at top,
+                          rgba(255, 46, 147, 0.35),
+                          rgba(0, 240, 255, 0.12),
+                          #060714
+                        );
+                      "
+                    >
+                      <span
+                        class="inline-block px-2.5 py-0.5 rounded-full bg-[#FF2E93]/20 border border-[#FF2E93] text-[#FF2E93] text-[7px] font-bold uppercase tracking-widest mb-3"
+                        >Admit One &bull; VIP</span
+                      >
+                      <h4
+                        class="font-sans text-3xl font-extrabold leading-none"
+                      >
+                        AARAV<br /><span class="text-[#00F0FF]">TURNS 25</span>
+                      </h4>
+                      <p
+                        class="text-[8px] uppercase tracking-[0.2em] text-zinc-400 mt-3"
+                      >
+                        20 Feb 2027 &bull; Lucknow
+                      </p>
+                      <div
+                        class="mt-4 inline-block px-4 py-1.5 rounded-full text-[8px] font-bold uppercase"
+                        style="
+                          background: linear-gradient(90deg, #ff2e93, #00f0ff);
+                        "
+                      >
+                        Unlock VIP Pass
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 border-y border-zinc-800">
+                      <p
+                        class="text-[7px] uppercase tracking-[0.25em] text-[#00F0FF] mb-2"
+                      >
+                        DJ Drops In
+                      </p>
+                      <div class="grid grid-cols-4 gap-1.5 text-[10px]">
+                        <div
+                          class="rounded-lg bg-zinc-900 border border-[#FF2E93]/40 py-2"
+                        >
+                          <b class="text-[#FF2E93]">52</b>
+                        </div>
+                        <div
+                          class="rounded-lg bg-zinc-900 border border-[#00F0FF]/40 py-2"
+                        >
+                          <b class="text-[#00F0FF]">04</b>
+                        </div>
+                        <div
+                          class="rounded-lg bg-zinc-900 border border-[#FFC857]/40 py-2"
+                        >
+                          <b class="text-[#FFC857]">36</b>
+                        </div>
+                        <div
+                          class="rounded-lg bg-zinc-900 border border-[#FF2E93]/40 py-2"
+                        >
+                          <b class="text-white">19</b>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#FF2E93] p-2.5"
+                      >
+                        <b class="text-[10px] block"
+                          >8:00 PM &bull; Welcome Drinks</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >Red Carpet Entry</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#00F0FF] p-2.5"
+                      >
+                        <b class="text-[10px] block">9:30 PM &bull; Live DJ</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >EDM &amp; Bollywood</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#FFC857] p-2.5"
+                      >
+                        <b class="text-[10px] block"
+                          >12:00 AM &bull; Cake Cutting</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >Midnight Toast</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 bg-zinc-950 border-t border-zinc-800">
+                      <p class="text-[10px] font-bold text-[#00F0FF] mb-2">
+                        Sky Lounge, Gomti Nagar
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full text-[8px] font-bold uppercase text-white"
+                        style="
+                          background: linear-gradient(90deg, #ff2e93, #9d4edd);
+                        "
+                      >
+                        Claim VIP Pass
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Neon Birthday Bash — VIP Pass
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Aarav Turns 25
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Admit One</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >DJ Countdown</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/vip-birthday-party-pass.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Neon Birthday Bash — VIP Party Pass* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Polaroid Love Story — Engagement -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="unique events"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-6 text-center"
+                    style="background: #faf6f0; color: #2c2623"
+                  >
+                    <div class="px-4 pt-12 pb-6">
+                      <p
+                        class="text-[8px] uppercase tracking-[0.25em] text-[#B97F8C] font-semibold mb-1"
+                      >
+                        We Said Yes
+                      </p>
+                      <h4 class="font-serif text-lg font-bold leading-tight">
+                        Rohan &amp; Kareena
+                      </h4>
+                      <p
+                        class="text-[8px] text-[#5F5550] uppercase tracking-widest mt-1 mb-4"
+                      >
+                        28 Jan 2027 &bull; Engagement
+                      </p>
+                      <div
+                        class="w-32 mx-auto bg-[#FFFDF9] p-2 pb-5 shadow-md border border-black/5 -rotate-3 mb-3"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=300&q=60"
+                          onerror="
+                            this.onerror = null;
+                            this.src =
+                              'https://placehold.co/240x200/F4E3E7/2C2623?text=The+Proposal';
+                          "
+                          alt="Polaroid Preview"
+                          class="w-full h-24 object-cover"
+                        />
+                        <p class="text-[9px] italic text-[#2C2623] mt-1.5">
+                          The Proposal
+                        </p>
+                      </div>
+                    </div>
+                    <div class="px-4 py-4 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-[#FFFDF9] border border-[#D8A7B1]/45 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[9px] text-[#B97F8C] block"
+                          >6:00 PM &bull; Ring Exchange</b
+                        ><span class="text-[8px] text-[#5F5550]"
+                          >Rose Courtyard</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-[#FFFDF9] border border-[#8A9A86]/45 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[9px] text-[#6C7D68] block"
+                          >7:30 PM &bull; Cocktail Dinner</b
+                        ><span class="text-[8px] text-[#5F5550]"
+                          >Fairy-Lit Terrace</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-[#FFFDF9] border border-[#C5A059]/45 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[9px] text-[#C5A059] block"
+                          >9:30 PM &bull; After-Party</b
+                        ><span class="text-[8px] text-[#5F5550]"
+                          >Music &amp; Dance</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-5 bg-[#F1EAE0] border-t border-[#C5A059]/30"
+                    >
+                      <p class="font-serif text-xs mb-2">
+                        Taj Palace, New Delhi
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-[#B97F8C] text-white text-[8px] uppercase font-bold"
+                      >
+                        Pin My RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Polaroid Love Story
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Unique / Viral &bull; Engagement Ceremony
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Polaroid Wall</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Wax Seal</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/engagement-polaroid-story.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Polaroid Love Story (Engagement)* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Royal Navy & Gold -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-1 text-center"
+                    style="background: #0b132b; color: #f6eedf"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-8 border-b border-gold-400/25"
+                      style="
+                        background: radial-gradient(
+                          circle at top,
+                          rgba(212, 175, 55, 0.22),
+                          #070d1f
+                        );
+                      "
+                    >
+                      <p
+                        class="text-[8px] tracking-[0.28em] uppercase text-gold-300 mb-2"
+                      >
+                        Royal Wedding
+                      </p>
+                      <div
+                        class="w-12 h-12 mx-auto rounded-full bg-gold-400/20 border-2 border-gold-300 flex items-center justify-center font-serif font-bold text-gold-200 text-sm mb-3"
+                      >
+                        A&amp;A
+                      </div>
+                      <h4
+                        class="font-serif text-2xl font-bold text-gold-200 leading-tight"
+                      >
+                        Aarav<br /><span class="text-sm italic font-normal"
+                          >&amp;</span
+                        ><br />Ananya
+                      </h4>
+                      <p
+                        class="text-[9px] tracking-[0.2em] uppercase text-ivory/70 mt-3"
+                      >
+                        14 Feb 2027 &bull; Udaipur
+                      </p>
+                      <div
+                        class="mt-4 inline-block px-4 py-1.5 rounded-full bg-gold-400 text-navy-950 text-[8px] font-bold uppercase tracking-wider"
+                      >
+                        Open Seal
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 border-b border-gold-400/15">
+                      <p
+                        class="text-[8px] uppercase tracking-[0.25em] text-gold-300 mb-3"
+                      >
+                        Countdown
+                      </p>
+                      <div class="grid grid-cols-4 gap-1.5 text-[10px]">
+                        <div
+                          class="rounded-lg bg-navy-800 border border-gold-400/30 py-2"
+                        >
+                          <b class="block text-gold-200">45</b
+                          ><span class="text-[7px] text-ivory/60">D</span>
+                        </div>
+                        <div
+                          class="rounded-lg bg-navy-800 border border-gold-400/30 py-2"
+                        >
+                          <b class="block text-gold-200">12</b
+                          ><span class="text-[7px] text-ivory/60">H</span>
+                        </div>
+                        <div
+                          class="rounded-lg bg-navy-800 border border-gold-400/30 py-2"
+                        >
+                          <b class="block text-gold-200">34</b
+                          ><span class="text-[7px] text-ivory/60">M</span>
+                        </div>
+                        <div
+                          class="rounded-lg bg-navy-800 border border-gold-400/30 py-2"
+                        >
+                          <b class="block text-gold-200">58</b
+                          ><span class="text-[7px] text-ivory/60">S</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-navy-800/90 border border-gold-400/25 p-2.5"
+                      >
+                        <b class="text-[10px] text-gold-200 block"
+                          >🌼 Haldi Ceremony</b
+                        ><span class="text-[8px] text-ivory/65"
+                          >13 Feb &bull; 10:30 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-navy-800/90 border border-gold-400/25 p-2.5"
+                      >
+                        <b class="text-[10px] text-gold-200 block"
+                          >✨ Sangeet Night</b
+                        ><span class="text-[8px] text-ivory/65"
+                          >13 Feb &bull; 7:00 PM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-navy-800/90 border border-gold-400/45 p-2.5"
+                      >
+                        <b class="text-[10px] text-gold-200 block"
+                          >💍 Royal Wedding</b
+                        ><span class="text-[8px] text-ivory/65"
+                          >14 Feb &bull; 11:15 AM</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-6 border-t border-gold-400/20 bg-navy-950"
+                    >
+                      <p class="font-serif text-gold-200 text-sm mb-2">
+                        Taj Lake Palace
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-gold-400 text-navy-950 text-[8px] uppercase font-bold"
+                      >
+                        Send RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Royal Navy &amp; Gold
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Wedding &bull; Without Photo
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Live Music</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >RSVP</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/royal-navy-gold.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Royal Navy & Gold* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. Maroon & Ivory Traditional -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-2 text-center"
+                    style="background: #fff8ee; color: #5a0f1d"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-8"
+                      style="
+                        background: linear-gradient(
+                          180deg,
+                          #5a0f1d 0%,
+                          #3b0812 100%
+                        );
+                        color: #f3df9a;
+                      "
+                    >
+                      <p
+                        class="text-[7px] tracking-[0.28em] uppercase text-gold-200/80 mb-2"
+                      >
+                        || Shree Ganeshay Namah ||
+                      </p>
+                      <h4 class="font-serif text-2xl font-bold leading-tight">
+                        Rohan<br /><span class="text-sm italic font-normal"
+                          >&amp;</span
+                        ><br />Ananya
+                      </h4>
+                      <p
+                        class="text-[9px] tracking-[0.2em] uppercase text-ivory/80 mt-2"
+                      >
+                        Shubh Vivah &bull; Jaipur
+                      </p>
+                      <div
+                        class="mt-4 inline-block px-4 py-1.5 rounded-full bg-gold-400 text-[#3B0812] text-[8px] font-bold uppercase tracking-wider"
+                      >
+                        21 Feb 2027
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 border-b border-gold-400/30">
+                      <p
+                        class="font-serif italic text-[10px] text-[#5A0F1D]/85"
+                      >
+                        With the blessings of our elders, we invite you to
+                        celebrate our union.
+                      </p>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-white border border-gold-400/50 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">🌼 Haldi Ceremony</b
+                        ><span class="text-[8px] text-[#731628]"
+                          >20 Feb &bull; 10:00 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-gold-400/50 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">🌿 Mehndi &amp; Sangeet</b
+                        ><span class="text-[8px] text-[#731628]"
+                          >20 Feb &bull; 4:30 PM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-[#5A0F1D] text-gold-200 border border-gold-400 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">💍 Baraat &amp; Pheras</b
+                        ><span class="text-[8px] text-ivory/80"
+                          >21 Feb &bull; 11:00 AM</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 bg-[#5A0F1D] text-ivory">
+                      <p class="font-serif text-gold-200 text-sm mb-2">
+                        Rambagh Palace
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-gold-400 text-[#3B0812] text-[8px] uppercase font-bold"
+                      >
+                        Confirm RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Maroon &amp; Ivory Traditional
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Shaadi / Nikah &bull; Without Photo
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Petals</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Live Music</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >RSVP</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/maroon-ivory-traditional.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Maroon & Ivory Traditional* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Pastel Floral Photo -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-3 text-center"
+                    style="background: #fdfbf7; color: #2d2a26"
+                  >
+                    <div
+                      class="px-4 pt-10 pb-6"
+                      style="
+                        background: radial-gradient(
+                          circle at top,
+                          rgba(232, 180, 184, 0.35),
+                          #fdfbf7
+                        );
+                      "
+                    >
+                      <p
+                        class="text-[8px] tracking-[0.26em] uppercase text-[#5C7C6D] font-bold mb-2"
+                      >
+                        Engagement / Wedding
+                      </p>
+                      <div
+                        class="w-32 h-40 mx-auto rounded-t-full rounded-b-xl overflow-hidden border-4 border-white shadow-md mb-3"
+                      >
+                        <img
+                          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=70"
+                          onerror="
+                            this.onerror = null;
+                            this.src =
+                              'https://placehold.co/300x380/E8B4B8/FFFFFF?text=Kabir+%26+Meera';
+                          "
+                          alt="Kabir and Meera Preview"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <h4
+                        class="font-serif text-xl font-semibold text-[#2D2A26]"
+                      >
+                        Kabir &amp; Meera
+                      </h4>
+                      <p
+                        class="text-[8px] uppercase tracking-[0.2em] text-[#C47D85] font-semibold mt-1"
+                      >
+                        14 March 2027
+                      </p>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-white border border-[#E8B4B8]/50 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] text-[#2D2A26] block"
+                          >First Meet &bull; 2022</b
+                        ><span class="text-[8px] text-[#57524B]"
+                          >A rainy café afternoon in Jaipur</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-[#A9C2B5]/60 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] text-[#2D2A26] block"
+                          >The Proposal &bull; 2026</b
+                        ><span class="text-[8px] text-[#57524B]"
+                          >Sunset overlooking Lake Pichola</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      class="px-4 py-6 bg-[#EFF4F1] border-t border-[#D8E3DC]"
+                    >
+                      <p class="font-serif text-sm text-[#2D2A26] mb-2">
+                        The Oberoi Udaivilas
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-[#7A9A8B] text-white text-[8px] uppercase font-bold tracking-wider"
+                      >
+                        Send RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Pastel Floral Photo
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Day Wedding &bull; With Photo Gallery
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Photo Gallery</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Story</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >RSVP</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/pastel-floral-photo.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Pastel Floral Photo* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Emerald Destination — Rohan Weds Kareena -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="wedding"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-4 text-center"
+                    style="background: #fbf8f3; color: #0f3d2e"
+                  >
+                    <div class="relative h-56 overflow-hidden bg-[#0F3D2E]">
+                      <img
+                        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=70"
+                        onerror="
+                          this.onerror = null;
+                          this.src =
+                            'https://placehold.co/320x400/0F3D2E/E6C79C?text=Rohan+%26+Kareena';
+                        "
+                        alt="Rohan Weds Kareena Preview"
+                        class="w-full h-full object-cover opacity-85"
+                      />
+                      <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#071F17] via-transparent to-transparent"
+                      ></div>
+                      <div
+                        class="absolute bottom-4 left-0 right-0 px-3 text-white"
+                      >
+                        <p
+                          class="text-[7px] tracking-[0.25em] uppercase text-[#E6C79C]"
+                        >
+                          Destination Wedding
+                        </p>
+                        <h4 class="font-serif text-xl font-semibold">
+                          Rohan
+                          <span class="italic font-normal text-[#E6C79C]"
+                            >Weds</span
+                          >
+                          Kareena
+                        </h4>
+                      </div>
+                    </div>
+                    <div class="px-4 py-4 bg-[#0F3D2E] text-[#E6C79C]">
+                      <div class="grid grid-cols-4 gap-1.5 text-[9px]">
+                        <div class="rounded-full bg-[#071F17] py-1.5">
+                          <b>45</b>D
+                        </div>
+                        <div class="rounded-full bg-[#071F17] py-1.5">
+                          <b>09</b>H
+                        </div>
+                        <div class="rounded-full bg-[#071F17] py-1.5">
+                          <b>21</b>M
+                        </div>
+                        <div class="rounded-full bg-[#071F17] py-1.5">
+                          <b>10</b>S
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-white border border-[#E6C79C]/60 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">🌿 Mehendi Garden</b
+                        ><span class="text-[8px] text-[#185440]"
+                          >13 Feb &bull; 11:00 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-[#E6C79C]/60 p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">✨ Sangeet Night</b
+                        ><span class="text-[8px] text-[#185440]"
+                          >13 Feb &bull; 7:30 PM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-[#0F3D2E] text-[#E6C79C] p-2.5 shadow-sm"
+                      >
+                        <b class="text-[10px] block">💍 The Pheras</b
+                        ><span class="text-[8px] text-white/80"
+                          >14 Feb &bull; 11:15 AM</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 bg-[#071F17] text-[#FBF8F3]">
+                      <p class="font-serif text-sm text-[#E6C79C] mb-2">
+                        The Leela Palace, Udaipur
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-[#D97757] text-white text-[8px] uppercase font-bold"
+                      >
+                        Confirm RSVP
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Emerald Destination
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Rohan Weds Kareena &bull; Photo Wedding
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Ken Burns</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Lightbox</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >RSVP</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/emerald-destination-wedding.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Emerald Destination (Rohan Weds Kareena)* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. Classic Neon Birthday Bash -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="events"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-5 text-center"
+                    style="background: #09090b; color: #ffffff"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-8"
+                      style="
+                        background: radial-gradient(
+                          circle at top,
+                          rgba(255, 46, 147, 0.35),
+                          rgba(0, 240, 255, 0.12),
+                          #09090b
+                        );
+                      "
+                    >
+                      <span
+                        class="inline-block px-2.5 py-0.5 rounded-full bg-[#FF2E93]/20 border border-[#FF2E93] text-[#FF2E93] text-[7px] font-bold uppercase tracking-widest mb-3"
+                        >Party Night</span
+                      >
+                      <h4
+                        class="font-sans text-3xl font-extrabold leading-none"
+                      >
+                        BIRTHDAY<br /><span class="text-[#00F0FF]">BASH</span>
+                      </h4>
+                      <p
+                        class="text-[8px] uppercase tracking-[0.2em] text-zinc-400 mt-3"
+                      >
+                        Neon Theme &bull; Music
+                      </p>
+                      <div
+                        class="mt-4 inline-block px-4 py-1.5 rounded-full text-[8px] font-bold uppercase"
+                        style="
+                          background: linear-gradient(90deg, #ff2e93, #00f0ff);
+                        "
+                      >
+                        Enter Party
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#FF2E93] p-2.5"
+                      >
+                        <b class="text-[10px] block"
+                          >8:00 PM &bull; Welcome Drinks</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >Red Carpet Entry</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#00F0FF] p-2.5"
+                      >
+                        <b class="text-[10px] block">9:00 PM &bull; Live DJ</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >EDM &amp; Bollywood</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-zinc-900 border-l-2 border-[#FFE600] p-2.5"
+                      >
+                        <b class="text-[10px] block"
+                          >10:30 PM &bull; Cake Cutting</b
+                        ><span class="text-[8px] text-zinc-400"
+                          >Rooftop Toast</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 bg-zinc-950 border-t border-zinc-800">
+                      <p class="text-[10px] font-bold text-[#00F0FF] mb-2">
+                        Sky Lounge
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full text-[8px] font-bold uppercase text-white"
+                        style="
+                          background: linear-gradient(90deg, #ff2e93, #9d4edd);
+                        "
+                      >
+                        Join Guestlist
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Classic Neon Birthday Bash
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Birthday &bull; Party / Event
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Confetti</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Live DJ</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >RSVP</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/neon-birthday-bash.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Classic Neon Birthday Bash* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12. Griha Pravesh & Puja -->
+            <article
+              class="template-item flex flex-col items-center"
+              data-category="events"
+            >
+              <div class="phone-frame mb-6">
+                <div class="dynamic-island"></div>
+                <div class="phone-screen">
+                  <div
+                    class="preview-track delay-scroll-6 text-center"
+                    style="background: #fdf6ec; color: #2b2118"
+                  >
+                    <div
+                      class="px-4 pt-12 pb-8"
+                      style="
+                        background: linear-gradient(
+                          180deg,
+                          #234732 0%,
+                          #193525 100%
+                        );
+                        color: #efe0a7;
+                      "
+                    >
+                      <div class="text-3xl mb-2">🪔</div>
+                      <p class="text-[7px] uppercase tracking-[0.25em] mb-1">
+                        || Shree Ganeshay Namah ||
+                      </p>
+                      <h4 class="font-serif text-xl font-bold">
+                        Shubh Griha Pravesh
+                      </h4>
+                      <p class="text-[10px] italic text-white/85 mt-1">
+                        “Shanti Nilayam”
+                      </p>
+                      <div
+                        class="mt-4 inline-block px-4 py-1.5 rounded-full bg-[#C85A32] text-white text-[8px] font-bold uppercase"
+                      >
+                        Light the Diya
+                      </div>
+                    </div>
+                    <div class="px-4 py-5 border-b border-[#B8860B]/25">
+                      <p class="font-serif italic text-[10px] text-[#2D5A3F]">
+                        The Verma Family joyfully welcomes you to our new home.
+                      </p>
+                    </div>
+                    <div class="px-4 py-5 space-y-2.5 text-left">
+                      <div
+                        class="rounded-xl bg-white border border-[#B8860B]/35 p-2.5"
+                      >
+                        <b class="text-[10px] text-[#2D5A3F] block"
+                          >🪔 Ganesh Puja &amp; Kalash</b
+                        ><span class="text-[8px] text-[#5C4B3B]"
+                          >24 Jan &bull; 9:00 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-[#B8860B]/35 p-2.5"
+                      >
+                        <b class="text-[10px] text-[#2D5A3F] block"
+                          >🔥 Havan &amp; Entry</b
+                        ><span class="text-[8px] text-[#5C4B3B]"
+                          >24 Jan &bull; 10:30 AM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-[#B8860B]/35 p-2.5"
+                      >
+                        <b class="text-[10px] text-[#2D5A3F] block"
+                          >📿 Satyanarayan Katha</b
+                        ><span class="text-[8px] text-[#5C4B3B]"
+                          >24 Jan &bull; 12:00 PM</span
+                        >
+                      </div>
+                      <div
+                        class="rounded-xl bg-white border border-[#B8860B]/35 p-2.5"
+                      >
+                        <b class="text-[10px] text-[#2D5A3F] block"
+                          >🍛 Prasad &amp; Lunch</b
+                        ><span class="text-[8px] text-[#5C4B3B]"
+                          >24 Jan &bull; 1:30 PM</span
+                        >
+                      </div>
+                    </div>
+                    <div class="px-4 py-6 bg-[#193525] text-[#EFE0A7]">
+                      <p class="font-serif text-sm mb-2">
+                        Indiranagar, Lucknow
+                      </p>
+                      <div
+                        class="py-1.5 rounded-full bg-[#C85A32] text-white text-[8px] uppercase font-bold"
+                      >
+                        Send Blessings
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card rounded-2xl p-5 w-full max-w-[330px]">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-lg font-bold text-ivory">
+                    Griha Pravesh &amp; Puja
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold shrink-0"
+                    >₹299</span
+                  >
+                </div>
+                <p class="text-xs text-ivory/60 mb-3">
+                  Housewarming &bull; Shanti Nilayam
+                </p>
+                <div
+                  class="flex flex-wrap gap-1.5 mb-4 text-[10px] font-medium text-gold-100/80"
+                >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Diya Entry</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Temple Chime</span
+                  >
+                  <span
+                    class="px-2 py-0.5 rounded-md bg-navy-700/80 border border-gold-400/20"
+                    >Maps</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a
+                    href="templates/griha-pravesh-puja.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-gold py-2.5 rounded-xl text-xs text-center"
+                    >Live Demo</a
+                  >
+                  <button
+                    type="button"
+                    onclick="
+                      openWhatsApp(
+                        'Hi Live Invitation! I want to book the *Griha Pravesh & Puja* (₹299) template.',
+                      )
+                    "
+                    class="py-2.5 rounded-xl bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Book on WA
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. BOTTOM CUSTOM DESIGN CTA
+    ============================================ -->
+      <section
+        class="py-16 px-4 sm:px-6 lg:px-8 border-t border-gold-400/15 bg-navy-900/60"
+      >
+        <div
+          class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-12 text-center border-gold-400/40"
+        >
+          <p
+            class="font-cinzel text-gold-300 text-xs tracking-[0.3em] uppercase mb-3"
+          >
+            Bespoke Creations
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-4">
+            Want a
+            <span class="text-gold-foil italic">100% Custom Design?</span>
+          </h2>
+          <p
+            class="text-sm sm:text-base text-ivory/75 max-w-xl mx-auto mb-8 leading-relaxed"
+          >
+            Have a unique theme, color palette, or storyline in mind? Our
+            designers craft bespoke web invitations from scratch starting at
+            ₹499+.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <a
+              href="index.html#order-form"
+              class="btn-gold w-full sm:w-auto px-8 py-4 rounded-full text-xs sm:text-sm tracking-[0.14em] uppercase"
+            >
+              Request Custom Invite
+            </a>
+            <button
+              type="button"
+              onclick="
+                openWhatsApp(
+                  'Hi Live Invitation! I want a 100% custom digital invitation design.',
+                )
+              "
+              class="w-full sm:w-auto px-8 py-4 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-navy-950 font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer"
+            >
+              Chat on WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================
+       5. CLEAN MINIMAL FOOTER
+  ============================================ -->
+    <footer
+      class="border-t border-gold-400/20 bg-navy-950 py-14 px-4 sm:px-6 lg:px-8"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-10"
+      >
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img
+              src="assets/images/logo.png"
+              onerror="
+                this.onerror = null;
+                this.src = 'https://placehold.co/88x88/0B132B/D4AF37?text=LI';
+              "
+              alt="Live Invitation Logo"
+              class="h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-lg"
+            />
+            <div class="leading-none">
+              <span
+                class="block font-cinzel font-bold text-base sm:text-lg tracking-[0.16em] text-gold-foil"
+                >LIVE INVITATION</span
+              >
+              <span
+                class="block text-[10px] tracking-[0.22em] text-ivory/55 uppercase mt-1"
+                >liveinvitation.in</span
+              >
+            </div>
+          </div>
+          <p class="text-sm text-ivory/65 max-w-xs leading-relaxed">
+            Handcrafted, interactive, animated digital invitations for weddings,
+            engagements, birthdays &amp; housewarmings across India.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4
+            class="font-cinzel text-xs font-bold tracking-[0.22em] uppercase text-gold-300 mb-4"
+          >
+            Quick Links
+          </h4>
+          <ul class="space-y-2.5 text-sm text-ivory/70">
+            <li>
+              <a href="index.html" class="hover:text-gold-200 transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a href="portfolio.html" class="text-gold-200 transition-colors"
+                >All Templates</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#pricing"
+                class="hover:text-gold-200 transition-colors"
+                >Pricing Packages</a
+              >
+            </li>
+            <li>
+              <a
+                href="index.html#order-form"
+                class="hover:text-gold-200 transition-colors"
+                >Order / Enquiry Form</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact (Icon-Only Row) -->
+        <div>
+          <h4
+            class="font-cinzel text-xs font-bold tracking-[0.22em] uppercase text-gold-300 mb-4"
+          >
+            Direct Contact
+          </h4>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="
+                openWhatsApp(
+                  'Hi Live Invitation! I have a query regarding digital invitations.',
+                )
+              "
+              aria-label="WhatsApp"
+              title="WhatsApp"
+              class="w-10 h-10 rounded-full bg-whatsapp/15 border border-whatsapp/35 text-whatsapp flex items-center justify-center hover:bg-whatsapp hover:text-white hover:scale-105 transition-all duration-300 cursor-pointer"
+            >
+              <svg
+                class="w-4 h-4 fill-current"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.95 11.95 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41ZM12.07 21.85h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.87-9.94 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+                />
+              </svg>
+            </button>
+
+            <a
+              href="https://www.instagram.com/liveinvitation?fqnt=MXVmazNlNng2czd2cw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              title="Instagram"
+              class="w-10 h-10 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 flex items-center justify-center hover:border-gold-300 hover:bg-gold-400/20 hover:scale-105 transition-all duration-300"
+            >
+              <svg
+                class="w-4 h-4 fill-current"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.73 1.47 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 12 8a4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.facebook.com/share/14zVNwJbNki/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Facebook"
+              class="w-10 h-10 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 flex items-center justify-center hover:border-gold-300 hover:bg-gold-400/20 hover:scale-105 transition-all duration-300"
+            >
+              <svg
+                class="w-4 h-4 fill-current"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.62h-3.11V24h6.11c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto pt-6 border-t border-gold-400/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/50"
+      >
+        <p>© 2027 Live Invitation (liveinvitation.in). All rights reserved.</p>
+        <p>Made with ❤️ in India</p>
+      </div>
+    </footer>
+
+    <!-- ============================================
+       6. FLOATING WHATSAPP BUTTON
+  ============================================ -->
+    <button
+      type="button"
+      aria-label="Chat on WhatsApp"
+      onclick="
+        openWhatsApp(
+          'Hi Live Invitation! I loved your live templates and want to create one.',
+        )
+      "
+      class="wa-float-btn fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-whatsapp hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-110 cursor-pointer"
+    >
+      <svg
+        class="w-7 h-7 fill-current text-white"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.95 11.95 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41ZM12.07 21.85h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.87-9.94 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+        />
+      </svg>
+    </button>
+
+    <!-- ============================================
+       JAVASCRIPT: WHATSAPP, MOBILE MENU, FILTER TABS
+  ============================================ -->
+    <script>
+      // Clean WhatsApp launcher with pre-filled message
+      function openWhatsApp(message) {
+        const phone = "918318028977";
+        const url =
+          "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      (function () {
+        "use strict";
+
+        // Mobile Navigation Toggle
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener("click", () =>
+            mobileMenu.classList.toggle("hidden"),
+          );
+          mobileMenu
+            .querySelectorAll("a")
+            .forEach((a) =>
+              a.addEventListener("click", () =>
+                mobileMenu.classList.add("hidden"),
+              ),
+            );
+        }
+
+        // Interactive Category Filter Tabs
+        const tabs = document.querySelectorAll(".filter-tab");
+        const items = document.querySelectorAll(".template-item");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const filter = tab.getAttribute("data-filter");
+
+            tabs.forEach((t) => t.classList.remove("active-tab"));
+            tab.classList.add("active-tab");
+
+            items.forEach((item) => {
+              const categories = (
+                item.getAttribute("data-category") || ""
+              ).split(" ");
+              if (filter === "all" || categories.includes(filter)) {
+                item.classList.remove("is-hidden");
+              } else {
+                item.classList.add("is-hidden");
+              }
+            });
+          });
+        });
+
+        // Tap to toggle pause on touch devices for phone frames
+        document.querySelectorAll(".phone-frame").forEach((frame) => {
+          frame.addEventListener(
+            "touchstart",
+            () => {
+              frame.classList.toggle("paused");
+            },
+            { passive: true },
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>

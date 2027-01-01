@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emerald - Destination Wedding Invite | Live Invitation</title>
+    <meta
+      name="description"
+      content="Join us in celebrating the destination wedding of Rohan & Kareena in Udaipur. Crafted with love by Live Invitation (liveinvitation.in)."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              emeraldroyal: {
+                950: "#071F17",
+                900: "#0B2D22",
+                800: "#0F3D2E",
+                700: "#185440",
+                600: "#236E55",
+              },
+              terracotta: {
+                100: "#FCECE7",
+                200: "#F7D2C6",
+                300: "#ECAE99",
+                400: "#E28E71",
+                500: "#D97757",
+                600: "#BC5D3E",
+              },
+              champagne: {
+                100: "#FBF5EA",
+                200: "#F2E3C9",
+                300: "#E6C79C",
+                400: "#D5AE78",
+                500: "#BC9054",
+              },
+              alabaster: {
+                50: "#FFFFFF",
+                100: "#FBF8F3",
+                200: "#F4EFE6",
+                300: "#E8DFD1",
+              },
+            },
+            fontFamily: {
+              display: ['"Playfair Display"', "Georgia", "serif"],
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* ============================================
+       EMERALD, TERRACOTTA & ALABASTER EDITORIAL
+    ============================================ */
+      :root {
+        --emerald: #0f3d2e;
+        --terracotta: #d97757;
+        --champagne: #e6c79c;
+        --alabaster: #fbf8f3;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: var(--alabaster);
+        color: var(--emerald);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Warm sunlit courtyard texture */
+      .bg-courtyard {
+        background-color: #fbf8f3;
+        background-image:
+          radial-gradient(
+            circle at 12% 10%,
+            rgba(217, 119, 87, 0.11) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 88% 75%,
+            rgba(15, 61, 46, 0.06) 0%,
+            transparent 48%
+          ),
+          radial-gradient(circle at 50% 45%, #ffffff 0%, #fbf8f3 65%);
+      }
+
+      /* Soft Champagne Gold Shimmer Text */
+      .text-champagne-foil {
+        background: linear-gradient(
+          135deg,
+          #c79a5e 0%,
+          #f2e3c9 30%,
+          #e6c79c 55%,
+          #fff6e5 78%,
+          #bc9054 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: foilShimmer 6s linear infinite;
+      }
+
+      @keyframes foilShimmer {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      /* Editorial Cards */
+      .card-editorial {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(230, 199, 156, 0.55);
+        box-shadow: 0 14px 40px rgba(15, 61, 46, 0.07);
+      }
+
+      .card-emerald {
+        background: linear-gradient(155deg, #0f3d2e 0%, #09261d 100%);
+        border: 1px solid rgba(230, 199, 156, 0.45);
+        box-shadow: 0 20px 50px rgba(7, 31, 23, 0.28);
+      }
+
+      /* Terracotta Action Button */
+      .btn-terracotta {
+        background: linear-gradient(135deg, #d97757 0%, #bc5d3e 100%);
+        color: #fbf8f3;
+        box-shadow: 0 10px 26px rgba(217, 119, 87, 0.34);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .btn-terracotta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(217, 119, 87, 0.45);
+      }
+
+      /* Ken Burns Slow Zoom */
+      @keyframes kenBurns {
+        0% {
+          transform: scale(1) translate(0, 0);
+        }
+        50% {
+          transform: scale(1.07) translate(-0.8%, -0.8%);
+        }
+        100% {
+          transform: scale(1) translate(0, 0);
+        }
+      }
+      .ken-burns {
+        animation: kenBurns 20s ease-in-out infinite;
+      }
+
+      /* ============================================
+       1. SPLIT-SCREEN VERTICAL SLIDING CURTAIN
+    ============================================ */
+      #curtain-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+
+      .curtain-half {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50.5%;
+        background:
+          radial-gradient(
+            circle at center,
+            rgba(230, 199, 156, 0.12),
+            transparent 70%
+          ),
+          linear-gradient(180deg, #0b2d22 0%, #0f3d2e 50%, #071f17 100%);
+        transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 1;
+      }
+
+      .curtain-left {
+        left: 0;
+        border-right: 1.5px solid rgba(230, 199, 156, 0.55);
+        box-shadow: inset -18px 0 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .curtain-right {
+        right: 0;
+        border-left: 1.5px solid rgba(230, 199, 156, 0.55);
+        box-shadow: inset 18px 0 40px rgba(0, 0, 0, 0.35);
+      }
+
+      #curtain-overlay.opened .curtain-left {
+        transform: translateX(-102%);
+      }
+      #curtain-overlay.opened .curtain-right {
+        transform: translateX(102%);
+      }
+      #curtain-overlay.opened .curtain-card {
+        opacity: 0;
+        transform: scale(1.08);
+        pointer-events: none;
+      }
+      #curtain-overlay.opened {
+        pointer-events: none;
+        visibility: hidden;
+      }
+
+      .curtain-card {
+        position: relative;
+        z-index: 10;
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      /* Scroll Reveal Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.from-left {
+        transform: translateX(-32px);
+      }
+      .reveal.from-right {
+        transform: translateX(32px);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+
+      .delay-100 {
+        transition-delay: 0.1s;
+      }
+      .delay-200 {
+        transition-delay: 0.2s;
+      }
+      .delay-300 {
+        transition-delay: 0.3s;
+      }
+
+      /* Bounce Scroll Indicator */
+      @keyframes bounceScroll {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.75;
+        }
+        50% {
+          transform: translateY(9px);
+          opacity: 1;
+        }
+      }
+      .scroll-indicator {
+        animation: bounceScroll 2s ease-in-out infinite;
+      }
+
+      /* Soundwave Equalizer */
+      .eq-bar {
+        width: 2.5px;
+        background: #e6c79c;
+        border-radius: 99px;
+        animation: eqBounce 1.1s ease-in-out infinite;
+      }
+      .eq-bar:nth-child(2) {
+        animation-delay: 0.22s;
+      }
+      .eq-bar:nth-child(3) {
+        animation-delay: 0.44s;
+      }
+      @keyframes eqBounce {
+        0%,
+        100% {
+          height: 5px;
+        }
+        50% {
+          height: 15px;
+        }
+      }
+      .music-paused .eq-bar {
+        animation: none;
+        height: 4px !important;
+        opacity: 0.5;
+      }
+
+      /* Toast Notification */
+      #toast {
+        transition:
+          transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fbf8f3;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(15, 61, 46, 0.4);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #0f3d2e;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-courtyard text-emeraldroyal-800 antialiased selection:bg-terracotta-200 selection:text-emeraldroyal-950"
+  >
+    <!-- Ambient Golden-Peach Floating Dust Canvas -->
+    <canvas
+      id="dust-canvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-10"
+    ></canvas>
+
+    <!-- Celebratory Confetti Canvas -->
+    <canvas
+      id="confetti-canvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-[130]"
+    ></canvas>
+
+    <!-- Floating Audio Toggle Button (Bottom-Right) -->
+    <button
+      id="music-toggle"
+      type="button"
+      aria-label="Toggle Background Music"
+      class="fixed bottom-5 right-5 z-[90] flex items-center gap-2.5 px-4 py-3 rounded-full bg-emeraldroyal-800 text-champagne-200 border border-champagne-300/60 shadow-xl hover:bg-emeraldroyal-700 transition-all music-paused cursor-pointer"
+    >
+      <div class="flex items-end gap-[3px] h-4 w-4 justify-center">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span
+        id="music-label"
+        class="text-[11px] font-semibold tracking-[0.18em] uppercase hidden sm:inline"
+        >Play Music</span
+      >
+    </button>
+
+    <!-- ============================================
+       1. SPLIT-SCREEN VERTICAL SLIDING CURTAIN
+  ============================================ -->
+    <div id="curtain-overlay" aria-modal="true" role="dialog">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+
+      <div class="curtain-card px-6 max-w-sm w-full text-center">
+        <!-- Preview Photo Frame -->
+        <div
+          class="relative mx-auto w-56 h-72 sm:w-64 sm:h-80 rounded-t-full rounded-b-2xl overflow-hidden border-[5px] border-champagne-300/75 shadow-2xl mb-6 bg-emeraldroyal-900"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=85"
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://placehold.co/500x650/0F3D2E/E6C79C?text=Rohan+%26+Kareena';
+            "
+            alt="Rohan and Kareena Preview"
+            class="w-full h-full object-cover ken-burns"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-emeraldroyal-950/60 via-transparent to-transparent"
+          ></div>
+          <span
+            class="absolute bottom-3 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.26em] uppercase text-champagne-100 font-semibold whitespace-nowrap"
+          >
+            Udaipur &bull; 2027
+          </span>
+        </div>
+
+        <p
+          class="text-[11px] tracking-[0.35em] uppercase text-champagne-300 font-semibold mb-2"
+        >
+          Together Forever
+        </p>
+        <h1
+          class="font-display text-3xl sm:text-4xl text-champagne-foil font-medium mb-6 leading-tight"
+        >
+          Rohan
+          <span class="italic font-serif font-normal text-terracotta-300"
+            >Weds</span
+          >
+          Kareena
+        </h1>
+
+        <button
+          id="open-invite-btn"
+          type="button"
+          class="btn-terracotta px-8 py-3.5 rounded-full text-xs font-semibold tracking-[0.22em] uppercase inline-flex items-center gap-2.5 cursor-pointer"
+        >
+          <span>Open Invitation</span>
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================
+       MAIN INVITATION CONTENT
+  ============================================ -->
+    <main id="main-content" class="relative z-20">
+      <!-- ============================================
+         2. FULL-WIDTH PHOTO HERO SECTION
+    ============================================ -->
+      <section
+        class="relative min-h-screen w-full flex items-end justify-center overflow-hidden bg-emeraldroyal-950"
+      >
+        <!-- Background Portrait with Ken Burns Zoom -->
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85"
+          onerror="
+            this.onerror = null;
+            this.src =
+              'https://placehold.co/1600x1000/0F3D2E/E6C79C?text=Rohan+Weds+Kareena';
+          "
+          alt="Rohan Weds Kareena Couple Portrait"
+          class="absolute inset-0 w-full h-full object-cover object-center ken-burns opacity-90"
+        />
+        <!-- Luxury Emerald Editorial Gradient Overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-emeraldroyal-950 via-emeraldroyal-950/35 to-emeraldroyal-950/25"
+        ></div>
+
+        <!-- Top Bar Tagline -->
+        <div
+          class="absolute top-6 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-emeraldroyal-950/55 backdrop-blur-md border border-champagne-300/35 text-champagne-200 text-[10px] sm:text-[11px] font-semibold tracking-[0.3em] uppercase whitespace-nowrap"
+        >
+          A Royal Destination Wedding
+        </div>
+
+        <!-- Bottom Editorial Hero Copy -->
+        <div
+          class="relative z-10 text-center px-5 pb-20 sm:pb-24 max-w-4xl mx-auto"
+        >
+          <p
+            class="font-serif italic text-xl sm:text-2xl text-champagne-200/95 mb-2"
+          >
+            With the blessings of our families
+          </p>
+          <h1
+            class="font-display text-5xl sm:text-7xl md:text-8xl font-medium text-alabaster-50 tracking-tight leading-[1.06] drop-shadow-lg"
+          >
+            Rohan
+            <span
+              class="block sm:inline font-serif italic font-normal text-champagne-300 text-4xl sm:text-6xl mx-2"
+              >Weds</span
+            >
+            Kareena
+          </h1>
+
+          <div class="flex items-center justify-center gap-4 my-5">
+            <span class="h-[1px] w-12 sm:w-20 bg-champagne-300/60"></span>
+            <span
+              class="text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-champagne-200"
+            >
+              14 February 2027 &bull; Udaipur
+            </span>
+            <span class="h-[1px] w-12 sm:w-20 bg-champagne-300/60"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+            <a
+              href="#events"
+              class="px-6 py-3 rounded-full bg-white/15 backdrop-blur-md border border-champagne-300/60 text-alabaster-50 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-champagne-300 hover:text-emeraldroyal-950 transition-all"
+            >
+              View Events
+            </a>
+            <a
+              href="#rsvp"
+              class="btn-terracotta px-7 py-3 rounded-full text-xs font-semibold tracking-[0.18em] uppercase"
+            >
+              RSVP Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Scroll Indicator -->
+        <a
+          href="#countdown"
+          aria-label="Scroll down"
+          class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-champagne-200/80 scroll-indicator"
+        >
+          <span class="text-[9px] font-semibold tracking-[0.3em] uppercase"
+            >Scroll</span
+          >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </a>
+      </section>
+
+      <!-- ============================================
+         3. SLEEK PILL-STYLE LIVE COUNTDOWN TIMER
+    ============================================ -->
+      <section id="countdown" class="py-16 sm:py-20 px-5 -mt-6 relative z-20">
+        <div class="max-w-4xl mx-auto">
+          <div
+            class="card-emerald rounded-[2rem] p-7 sm:p-10 text-center reveal"
+          >
+            <p
+              class="text-[11px] font-semibold tracking-[0.32em] uppercase text-champagne-300 mb-2"
+            >
+              Counting Down To The Big Day
+            </p>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-alabaster-50 mb-8"
+            >
+              Until We Begin Forever
+            </h2>
+
+            <div
+              class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto"
+            >
+              <div
+                class="rounded-full bg-emeraldroyal-950/75 border border-champagne-300/35 py-4 px-3"
+              >
+                <div
+                  id="cd-days"
+                  class="font-display text-3xl sm:text-4xl font-semibold text-champagne-200 tabular-nums"
+                >
+                  00
+                </div>
+                <div
+                  class="text-[10px] tracking-[0.24em] uppercase text-terracotta-300 mt-1 font-semibold"
+                >
+                  Days
+                </div>
+              </div>
+              <div
+                class="rounded-full bg-emeraldroyal-950/75 border border-champagne-300/35 py-4 px-3"
+              >
+                <div
+                  id="cd-hours"
+                  class="font-display text-3xl sm:text-4xl font-semibold text-champagne-200 tabular-nums"
+                >
+                  00
+                </div>
+                <div
+                  class="text-[10px] tracking-[0.24em] uppercase text-terracotta-300 mt-1 font-semibold"
+                >
+                  Hours
+                </div>
+              </div>
+              <div
+                class="rounded-full bg-emeraldroyal-950/75 border border-champagne-300/35 py-4 px-3"
+              >
+                <div
+                  id="cd-minutes"
+                  class="font-display text-3xl sm:text-4xl font-semibold text-champagne-200 tabular-nums"
+                >
+                  00
+                </div>
+                <div
+                  class="text-[10px] tracking-[0.24em] uppercase text-terracotta-300 mt-1 font-semibold"
+                >
+                  Minutes
+                </div>
+              </div>
+              <div
+                class="rounded-full bg-emeraldroyal-950/75 border border-champagne-300/35 py-4 px-3"
+              >
+                <div
+                  id="cd-seconds"
+                  class="font-display text-3xl sm:text-4xl font-semibold text-champagne-200 tabular-nums"
+                >
+                  00
+                </div>
+                <div
+                  class="text-[10px] tracking-[0.24em] uppercase text-terracotta-300 mt-1 font-semibold"
+                >
+                  Seconds
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. OUR STORY (SPLIT PHOTO & TEXT CARDS)
+    ============================================ -->
+      <section id="story" class="py-20 px-5">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-16 reveal">
+            <p
+              class="text-[11px] font-semibold tracking-[0.32em] uppercase text-terracotta-500 mb-2"
+            >
+              Rohan &amp; Kareena
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl text-emeraldroyal-800 font-medium"
+            >
+              Our Love Story
+            </h2>
+            <p class="font-serif italic text-xl text-emeraldroyal-700/80 mt-2">
+              Every love story is beautiful, but ours is our favourite
+            </p>
+          </div>
+
+          <div class="space-y-12 sm:space-y-16">
+            <!-- Story 1: First Meeting -->
+            <div
+              class="card-editorial rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center reveal from-left"
+            >
+              <div
+                class="aspect-[4/3] md:aspect-auto md:h-full overflow-hidden bg-alabaster-200"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/700x550/E6C79C/0F3D2E?text=First+Meeting';
+                  "
+                  alt="First Meeting"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="p-8 sm:p-12">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-[10px] font-semibold tracking-[0.2em] uppercase mb-4"
+                >
+                  Chapter 01 &bull; October 2023
+                </span>
+                <h3 class="font-display text-3xl text-emeraldroyal-800 mb-3">
+                  First Meeting
+                </h3>
+                <p
+                  class="text-sm sm:text-base text-emeraldroyal-700/85 leading-relaxed font-light"
+                >
+                  We crossed paths at a friend's autumn rooftop dinner in
+                  Jaipur. One shared playlist, two cups of spiced chai, and
+                  hours of effortless laughter turned a chance meeting into an
+                  unforgettable spark.
+                </p>
+              </div>
+            </div>
+
+            <!-- Story 2: The Proposal -->
+            <div
+              class="card-editorial rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center reveal from-right"
+            >
+              <div class="p-8 sm:p-12 order-2 md:order-1">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-champagne-100 text-champagne-500 text-[10px] font-semibold tracking-[0.2em] uppercase mb-4"
+                >
+                  Chapter 02 &bull; August 2026
+                </span>
+                <h3 class="font-display text-3xl text-emeraldroyal-800 mb-3">
+                  The Proposal
+                </h3>
+                <p
+                  class="text-sm sm:text-base text-emeraldroyal-700/85 leading-relaxed font-light"
+                >
+                  As golden hour painted the waters of Lake Pichola, Rohan
+                  planned an intimate lantern-lit courtyard surprise. With
+                  trembling hands and a full heart, he asked the easiest
+                  question Kareena ever answered.
+                </p>
+              </div>
+              <div
+                class="aspect-[4/3] md:aspect-auto md:h-full overflow-hidden bg-alabaster-200 order-1 md:order-2"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/700x550/D97757/FBF8F3?text=The+Proposal';
+                  "
+                  alt="The Proposal"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+
+            <!-- Story 3: Forever Begins -->
+            <div
+              class="card-editorial rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center reveal from-left"
+            >
+              <div
+                class="aspect-[4/3] md:aspect-auto md:h-full overflow-hidden bg-alabaster-200"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/700x550/0F3D2E/FBF8F3?text=Forever+Begins';
+                  "
+                  alt="Forever Begins"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="p-8 sm:p-12">
+                <span
+                  class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-[10px] font-semibold tracking-[0.2em] uppercase mb-4"
+                >
+                  Chapter 03 &bull; February 2027
+                </span>
+                <h3 class="font-display text-3xl text-emeraldroyal-800 mb-3">
+                  Forever Begins
+                </h3>
+                <p
+                  class="text-sm sm:text-base text-emeraldroyal-700/85 leading-relaxed font-light"
+                >
+                  Now we invite our favourite people to join us beneath the
+                  sunlit arches of Udaipur as we promise each other a lifetime
+                  of warmth, adventures, and unconditional love.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. EVENTS SCHEDULE (MAPS + .ICS CALENDAR)
+    ============================================ -->
+      <section
+        id="events"
+        class="py-20 px-5 bg-alabaster-200/70 border-y border-champagne-300/40"
+      >
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-14 reveal">
+            <p
+              class="text-[11px] font-semibold tracking-[0.32em] uppercase text-terracotta-500 mb-2"
+            >
+              The Celebrations
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl text-emeraldroyal-800 font-medium"
+            >
+              Wedding Schedule
+            </h2>
+            <p class="font-serif italic text-xl text-emeraldroyal-700/80 mt-2">
+              Two unforgettable days at The Leela Courtyard, Udaipur
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Event 1: Mehendi -->
+            <article
+              class="card-editorial rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition-transform reveal"
+            >
+              <div>
+                <div
+                  class="w-12 h-12 rounded-2xl bg-emeraldroyal-800/10 text-2xl flex items-center justify-center mb-5"
+                >
+                  🌿
+                </div>
+                <p
+                  class="text-[10px] font-semibold tracking-[0.22em] uppercase text-terracotta-500 mb-1"
+                >
+                  13 Feb &bull; 11:00 AM
+                </p>
+                <h3 class="font-display text-2xl text-emeraldroyal-800 mb-2">
+                  Mehendi
+                </h3>
+                <p
+                  class="text-xs font-medium text-champagne-500 uppercase tracking-wider mb-3"
+                >
+                  Daytime Garden
+                </p>
+                <p
+                  class="text-sm text-emeraldroyal-700/80 font-light leading-relaxed mb-5"
+                >
+                  Lush courtyard lawns, artisanal henna, acoustic folk rhythms,
+                  and chilled mango coolers.
+                </p>
+              </div>
+              <div class="space-y-2.5 pt-4 border-t border-alabaster-300">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=The+Leela+Palace+Udaipur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full py-2.5 rounded-xl bg-emeraldroyal-800 text-alabaster-50 text-[11px] font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-1.5 hover:bg-emeraldroyal-700 transition-colors"
+                >
+                  Google Maps
+                </a>
+                <button
+                  type="button"
+                  data-event="mehendi"
+                  class="ics-btn w-full py-2.5 rounded-xl border border-emeraldroyal-800/25 text-emeraldroyal-800 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-emeraldroyal-800/5 transition-colors cursor-pointer"
+                >
+                  + Save to Calendar
+                </button>
+              </div>
+            </article>
+
+            <!-- Event 2: Sangeet Night -->
+            <article
+              class="card-editorial rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition-transform reveal delay-100"
+            >
+              <div>
+                <div
+                  class="w-12 h-12 rounded-2xl bg-terracotta-100 text-2xl flex items-center justify-center mb-5"
+                >
+                  ✨
+                </div>
+                <p
+                  class="text-[10px] font-semibold tracking-[0.22em] uppercase text-terracotta-500 mb-1"
+                >
+                  13 Feb &bull; 7:30 PM
+                </p>
+                <h3 class="font-display text-2xl text-emeraldroyal-800 mb-2">
+                  Sangeet Night
+                </h3>
+                <p
+                  class="text-xs font-medium text-champagne-500 uppercase tracking-wider mb-3"
+                >
+                  Cocktail &amp; Dance
+                </p>
+                <p
+                  class="text-sm text-emeraldroyal-700/80 font-light leading-relaxed mb-5"
+                >
+                  Starlit performances, signature cocktails, and dancing the
+                  night away with both families.
+                </p>
+              </div>
+              <div class="space-y-2.5 pt-4 border-t border-alabaster-300">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=The+Leela+Palace+Udaipur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full py-2.5 rounded-xl bg-emeraldroyal-800 text-alabaster-50 text-[11px] font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-1.5 hover:bg-emeraldroyal-700 transition-colors"
+                >
+                  Google Maps
+                </a>
+                <button
+                  type="button"
+                  data-event="sangeet"
+                  class="ics-btn w-full py-2.5 rounded-xl border border-emeraldroyal-800/25 text-emeraldroyal-800 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-emeraldroyal-800/5 transition-colors cursor-pointer"
+                >
+                  + Save to Calendar
+                </button>
+              </div>
+            </article>
+
+            <!-- Event 3: Wedding Ceremony -->
+            <article
+              class="card-emerald rounded-3xl p-6 flex flex-col justify-between text-alabaster-50 hover:-translate-y-1.5 transition-transform reveal delay-200"
+            >
+              <div>
+                <div
+                  class="w-12 h-12 rounded-2xl bg-champagne-300/20 text-2xl flex items-center justify-center mb-5"
+                >
+                  💍
+                </div>
+                <p
+                  class="text-[10px] font-semibold tracking-[0.22em] uppercase text-champagne-300 mb-1"
+                >
+                  14 Feb &bull; 11:15 AM
+                </p>
+                <h3 class="font-display text-2xl text-champagne-foil mb-2">
+                  The Pheras
+                </h3>
+                <p
+                  class="text-xs font-medium text-terracotta-300 uppercase tracking-wider mb-3"
+                >
+                  Wedding Ceremony
+                </p>
+                <p
+                  class="text-sm text-alabaster-100/80 font-light leading-relaxed mb-5"
+                >
+                  Witness the sacred vows beneath a sunset floral mandap
+                  overlooking the shimmering lake.
+                </p>
+              </div>
+              <div class="space-y-2.5 pt-4 border-t border-champagne-300/25">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=The+Leela+Palace+Udaipur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-terracotta w-full py-2.5 rounded-xl text-[11px] font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-1.5"
+                >
+                  Google Maps
+                </a>
+                <button
+                  type="button"
+                  data-event="wedding"
+                  class="ics-btn w-full py-2.5 rounded-xl border border-champagne-300/45 text-champagne-200 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  + Save to Calendar
+                </button>
+              </div>
+            </article>
+
+            <!-- Event 4: Reception Dinner -->
+            <article
+              class="card-editorial rounded-3xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition-transform reveal delay-300"
+            >
+              <div>
+                <div
+                  class="w-12 h-12 rounded-2xl bg-champagne-100 text-2xl flex items-center justify-center mb-5"
+                >
+                  🥂
+                </div>
+                <p
+                  class="text-[10px] font-semibold tracking-[0.22em] uppercase text-terracotta-500 mb-1"
+                >
+                  14 Feb &bull; 7:30 PM
+                </p>
+                <h3 class="font-display text-2xl text-emeraldroyal-800 mb-2">
+                  Reception
+                </h3>
+                <p
+                  class="text-xs font-medium text-champagne-500 uppercase tracking-wider mb-3"
+                >
+                  Grand Dinner
+                </p>
+                <p
+                  class="text-sm text-emeraldroyal-700/80 font-light leading-relaxed mb-5"
+                >
+                  An elegant candlelit courtyard dinner with live jazz,
+                  heartfelt toasts, and sweet celebrations.
+                </p>
+              </div>
+              <div class="space-y-2.5 pt-4 border-t border-alabaster-300">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=The+Leela+Palace+Udaipur"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full py-2.5 rounded-xl bg-emeraldroyal-800 text-alabaster-50 text-[11px] font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-1.5 hover:bg-emeraldroyal-700 transition-colors"
+                >
+                  Google Maps
+                </a>
+                <button
+                  type="button"
+                  data-event="reception"
+                  class="ics-btn w-full py-2.5 rounded-xl border border-emeraldroyal-800/25 text-emeraldroyal-800 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-emeraldroyal-800/5 transition-colors cursor-pointer"
+                >
+                  + Save to Calendar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         6. ASYMMETRIC COUPLE PHOTO GALLERY + LIGHTBOX
+    ============================================ -->
+      <section id="gallery" class="py-20 px-5">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-14 reveal">
+            <p
+              class="text-[11px] font-semibold tracking-[0.32em] uppercase text-terracotta-500 mb-2"
+            >
+              Moments Captured
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl text-emeraldroyal-800 font-medium"
+            >
+              Rohan &amp; Kareena
+            </h2>
+            <p class="text-xs text-emeraldroyal-700/65 mt-2">
+              Tap any photo to open full-screen gallery
+            </p>
+          </div>
+
+          <!-- Asymmetric Masonry Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-4">
+            <button
+              type="button"
+              class="gallery-thumb md:col-span-5 h-64 sm:h-80 rounded-3xl overflow-hidden shadow-md group cursor-pointer reveal"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/600x700/0F3D2E/E6C79C?text=Rohan+%26+Kareena+1';
+                "
+                alt="Rohan & Kareena Courtyard Portrait"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
+            <button
+              type="button"
+              class="gallery-thumb md:col-span-7 h-64 sm:h-80 rounded-3xl overflow-hidden shadow-md group cursor-pointer reveal delay-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/900x600/D97757/FBF8F3?text=Rohan+%26+Kareena+2';
+                "
+                alt="Rohan & Kareena Floral Table"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
+            <button
+              type="button"
+              class="gallery-thumb md:col-span-4 h-56 sm:h-72 rounded-3xl overflow-hidden shadow-md group cursor-pointer reveal"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=85"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/500x600/E6C79C/0F3D2E?text=Rohan+%26+Kareena+3';
+                "
+                alt="Rohan & Kareena Holding Hands"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
+            <button
+              type="button"
+              class="gallery-thumb md:col-span-4 h-56 sm:h-72 rounded-3xl overflow-hidden shadow-md group cursor-pointer reveal delay-100"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=85"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/500x600/0F3D2E/FBF8F3?text=Rohan+%26+Kareena+4';
+                "
+                alt="Rohan & Kareena Sunset Walk"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
+            <button
+              type="button"
+              class="gallery-thumb col-span-2 md:col-span-4 h-56 sm:h-72 rounded-3xl overflow-hidden shadow-md group cursor-pointer reveal delay-200"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=85"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/500x600/D97757/FBF8F3?text=Rohan+%26+Kareena+5';
+                "
+                alt="Rohan & Kareena Wedding Rings"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         7. INTERACTIVE RSVP FORM
+    ============================================ -->
+      <section id="rsvp" class="py-20 px-5">
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-10 reveal">
+            <p
+              class="text-[11px] font-semibold tracking-[0.32em] uppercase text-terracotta-500 mb-2"
+            >
+              Kindly Respond
+            </p>
+            <h2
+              class="font-display text-4xl sm:text-5xl text-emeraldroyal-800 font-medium"
+            >
+              RSVP
+            </h2>
+            <p class="font-serif italic text-xl text-emeraldroyal-700/80 mt-2">
+              We can't wait to celebrate this special weekend with you
+            </p>
+          </div>
+
+          <form
+            id="rsvp-form"
+            class="card-editorial rounded-[2rem] p-7 sm:p-10 space-y-6 reveal"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  for="guest-name"
+                  class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emeraldroyal-800 mb-2"
+                  >Full Name *</label
+                >
+                <input
+                  id="guest-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Ananya Malhotra"
+                  class="w-full px-4 py-3 rounded-xl bg-alabaster-100 border border-alabaster-300 text-emeraldroyal-900 placeholder-emeraldroyal-700/40 focus:outline-none focus:border-emeraldroyal-700 focus:ring-1 focus:ring-emeraldroyal-700 text-sm transition-all"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="guest-count"
+                  class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emeraldroyal-800 mb-2"
+                  >Number of Guests</label
+                >
+                <select
+                  id="guest-count"
+                  class="w-full px-4 py-3 rounded-xl bg-alabaster-100 border border-alabaster-300 text-emeraldroyal-900 focus:outline-none focus:border-emeraldroyal-700 text-sm"
+                >
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5+">5+ Family Members</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <span
+                  class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emeraldroyal-800 mb-2"
+                  >Will you attend?</span
+                >
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="attending"
+                      value="yes"
+                      checked
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="text-center py-3 rounded-xl border border-alabaster-300 bg-alabaster-100 text-xs font-semibold text-emeraldroyal-800 peer-checked:bg-emeraldroyal-800 peer-checked:border-emeraldroyal-800 peer-checked:text-champagne-200 transition-all"
+                    >
+                      Joyfully Yes
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="attending"
+                      value="no"
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="text-center py-3 rounded-xl border border-alabaster-300 bg-alabaster-100 text-xs font-semibold text-emeraldroyal-800 peer-checked:bg-terracotta-500 peer-checked:border-terracotta-500 peer-checked:text-white transition-all"
+                    >
+                      Regretfully No
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="meal-pref"
+                  class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emeraldroyal-800 mb-2"
+                  >Meal Preference</label
+                >
+                <select
+                  id="meal-pref"
+                  class="w-full px-4 py-3 rounded-xl bg-alabaster-100 border border-alabaster-300 text-emeraldroyal-900 focus:outline-none focus:border-emeraldroyal-700 text-sm"
+                >
+                  <option value="Vegetarian">Royal Vegetarian</option>
+                  <option value="Jain">Pure Jain</option>
+                  <option value="Vegan">Plant-Based / Vegan</option>
+                  <option value="No Preference">No Preference</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="blessing-msg"
+                class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-emeraldroyal-800 mb-2"
+                >Wishes &amp; Blessings</label
+              >
+              <textarea
+                id="blessing-msg"
+                rows="3"
+                placeholder="Write a warm note for Rohan &amp; Kareena..."
+                class="w-full px-4 py-3 rounded-xl bg-alabaster-100 border border-alabaster-300 text-emeraldroyal-900 placeholder-emeraldroyal-700/40 focus:outline-none focus:border-emeraldroyal-700 text-sm transition-all resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-terracotta w-full py-4 rounded-full text-xs font-semibold tracking-[0.22em] uppercase cursor-pointer"
+            >
+              Confirm RSVP
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================
+         8. FOOTER (LIVE INVITATION BRANDING)
+    ============================================ -->
+      <footer
+        class="bg-emeraldroyal-950 text-champagne-100 py-14 px-5 text-center border-t border-champagne-300/25"
+      >
+        <div class="max-w-2xl mx-auto">
+          <h3 class="font-display text-3xl text-champagne-foil mb-1">
+            Rohan Weds Kareena
+          </h3>
+          <p
+            class="text-[11px] tracking-[0.28em] uppercase text-champagne-300/70 mb-7"
+          >
+            14 February 2027 &bull; Udaipur
+          </p>
+
+          <div
+            class="h-[1px] w-24 mx-auto bg-gradient-to-r from-transparent via-champagne-300/45 to-transparent mb-7"
+          ></div>
+
+          <p class="text-sm text-alabaster-200/80 mb-5">
+            Crafted with love by
+            <a
+              href="https://liveinvitation.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-champagne-300 hover:underline"
+              >Live Invitation</a
+            >
+            &bull; <span class="text-champagne-200/70">liveinvitation.in</span>
+          </p>
+
+          <a
+            href="https://wa.me/919999999999?text=Hi,%20I%20loved%20the%20Rohan%20Weds%20Kareena%20(Emerald%20%26%20Terracotta)%20demo!%20Please%20share%20pricing."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-champagne-300/50 text-champagne-200 text-[11px] font-semibold tracking-[0.18em] uppercase hover:bg-terracotta-500 hover:border-terracotta-500 hover:text-white transition-all"
+          >
+            Book This Theme on WhatsApp
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Full-Screen Lightbox Gallery Viewer (Prev / Next / Close) -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[120] bg-emeraldroyal-950/95 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+    >
+      <button
+        id="lb-close"
+        type="button"
+        aria-label="Close"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-alabaster-50 text-2xl flex items-center justify-center hover:bg-white/20 cursor-pointer"
+      >
+        &times;
+      </button>
+      <button
+        id="lb-prev"
+        type="button"
+        aria-label="Previous photo"
+        class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 text-alabaster-50 text-xl flex items-center justify-center hover:bg-white/20 cursor-pointer"
+      >
+        &#8592;
+      </button>
+      <img
+        id="lb-img"
+        src=""
+        alt="Gallery Photo"
+        class="max-h-[82vh] max-w-[88vw] rounded-2xl shadow-2xl object-contain"
+      />
+      <button
+        id="lb-next"
+        type="button"
+        aria-label="Next photo"
+        class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 text-alabaster-50 text-xl flex items-center justify-center hover:bg-white/20 cursor-pointer"
+      >
+        &#8594;
+      </button>
+    </div>
+
+    <!-- Personalized Confirmation Toast -->
+    <div
+      id="toast"
+      class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 z-[140] px-6 py-3.5 rounded-full bg-emeraldroyal-800 text-champagne-100 border border-champagne-300/60 shadow-2xl flex items-center gap-3 max-w-[92vw]"
+    >
+      <span class="text-lg">🎉</span>
+      <span id="toast-text" class="text-xs sm:text-sm font-medium"
+        >Your RSVP has been received!</span
+      >
+    </div>
+
+    <!-- ============================================
+       JAVASCRIPT: DUST, CONFETTI, AUDIO, LIGHTBOX, .ICS, RSVP
+  ============================================ -->
+    <script>
+      (function () {
+        "use strict";
+
+        /* 1. FLOATING GOLDEN-PEACH DUST PARTICLES */
+        const dustCanvas = document.getElementById("dust-canvas");
+        const dCtx = dustCanvas.getContext("2d");
+        let dust = [];
+        const dustColors = ["#E6C79C", "#D97757", "#F2E3C9", "#ECAE99"];
+
+        function resizeDust() {
+          dustCanvas.width = window.innerWidth;
+          dustCanvas.height = window.innerHeight;
+        }
+
+        class DustMote {
+          constructor() {
+            this.reset(true);
+          }
+          reset(initial = false) {
+            this.x = Math.random() * dustCanvas.width;
+            this.y = initial
+              ? Math.random() * dustCanvas.height
+              : dustCanvas.height + 15;
+            this.r = Math.random() * 2.6 + 1;
+            this.vy = -(Math.random() * 0.45 + 0.18);
+            this.vx = Math.random() * 0.4 - 0.2;
+            this.alpha = Math.random() * 0.45 + 0.15;
+            this.color =
+              dustColors[Math.floor(Math.random() * dustColors.length)];
+          }
+          update() {
+            this.y += this.vy;
+            this.x += this.vx;
+            if (this.y < -15) this.reset(false);
+          }
+          draw() {
+            dCtx.save();
+            dCtx.globalAlpha = this.alpha;
+            dCtx.fillStyle = this.color;
+            dCtx.beginPath();
+            dCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+            dCtx.fill();
+            dCtx.restore();
+          }
+        }
+
+        function initDust() {
+          resizeDust();
+          const count = window.innerWidth < 640 ? 28 : 50;
+          dust = Array.from({ length: count }, () => new DustMote());
+        }
+
+        function animateDust() {
+          dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+          for (const m of dust) {
+            m.update();
+            m.draw();
+          }
+          requestAnimationFrame(animateDust);
+        }
+
+        /* 2. CELEBRATORY CONFETTI BURST */
+        const confettiCanvas = document.getElementById("confetti-canvas");
+        const cCtx = confettiCanvas.getContext("2d");
+        let confetti = [];
+        let confettiActive = false;
+
+        function resizeConfetti() {
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+
+        function triggerConfetti(
+          x = window.innerWidth / 2,
+          y = window.innerHeight / 2,
+        ) {
+          resizeConfetti();
+          const colors = [
+            "#E6C79C",
+            "#D97757",
+            "#0F3D2E",
+            "#F2E3C9",
+            "#ECAE99",
+            "#FFFFFF",
+          ];
+          for (let i = 0; i < 95; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 7.5 + 2.5;
+            confetti.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 3.5,
+              size: Math.random() * 6 + 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: 1,
+              gravity: 0.14,
+              rot: Math.random() * 360,
+              rotV: (Math.random() - 0.5) * 12,
+            });
+          }
+          if (!confettiActive) {
+            confettiActive = true;
+            animateConfetti();
+          }
+        }
+
+        function animateConfetti() {
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confetti = confetti.filter((p) => p.alpha > 0.02);
+          for (const p of confetti) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.alpha -= 0.012;
+            p.rot += p.rotV;
+            cCtx.save();
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate((p.rot * Math.PI) / 180);
+            cCtx.globalAlpha = Math.max(0, p.alpha);
+            cCtx.fillStyle = p.color;
+            cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            cCtx.restore();
+          }
+          if (confetti.length > 0) requestAnimationFrame(animateConfetti);
+          else {
+            confettiActive = false;
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        /* 3. AMBIENT ACOUSTIC WEB AUDIO ARPEGGIO */
+        let audioCtx = null;
+        let musicTimer = null;
+        let isPlaying = false;
+        const musicBtn = document.getElementById("music-toggle");
+        const musicLabel = document.getElementById("music-label");
+        const notes = [
+          293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 329.63, 392.0, 493.88,
+          392.0,
+        ];
+        let noteIdx = 0;
+
+        function playTone(freq) {
+          if (!audioCtx || audioCtx.state === "suspended") return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(
+            0.038,
+            audioCtx.currentTime + 0.06,
+          );
+          gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioCtx.currentTime + 1.9,
+          );
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 2.0);
+        }
+
+        function startMusic() {
+          try {
+            if (!audioCtx)
+              audioCtx = new (
+                window.AudioContext || window.webkitAudioContext
+              )();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            if (musicTimer) clearInterval(musicTimer);
+            playTone(notes[noteIdx]);
+            noteIdx = (noteIdx + 1) % notes.length;
+            musicTimer = setInterval(() => {
+              playTone(notes[noteIdx]);
+              noteIdx = (noteIdx + 1) % notes.length;
+            }, 1050);
+            isPlaying = true;
+            musicBtn.classList.remove("music-paused");
+            musicLabel.textContent = "Mute";
+          } catch (err) {
+            console.warn(err);
+          }
+        }
+
+        function stopMusic() {
+          if (musicTimer) clearInterval(musicTimer);
+          isPlaying = false;
+          musicBtn.classList.add("music-paused");
+          musicLabel.textContent = "Play Music";
+        }
+
+        musicBtn.addEventListener("click", () =>
+          isPlaying ? stopMusic() : startMusic(),
+        );
+
+        /* 4. SPLIT-SCREEN CURTAIN OPEN */
+        const curtain = document.getElementById("curtain-overlay");
+        document.body.style.overflowY = "hidden";
+        document
+          .getElementById("open-invite-btn")
+          .addEventListener("click", () => {
+            curtain.classList.add("opened");
+            triggerConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            startMusic();
+            setTimeout(() => {
+              document.body.style.overflowY = "auto";
+            }, 700);
+          });
+
+        /* 5. LIVE COUNTDOWN TIMER */
+        const target = new Date(
+          "February 14, 2027 11:15:00 GMT+0530",
+        ).getTime();
+        const cdEls = {
+          d: document.getElementById("cd-days"),
+          h: document.getElementById("cd-hours"),
+          m: document.getElementById("cd-minutes"),
+          s: document.getElementById("cd-seconds"),
+        };
+        function tick() {
+          const diff = Math.max(0, target - Date.now());
+          cdEls.d.textContent = String(Math.floor(diff / 86400000)).padStart(
+            2,
+            "0",
+          );
+          cdEls.h.textContent = String(
+            Math.floor((diff / 3600000) % 24),
+          ).padStart(2, "0");
+          cdEls.m.textContent = String(
+            Math.floor((diff / 60000) % 60),
+          ).padStart(2, "0");
+          cdEls.s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(
+            2,
+            "0",
+          );
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        /* 6. SCROLL REVEAL */
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("active");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.14 },
+        );
+        document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+        /* 7. SAVE TO CALENDAR (.ICS) PER EVENT */
+        const eventsMap = {
+          mehendi: {
+            title: "Mehendi - Rohan & Kareena",
+            start: "20270213T053000Z",
+            end: "20270213T093000Z",
+          },
+          sangeet: {
+            title: "Sangeet Night - Rohan & Kareena",
+            start: "20270213T140000Z",
+            end: "20270213T183000Z",
+          },
+          wedding: {
+            title: "Wedding Ceremony - Rohan Weds Kareena",
+            start: "20270214T054500Z",
+            end: "20270214T093000Z",
+          },
+          reception: {
+            title: "Reception Dinner - Rohan & Kareena",
+            start: "20270214T140000Z",
+            end: "20270214T183000Z",
+          },
+        };
+
+        document.querySelectorAll(".ics-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ev = eventsMap[btn.dataset.event];
+            if (!ev) return;
+            const ics = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Live Invitation//Rohan Weds Kareena//EN",
+              "BEGIN:VEVENT",
+              `DTSTART:${ev.start}`,
+              `DTEND:${ev.end}`,
+              `SUMMARY:${ev.title}`,
+              "DESCRIPTION:Celebrate with Rohan & Kareena in Udaipur. Crafted by Live Invitation (liveinvitation.in).",
+              "LOCATION:The Leela Palace Courtyard, Udaipur, Rajasthan",
+              "END:VEVENT",
+              "END:VCALENDAR",
+            ].join("\r\n");
+            const blob = new Blob([ics], {
+              type: "text/calendar;charset=utf-8",
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${btn.dataset.event}-rohan-kareena.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Added "${ev.title}" to calendar!`);
+          });
+        });
+
+        /* 8. LIGHTBOX GALLERY (PREV / NEXT / CLOSE) */
+        const thumbs = Array.from(
+          document.querySelectorAll(".gallery-thumb img"),
+        );
+        const lightbox = document.getElementById("lightbox");
+        const lbImg = document.getElementById("lb-img");
+        let currentIdx = 0;
+
+        function openLightbox(index) {
+          currentIdx = (index + thumbs.length) % thumbs.length;
+          lbImg.src = thumbs[currentIdx].src;
+          lightbox.classList.remove("opacity-0", "pointer-events-none");
+        }
+
+        function closeLightbox() {
+          lightbox.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        thumbs.forEach((img, i) =>
+          img.addEventListener("click", () => openLightbox(i)),
+        );
+        document
+          .getElementById("lb-close")
+          .addEventListener("click", closeLightbox);
+        document
+          .getElementById("lb-prev")
+          .addEventListener("click", () => openLightbox(currentIdx - 1));
+        document
+          .getElementById("lb-next")
+          .addEventListener("click", () => openLightbox(currentIdx + 1));
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+
+        /* 9. TOAST NOTIFICATION & RSVP FORM */
+        const toast = document.getElementById("toast");
+        const toastText = document.getElementById("toast-text");
+        let toastTimeout = null;
+
+        function showToast(msg) {
+          toastText.textContent = msg;
+          toast.classList.remove("-translate-y-24", "opacity-0");
+          toast.classList.add("translate-y-0", "opacity-100");
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toast.classList.add("-translate-y-24", "opacity-0");
+            toast.classList.remove("translate-y-0", "opacity-100");
+          }, 4200);
+        }
+
+        document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("guest-name").value.trim() || "Dear Guest";
+          const attending = e.target.querySelector(
+            'input[name="attending"]:checked',
+          ).value;
+          const guests = document.getElementById("guest-count").value;
+
+          if (attending === "yes") {
+            triggerConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            showToast(`Yay ${name}! RSVP confirmed for ${guests} guest(s).`);
+          } else {
+            showToast(`Thank you ${name}, we'll miss you! Blessings received.`);
+          }
+          e.target.reset();
+        });
+
+        /* 10. INIT & RESIZE */
+        window.addEventListener("resize", () => {
+          resizeDust();
+          resizeConfetti();
+        });
+        window.onload = function () {
+          initDust();
+          animateDust();
+        };
+      })();
+    </script>
+  </body>
+</html>

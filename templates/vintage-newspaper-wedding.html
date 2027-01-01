@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      The Wedding Times - Vintage Newspaper Invite | Live Invitation
+    </title>
+    <meta
+      name="description"
+      content="Extra! Extra! Rohan & Kareena tie the knot on 14 February 2027 in Udaipur. Read the Special Wedding Edition of The Wedding Times."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Playfair Display, Libre Baskerville & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: {
+                bg: "#F7F3E8",
+                dark: "#EFE9D8",
+                card: "#FAF7F0",
+                border: "#C8BEA8",
+              },
+              ink: {
+                DEFAULT: "#1A1A1A",
+                muted: "#4A463E",
+                light: "#6E685C",
+              },
+              antique: {
+                DEFAULT: "#9E7B2E",
+                soft: "#B9984F",
+              },
+            },
+            fontFamily: {
+              masthead: ['"Cinzel"', '"Playfair Display"', "Georgia", "serif"],
+              headline: ['"Playfair Display"', "Georgia", "serif"],
+              baskerville: ['"Libre Baskerville"', "Georgia", "serif"],
+              editorial: ['"Lora"', "Georgia", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: #e7e0ce;
+        background-image:
+          radial-gradient(rgba(26, 26, 26, 0.04) 1px, transparent 0),
+          linear-gradient(180deg, #ece5d5 0%, #e0d8c3 100%);
+        background-size:
+          20px 20px,
+          100% 100%;
+        color: #1a1a1a;
+        font-family: "Lora", Georgia, serif;
+        overflow-x: hidden;
+      }
+
+      /* Authentic Vintage Newsprint Texture */
+      .newsprint-sheet {
+        background-color: #f7f3e8;
+        background-image:
+          radial-gradient(rgba(158, 123, 46, 0.045) 1px, transparent 0),
+          linear-gradient(
+            90deg,
+            rgba(200, 190, 168, 0.14) 0%,
+            transparent 4%,
+            transparent 96%,
+            rgba(200, 190, 168, 0.14) 100%
+          );
+        background-size:
+          16px 16px,
+          100% 100%;
+        box-shadow:
+          0 24px 60px rgba(26, 26, 26, 0.18),
+          0 0 0 1px #c8bea8;
+      }
+
+      /* Double Broadsheet Rules */
+      .rule-double-top {
+        border-top: 3px double #1a1a1a;
+      }
+      .rule-double-bottom {
+        border-bottom: 3px double #1a1a1a;
+      }
+      .rule-double-y {
+        border-top: 3px double #1a1a1a;
+        border-bottom: 3px double #1a1a1a;
+      }
+
+      /* Editorial Drop Cap */
+      .drop-cap::first-letter {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 3.4rem;
+        font-weight: 800;
+        float: left;
+        line-height: 0.82;
+        padding-right: 0.5rem;
+        padding-top: 0.15rem;
+        color: #1a1a1a;
+      }
+
+      /* Initial Tap-to-Open Front-Page Cover Fold Overlay */
+      #front-page-cover {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(26, 26, 26, 0.72);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        transition:
+          opacity 0.65s ease,
+          visibility 0.65s ease,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #front-page-cover.is-opened {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-18px) scale(1.02);
+      }
+
+      /* Subtle Vintage Monochrome Photo Filter */
+      .photo-editorial {
+        filter: grayscale(100%) contrast(1.08);
+        transition:
+          filter 0.6s ease,
+          transform 0.6s ease;
+      }
+      .photo-editorial:hover {
+        filter: grayscale(40%) contrast(1.04);
+        transform: scale(1.015);
+      }
+
+      /* Subtle Sepia Map Styling */
+      .map-editorial iframe {
+        filter: grayscale(85%) sepia(18%) contrast(1.02);
+      }
+
+      /* Dashed Newspaper Clip-Out Coupon Border */
+      .coupon-box {
+        border: 2px dashed #1a1a1a;
+        background-color: #faf7f0;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body class="py-4 sm:py-8 px-2.5 sm:px-6 min-h-screen">
+    <!-- ============================================
+       1. INITIAL TAP-TO-OPEN NEWSPAPER FOLD OVERLAY
+  ============================================ -->
+    <div
+      id="front-page-cover"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Open The Wedding Times Special Edition"
+    >
+      <div
+        class="newsprint-sheet w-full max-w-md p-5 sm:p-7 text-center relative border-2 border-ink"
+      >
+        <!-- Inner Fine Border -->
+        <div class="border border-paper-border p-5 sm:p-6">
+          <div
+            class="flex items-center justify-between text-[10px] font-baskerville uppercase tracking-[0.2em] text-ink-muted border-b border-ink pb-2 mb-4"
+          >
+            <span>Extra! Extra!</span>
+            <span>Price: Your Blessings</span>
+          </div>
+
+          <p
+            class="font-baskerville text-[11px] uppercase tracking-[0.3em] text-antique font-bold mb-2"
+          >
+            Special Wedding Edition
+          </p>
+
+          <h1
+            class="font-masthead text-3xl sm:text-4xl font-extrabold tracking-wide text-ink leading-tight mb-2"
+          >
+            THE WEDDING<br />TIMES
+          </h1>
+
+          <div
+            class="rule-double-y py-1.5 my-4 text-[10px] font-baskerville uppercase tracking-[0.22em] text-ink-muted"
+          >
+            Vol. 01 &bull; Issue 01 &bull; Udaipur
+          </div>
+
+          <p class="font-headline italic text-xl sm:text-2xl text-ink mb-2">
+            Rohan &amp; Kareena<br />Tie the Knot!
+          </p>
+          <p class="text-xs text-ink-muted leading-relaxed mb-6">
+            Two families unite for three unforgettable days of love, laughter,
+            music &amp; celebration.
+          </p>
+
+          <button
+            id="open-issue-btn"
+            type="button"
+            class="w-full py-3.5 px-6 bg-ink hover:bg-antique text-paper-bg font-baskerville text-xs font-bold uppercase tracking-[0.24em] transition-colors cursor-pointer"
+          >
+            Tap to Open Issue
+          </button>
+
+          <p class="text-[10px] italic text-ink-light mt-4">
+            &ldquo;All the News That&rsquo;s Fit to Celebrate&rdquo;
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification (for safe WhatsApp Contact button) -->
+    <div
+      id="editorial-toast"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 pointer-events-none z-50 px-5 py-3 bg-ink text-paper-bg border border-antique text-xs font-baskerville tracking-wide shadow-2xl transition-all duration-300 text-center max-w-xs w-[90%]"
+    >
+      <span id="editorial-toast-text">Notification</span>
+    </div>
+
+    <!-- ============================================
+       MAIN BROADSHEET NEWSPAPER CONTAINER
+  ============================================ -->
+    <main class="max-w-4xl mx-auto newsprint-sheet p-4 sm:p-8 lg:p-10">
+      <!-- ============================================
+         2. BROADSHEET MASTHEAD HEADER
+    ============================================ -->
+      <header class="text-center mb-6">
+        <!-- Top Metadata Strip -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-baskerville uppercase tracking-[0.16em] text-ink-muted pb-2 border-b border-ink"
+        >
+          <span>Vol. 01 &bull; Issue 01</span>
+          <span id="live-edition-date" class="font-bold text-ink"
+            >Udaipur Edition</span
+          >
+          <span>Special Wedding Edition</span>
+        </div>
+
+        <!-- Main Title -->
+        <div class="py-4 sm:py-5">
+          <h1
+            class="font-masthead text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-[0.04em] text-ink leading-none"
+          >
+            THE WEDDING TIMES
+          </h1>
+        </div>
+
+        <!-- Motto Bar -->
+        <div
+          class="rule-double-y py-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-baskerville italic tracking-wider text-ink-muted"
+        >
+          <span>&ldquo;All the News That&rsquo;s Fit to Celebrate&rdquo;</span>
+          <span class="hidden sm:inline">&bull;</span>
+          <span
+            class="not-italic font-bold text-antique uppercase tracking-[0.18em]"
+            >Est. 14 Feb 2027</span
+          >
+          <span class="hidden sm:inline">&bull;</span>
+          <span class="not-italic uppercase tracking-[0.14em]"
+            >Est. Price: Warm Wishes</span
+          >
+        </div>
+      </header>
+
+      <!-- ============================================
+         3. FRONT-PAGE LEAD STORY & HERO PHOTO
+    ============================================ -->
+      <section class="pb-8 mb-8 border-b-2 border-ink">
+        <div class="text-center mb-5">
+          <p
+            class="font-baskerville text-[10px] sm:text-xs uppercase tracking-[0.26em] text-antique font-bold mb-1.5"
+          >
+            Exclusive Front-Page Report
+          </p>
+          <h2
+            class="font-headline text-3xl sm:text-5xl font-black text-ink leading-tight tracking-tight"
+          >
+            Rohan &amp; Kareena Tie the Knot!
+          </h2>
+          <p
+            class="font-editorial italic text-sm sm:text-base text-ink-muted mt-2 max-w-2xl mx-auto"
+          >
+            After years of shared coffee runs, spontaneous road trips, and
+            endless laughter, the Verma and Sharma families proudly announce the
+            royal wedding celebration in Udaipur.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Monochrome Editorial Couple Portrait -->
+          <div class="lg:col-span-7">
+            <div class="border border-ink p-1.5 bg-paper-card">
+              <div class="overflow-hidden aspect-[4/3] bg-paper-dark">
+                <img
+                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
+                  onerror="
+                    this.onerror = null;
+                    this.src =
+                      'https://placehold.co/800x600/EFE9D8/1A1A1A?text=Rohan+%26+Kareena';
+                  "
+                  alt="Rohan and Kareena Monochrome Editorial Portrait"
+                  class="photo-editorial w-full h-full object-cover"
+                />
+              </div>
+              <p
+                class="text-[10px] sm:text-[11px] font-baskerville italic text-ink-muted pt-2 px-1 flex items-center justify-between gap-2"
+              >
+                <span
+                  >Fig 1. The happy couple photographed ahead of the royal
+                  celebrations.</span
+                >
+                <span
+                  class="uppercase not-italic tracking-wider text-[9px] shrink-0"
+                  >Staff Photo</span
+                >
+              </p>
+            </div>
+          </div>
+
+          <!-- Lead Article with Drop Cap + Countdown Ticker -->
+          <div class="lg:col-span-5 flex flex-col justify-between h-full">
+            <div
+              class="space-y-3 text-sm leading-relaxed text-ink-muted text-justify"
+            >
+              <p class="drop-cap">
+                <strong class="text-ink">UDAIPUR &mdash;</strong> Joyful
+                preparations are officially underway across the city of lakes as
+                two beloved families gather to celebrate the union of
+                <strong class="text-ink">Rohan Verma</strong> and
+                <strong class="text-ink">Kareena Sharma</strong>. Sources close
+                to the couple confirm that guests should pack their dancing
+                shoes, festive attire, and biggest smiles.
+              </p>
+              <p>
+                Spanning three vibrant festivities from sunlit poolside Haldi
+                rituals to a star-studded Sangeet and a timeless royal wedding
+                ceremony, the weekend promises unforgettable memories for every
+                friend and relative in attendance.
+              </p>
+            </div>
+
+            <!-- Live Countdown Ticker Box ("DAYS TO GO") -->
+            <div class="mt-6 border-2 border-ink bg-paper-card p-4 text-center">
+              <p
+                class="font-baskerville text-[10px] uppercase tracking-[0.26em] text-antique font-bold mb-2"
+              >
+                Countdown Bulletin &bull; Days to Go
+              </p>
+              <div
+                class="grid grid-cols-4 gap-2 border-t border-paper-border pt-3"
+              >
+                <div>
+                  <span
+                    id="cd-days"
+                    class="block font-headline text-2xl sm:text-3xl font-bold text-ink"
+                    >00</span
+                  >
+                  <span
+                    class="text-[9px] font-baskerville uppercase tracking-wider text-ink-light"
+                    >Days</span
+                  >
+                </div>
+                <div class="border-l border-paper-border">
+                  <span
+                    id="cd-hours"
+                    class="block font-headline text-2xl sm:text-3xl font-bold text-ink"
+                    >00</span
+                  >
+                  <span
+                    class="text-[9px] font-baskerville uppercase tracking-wider text-ink-light"
+                    >Hrs</span
+                  >
+                </div>
+                <div class="border-l border-paper-border">
+                  <span
+                    id="cd-mins"
+                    class="block font-headline text-2xl sm:text-3xl font-bold text-ink"
+                    >00</span
+                  >
+                  <span
+                    class="text-[9px] font-baskerville uppercase tracking-wider text-ink-light"
+                    >Min</span
+                  >
+                </div>
+                <div class="border-l border-paper-border">
+                  <span
+                    id="cd-secs"
+                    class="block font-headline text-2xl sm:text-3xl font-bold text-ink"
+                    >00</span
+                  >
+                  <span
+                    class="text-[9px] font-baskerville uppercase tracking-wider text-ink-light"
+                    >Sec</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         4. INSIDE PAGES: EVENT SCHEDULE (NEWS COLUMNS)
+    ============================================ -->
+      <section class="pb-8 mb-8 border-b-2 border-ink">
+        <div
+          class="flex items-center justify-between border-b border-ink pb-2 mb-6"
+        >
+          <h3 class="font-headline text-2xl sm:text-3xl font-bold text-ink">
+            Order of Events
+          </h3>
+          <span
+            class="font-baskerville text-[10px] uppercase tracking-[0.22em] text-ink-muted"
+            >Page 02 &bull; Schedule</span
+          >
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-paper-border"
+        >
+          <!-- Column 1: Haldi -->
+          <article class="lg:pr-5 flex flex-col justify-between">
+            <div>
+              <p
+                class="text-[10px] font-baskerville uppercase tracking-[0.22em] text-antique font-bold mb-1"
+              >
+                13 Feb &bull; 10:30 AM
+              </p>
+              <h4
+                class="font-headline text-xl font-bold text-ink border-b border-paper-border pb-1.5 mb-2.5"
+              >
+                Haldi Morning
+              </h4>
+              <p class="text-xs leading-relaxed text-ink-muted mb-3">
+                Sunshine, marigolds, and joyful turmeric blessings kick off the
+                wedding weekend by the serene poolside lawn.
+              </p>
+            </div>
+            <div
+              class="text-[11px] font-baskerville space-y-1 pt-2 border-t border-dotted border-paper-border"
+            >
+              <p><strong class="text-ink">Venue:</strong> Fateh Sagar Lawn</p>
+              <p><strong class="text-ink">Attire:</strong> Sunlit Yellow</p>
+            </div>
+          </article>
+
+          <!-- Column 2: Sangeet -->
+          <article class="lg:px-5 flex flex-col justify-between">
+            <div>
+              <p
+                class="text-[10px] font-baskerville uppercase tracking-[0.22em] text-antique font-bold mb-1"
+              >
+                13 Feb &bull; 07:30 PM
+              </p>
+              <h4
+                class="font-headline text-xl font-bold text-ink border-b border-paper-border pb-1.5 mb-2.5"
+              >
+                Sangeet Night
+              </h4>
+              <p class="text-xs leading-relaxed text-ink-muted mb-3">
+                An evening of spirited family dance battles, live music,
+                cocktails, and dazzling Bollywood energy under the chandeliers.
+              </p>
+            </div>
+            <div
+              class="text-[11px] font-baskerville space-y-1 pt-2 border-t border-dotted border-paper-border"
+            >
+              <p><strong class="text-ink">Venue:</strong> Grand Ballroom</p>
+              <p><strong class="text-ink">Attire:</strong> Cocktail Glam</p>
+            </div>
+          </article>
+
+          <!-- Column 3: Wedding -->
+          <article class="lg:px-5 flex flex-col justify-between">
+            <div>
+              <p
+                class="text-[10px] font-baskerville uppercase tracking-[0.22em] text-antique font-bold mb-1"
+              >
+                14 Feb &bull; 06:00 PM
+              </p>
+              <h4
+                class="font-headline text-xl font-bold text-ink border-b border-paper-border pb-1.5 mb-2.5"
+              >
+                The Wedding
+              </h4>
+              <p class="text-xs leading-relaxed text-ink-muted mb-3">
+                The royal baraat arrives at dusk followed by sacred pheras
+                beneath the starlit courtyard sky.
+              </p>
+            </div>
+            <div
+              class="text-[11px] font-baskerville space-y-1 pt-2 border-t border-dotted border-paper-border"
+            >
+              <p><strong class="text-ink">Venue:</strong> Royal Courtyard</p>
+              <p><strong class="text-ink">Attire:</strong> Traditional Royal</p>
+            </div>
+          </article>
+
+          <!-- Column 4: Reception -->
+          <article class="lg:pl-5 flex flex-col justify-between">
+            <div>
+              <p
+                class="text-[10px] font-baskerville uppercase tracking-[0.22em] text-antique font-bold mb-1"
+              >
+                14 Feb &bull; 08:30 PM
+              </p>
+              <h4
+                class="font-headline text-xl font-bold text-ink border-b border-paper-border pb-1.5 mb-2.5"
+              >
+                Grand Reception
+              </h4>
+              <p class="text-xs leading-relaxed text-ink-muted mb-3">
+                Raise a toast to Mr. &amp; Mrs. Verma with a sumptuous royal
+                feast, live acoustic melodies, and late-night celebration.
+              </p>
+            </div>
+            <div
+              class="text-[11px] font-baskerville space-y-1 pt-2 border-t border-dotted border-paper-border"
+            >
+              <p><strong class="text-ink">Venue:</strong> Lakefront Terrace</p>
+              <p>
+                <strong class="text-ink">Attire:</strong> Black Tie / Ethnic
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================
+         5. FUN EDITORIAL EXTRAS (WEATHER + TRIVIA)
+    ============================================ -->
+      <section
+        class="pb-8 mb-8 border-b-2 border-ink grid grid-cols-1 md:grid-cols-12 gap-6"
+      >
+        <!-- Wedding Weather Forecast -->
+        <div
+          class="md:col-span-5 border border-ink bg-paper-card p-5 flex flex-col justify-between"
+        >
+          <div>
+            <div
+              class="flex items-center justify-between border-b border-paper-border pb-2 mb-3"
+            >
+              <h3 class="font-headline text-lg font-bold text-ink">
+                Weather Forecast
+              </h3>
+              <span
+                class="text-xs font-baskerville uppercase tracking-widest text-antique"
+                >Udaipur</span
+              >
+            </div>
+            <div class="flex items-center gap-4 my-3">
+              <span class="text-4xl leading-none" aria-hidden="true">☀️</span>
+              <div>
+                <p
+                  class="font-headline text-2xl font-bold text-ink leading-none"
+                >
+                  24°C / 14°C
+                </p>
+                <p
+                  class="text-[11px] font-baskerville uppercase tracking-wider text-ink-light mt-1"
+                >
+                  Clear Skies &amp; Festive Breezes
+                </p>
+              </div>
+            </div>
+            <p
+              class="text-xs sm:text-sm italic text-ink-muted leading-relaxed border-t border-dotted border-paper-border pt-3"
+            >
+              &ldquo;100% Chance of Dancing, Joy &amp; Unlimited Chai. Expect
+              heavy showers of flower petals and loud cheers during the
+              Sangeet.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        <!-- Mini Couple Fun Facts / Interactive Trivia Quiz -->
+        <div class="md:col-span-7 border border-ink bg-paper-card p-5">
+          <div
+            class="flex items-center justify-between border-b border-paper-border pb-2 mb-3"
+          >
+            <h3 class="font-headline text-lg font-bold text-ink">
+              The Couple Trivia Quiz
+            </h3>
+            <span
+              class="text-[10px] font-baskerville uppercase tracking-[0.2em] text-antique"
+              >Just For Fun</span
+            >
+          </div>
+          <p class="text-xs text-ink-muted mb-3">
+            How well do you know Rohan &amp; Kareena? Tap an answer below to
+            reveal the scoop!
+          </p>
+
+          <div class="space-y-3 text-xs">
+            <!-- Question 1 -->
+            <div class="bg-paper-bg border border-paper-border p-3">
+              <p class="font-bold text-ink mb-2">
+                1. Who said &ldquo;I love you&rdquo; first?
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-quiz="q1"
+                  data-correct="true"
+                  class="quiz-btn px-3 py-1.5 border border-ink bg-paper-card hover:bg-ink hover:text-paper-bg transition cursor-pointer font-baskerville text-[11px]"
+                >
+                  Rohan (after 2 coffees)
+                </button>
+                <button
+                  type="button"
+                  data-quiz="q1"
+                  data-correct="false"
+                  class="quiz-btn px-3 py-1.5 border border-ink bg-paper-card hover:bg-ink hover:text-paper-bg transition cursor-pointer font-baskerville text-[11px]"
+                >
+                  Kareena
+                </button>
+              </div>
+              <p
+                id="q1-feedback"
+                class="hidden mt-2 italic text-antique font-medium"
+              ></p>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-paper-bg border border-paper-border p-3">
+              <p class="font-bold text-ink mb-2">
+                2. What is their go-to weekend debate?
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-quiz="q2"
+                  data-correct="false"
+                  class="quiz-btn px-3 py-1.5 border border-ink bg-paper-card hover:bg-ink hover:text-paper-bg transition cursor-pointer font-baskerville text-[11px]"
+                >
+                  Mountains vs. Beaches
+                </button>
+                <button
+                  type="button"
+                  data-quiz="q2"
+                  data-correct="true"
+                  class="quiz-btn px-3 py-1.5 border border-ink bg-paper-card hover:bg-ink hover:text-paper-bg transition cursor-pointer font-baskerville text-[11px]"
+                >
+                  Which dessert to order
+                </button>
+              </div>
+              <p
+                id="q2-feedback"
+                class="hidden mt-2 italic text-antique font-medium"
+              ></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         6. VENUE & SMALL EMBEDDED GOOGLE MAP
+    ============================================ -->
+      <section class="pb-8 mb-8 border-b-2 border-ink">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5">
+            <p
+              class="font-baskerville text-[10px] uppercase tracking-[0.26em] text-antique font-bold mb-1"
+            >
+              Official Venue Directory
+            </p>
+            <h3
+              class="font-headline text-2xl sm:text-3xl font-bold text-ink mb-2"
+            >
+              The Oberoi Udaivilas
+            </h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+              Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001.
+              Nestled along the tranquil banks of Lake Pichola with
+              complimentary valet parking for all guests.
+            </p>
+            <button
+              type="button"
+              onclick="
+                showEditorialToast(
+                  'WhatsApp Concierge: +91 83180 28977 (liveinvitation.in)',
+                )
+              "
+              class="inline-flex items-center gap-2 px-4 py-2 border border-ink text-[11px] font-baskerville uppercase tracking-[0.16em] hover:bg-ink hover:text-paper-bg transition cursor-pointer"
+            >
+              <span>☎</span> Contact Family Desk
+            </button>
+          </div>
+
+          <div class="md:col-span-7">
+            <div class="border-2 border-ink p-2 bg-paper-card">
+              <!-- Small Monochrome-Styled Embedded Google Map -->
+              <div
+                class="map-editorial w-full h-52 sm:h-56 overflow-hidden border border-paper-border bg-paper-dark mb-3"
+              >
+                <iframe
+                  title="The Oberoi Udaivilas Udaipur Map"
+                  src="https://maps.google.com/maps?q=The%20Oberoi%20Udaivilas%20Udaipur%20Rajasthan&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+
+              <!-- Prominent "View on Map" Button Directly Below Small Map -->
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=The+Oberoi+Udaivilas+Udaipur+Rajasthan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-5 bg-ink hover:bg-antique text-paper-bg font-baskerville text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 transition-colors"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                View on Map
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+         7. COUPON-STYLE RSVP FORM ("LETTERS TO THE EDITOR")
+    ============================================ -->
+      <section id="rsvp" class="mb-8">
+        <div class="coupon-box p-5 sm:p-8">
+          <span
+            class="absolute -top-3 left-6 bg-paper-bg px-2 text-[10px] font-baskerville uppercase tracking-[0.2em] text-ink-muted"
+          >
+            ✂ Clip &amp; Reply Coupon
+          </span>
+
+          <div class="text-center mb-6">
+            <p
+              class="font-baskerville text-[10px] uppercase tracking-[0.28em] text-antique font-bold mb-1"
+            >
+              Letters to the Editor
+            </p>
+            <h3 class="font-headline text-2xl sm:text-4xl font-bold text-ink">
+              Confirm Attendance
+            </h3>
+            <p class="text-xs sm:text-sm italic text-ink-muted mt-1">
+              Kindly send your reply so we may reserve your seats and print your
+              welcome card.
+            </p>
+          </div>
+
+          <form id="newspaper-rsvp-form" class="max-w-xl mx-auto space-y-4">
+            <div>
+              <label
+                for="rsvp-name"
+                class="block font-baskerville text-[10px] uppercase tracking-[0.18em] text-ink mb-1"
+                >Full Name *</label
+              >
+              <input
+                id="rsvp-name"
+                type="text"
+                required
+                placeholder="e.g. Vikram &amp; Ananya Mehta"
+                class="w-full bg-paper-bg border border-ink px-3.5 py-2.5 text-sm text-ink placeholder-ink-light/70 focus:outline-none focus:border-antique"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="rsvp-status"
+                  class="block font-baskerville text-[10px] uppercase tracking-[0.18em] text-ink mb-1"
+                  >Attendance Status</label
+                >
+                <select
+                  id="rsvp-status"
+                  class="w-full bg-paper-bg border border-ink px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-antique"
+                >
+                  <option value="Will Attend">Joyfully Will Attend</option>
+                  <option value="Can't Make It">
+                    Regretfully Can't Make It
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="rsvp-guests"
+                  class="block font-baskerville text-[10px] uppercase tracking-[0.18em] text-ink mb-1"
+                  >Number of Guests</label
+                >
+                <input
+                  id="rsvp-guests"
+                  type="number"
+                  min="1"
+                  max="15"
+                  value="2"
+                  class="w-full bg-paper-bg border border-ink px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-antique"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="rsvp-wishes"
+                class="block font-baskerville text-[10px] uppercase tracking-[0.18em] text-ink mb-1"
+                >Wishes &amp; Blessings</label
+              >
+              <textarea
+                id="rsvp-wishes"
+                rows="2"
+                placeholder="Share a note for the bride and groom..."
+                class="w-full bg-paper-bg border border-ink px-3.5 py-2.5 text-sm text-ink placeholder-ink-light/70 focus:outline-none focus:border-antique resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-ink hover:bg-antique text-paper-bg font-baskerville text-xs font-bold uppercase tracking-[0.24em] transition-colors cursor-pointer"
+            >
+              Submit RSVP Confirmation
+            </button>
+
+            <div
+              id="rsvp-confirmation"
+              class="hidden border border-ink bg-paper-bg p-3.5 text-center"
+            >
+              <p
+                class="font-baskerville text-xs font-bold uppercase tracking-wider text-antique"
+              >
+                ✓ Published to Our Guest Register
+              </p>
+              <p
+                id="rsvp-confirmation-text"
+                class="text-xs text-ink-muted mt-1"
+              ></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============================================
+         8. EDITORIAL FOOTER
+    ============================================ -->
+      <footer
+        class="rule-double-top pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-baskerville text-ink-muted"
+      >
+        <p>&copy; 2027 The Wedding Times &bull; Rohan &amp; Kareena</p>
+        <div class="flex items-center gap-4">
+          <button
+            id="reopen-cover-btn"
+            type="button"
+            class="underline hover:text-ink transition cursor-pointer"
+          >
+            View Cover Page
+          </button>
+          <p>
+            Crafted by
+            <a
+              href="https://liveinvitation.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-ink hover:text-antique underline decoration-antique/60"
+              >liveinvitation.in</a
+            >
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Safe toast helper (avoids external links/alerts in preview)
+        const toastEl = document.getElementById("editorial-toast");
+        const toastTextEl = document.getElementById("editorial-toast-text");
+        let toastTimer = null;
+
+        window.showEditorialToast = function (msg) {
+          toastTextEl.textContent = msg;
+          toastEl.classList.remove("opacity-0", "translate-y-8");
+          toastEl.classList.add("opacity-100", "translate-y-0");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.add("opacity-0", "translate-y-8");
+            toastEl.classList.remove("opacity-100", "translate-y-0");
+          }, 3400);
+        };
+
+        // Live Edition Date in Masthead
+        const dateEl = document.getElementById("live-edition-date");
+        try {
+          const formatted = new Date().toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+          dateEl.textContent = formatted;
+        } catch (e) {
+          dateEl.textContent = "Udaipur Edition";
+        }
+
+        // Tap-to-Open Front-Page Cover Fold
+        const cover = document.getElementById("front-page-cover");
+        const openIssueBtn = document.getElementById("open-issue-btn");
+        const reopenCoverBtn = document.getElementById("reopen-cover-btn");
+
+        document.body.style.overflowY = "hidden";
+
+        openIssueBtn.addEventListener("click", () => {
+          cover.classList.add("is-opened");
+          document.body.style.overflowY = "auto";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        reopenCoverBtn.addEventListener("click", () => {
+          cover.classList.remove("is-opened");
+          document.body.style.overflowY = "hidden";
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+
+        // Live Countdown Timer to 14 Feb 2027, 18:00 IST
+        const weddingTimestamp = new Date(
+          "2027-02-14T18:00:00+05:30",
+        ).getTime();
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+          const diff = Math.max(0, weddingTimestamp - Date.now());
+          dEl.textContent = String(Math.floor(diff / 86400000)).padStart(
+            2,
+            "0",
+          );
+          hEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(
+            2,
+            "0",
+          );
+          mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(
+            2,
+            "0",
+          );
+          sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(
+            2,
+            "0",
+          );
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Interactive Couple Trivia Quiz
+        document.querySelectorAll(".quiz-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const group = btn.getAttribute("data-quiz");
+            const isCorrect = btn.getAttribute("data-correct") === "true";
+            const feedback = document.getElementById(`${group}-feedback`);
+            feedback.classList.remove("hidden");
+
+            if (group === "q1") {
+              feedback.textContent = isCorrect
+                ? "Spot on! Rohan confessed over their second cup of filter coffee."
+                : "Close guess! It was actually Rohan, right after their second coffee.";
+            } else {
+              feedback.textContent = isCorrect
+                ? "Correct! They can never agree between gulab jamun and tiramisu."
+                : "Actually, they agree on travel—it is always dessert that sparks a debate!";
+            }
+          });
+        });
+
+        // Coupon-Style RSVP Form Submission
+        const rsvpForm = document.getElementById("newspaper-rsvp-form");
+        const confirmBox = document.getElementById("rsvp-confirmation");
+        const confirmText = document.getElementById("rsvp-confirmation-text");
+
+        rsvpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name =
+            document.getElementById("rsvp-name").value.trim() || "Dear Guest";
+          const status = document.getElementById("rsvp-status").value;
+          const count = document.getElementById("rsvp-guests").value;
+
+          confirmText.textContent =
+            status === "Will Attend"
+              ? `Thank you, ${name}! We have reserved ${count} seat(s) for the celebrations in Udaipur.`
+              : `Thank you for writing in, ${name}! Your warm wishes are deeply cherished.`;
+
+          confirmBox.classList.remove("hidden");
+          rsvpForm.reset();
+        });
+      })();
+    </script>
+  </body>
+</html>
