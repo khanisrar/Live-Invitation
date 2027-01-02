@@ -51,6 +51,36 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "1797847861315962");
+      fbq("track", "PageView");
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <script>
       tailwind.config = {
         theme: {
@@ -2663,69 +2693,74 @@
     <!-- ============================================
        JAVASCRIPT: WHATSAPP, MOBILE MENU, FILTER TABS
   ============================================ -->
-    <script>
-      // Clean WhatsApp launcher with pre-filled message
-      function openWhatsApp(message) {
-        const phone = "918318028977";
-        const url =
-          "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
+  <script>
+  // Clean WhatsApp launcher with pre-filled message + Meta Pixel Lead tracking
+  function openWhatsApp(message) {
+    if (typeof fbq === "function") {
+      fbq("track", "Lead");
+    }
 
-      (function () {
-        "use strict";
+    const phone = "918318028977";
+    const url =
+      "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
 
-        // Mobile Navigation Toggle
-        const menuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        if (menuBtn && mobileMenu) {
-          menuBtn.addEventListener("click", () =>
-            mobileMenu.classList.toggle("hidden"),
-          );
-          mobileMenu
-            .querySelectorAll("a")
-            .forEach((a) =>
-              a.addEventListener("click", () =>
-                mobileMenu.classList.add("hidden"),
-              ),
-            );
-        }
+  (function () {
+    "use strict";
 
-        // Interactive Category Filter Tabs
-        const tabs = document.querySelectorAll(".filter-tab");
-        const items = document.querySelectorAll(".template-item");
+    // Mobile Navigation Toggle
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () =>
+        mobileMenu.classList.toggle("hidden"),
+      );
+      mobileMenu
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () =>
+            mobileMenu.classList.add("hidden"),
+          ),
+        );
+    }
 
-        tabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            const filter = tab.getAttribute("data-filter");
+    // Interactive Category Filter Tabs
+    const tabs = document.querySelectorAll(".filter-tab");
+    const items = document.querySelectorAll(".template-item");
 
-            tabs.forEach((t) => t.classList.remove("active-tab"));
-            tab.classList.add("active-tab");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.getAttribute("data-filter");
 
-            items.forEach((item) => {
-              const categories = (
-                item.getAttribute("data-category") || ""
-              ).split(" ");
-              if (filter === "all" || categories.includes(filter)) {
-                item.classList.remove("is-hidden");
-              } else {
-                item.classList.add("is-hidden");
-              }
-            });
-          });
+        tabs.forEach((t) => t.classList.remove("active-tab"));
+        tab.classList.add("active-tab");
+
+        items.forEach((item) => {
+          const categories = (
+            item.getAttribute("data-category") || ""
+          ).split(" ");
+          if (filter === "all" || categories.includes(filter)) {
+            item.classList.remove("is-hidden");
+          } else {
+            item.classList.add("is-hidden");
+          }
         });
+      });
+    });
 
-        // Tap to toggle pause on touch devices for phone frames
-        document.querySelectorAll(".phone-frame").forEach((frame) => {
-          frame.addEventListener(
-            "touchstart",
-            () => {
-              frame.classList.toggle("paused");
-            },
-            { passive: true },
-          );
-        });
-      })();
-    </script>
+    // Tap to toggle pause on touch devices for phone frames
+    document.querySelectorAll(".phone-frame").forEach((frame) => {
+      frame.addEventListener(
+        "touchstart",
+        () => {
+          frame.classList.toggle("paused");
+        },
+        { passive: true },
+      );
+    });
+  })();
+</script>
+
   </body>
 </html>

@@ -65,6 +65,36 @@
       content="https://liveinvitation.in/assets/images/og-preview.jpg"
     />
 
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "1797847861315962");
+      fbq("track", "PageView");
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <script>
       tailwind.config = {
         theme: {
@@ -2874,8 +2904,12 @@
        JAVASCRIPT: WHATSAPP, URL TYPER, SCROLL REVEAL, FORM TOAST
   ============================================ -->
     <script>
-      // Clean WhatsApp launcher with pre-filled message
+      // Clean WhatsApp launcher with pre-filled message + Meta Pixel Lead tracking
       function openWhatsApp(message) {
+        if (typeof fbq === "function") {
+          fbq("track", "Lead");
+        }
+
         const phone = "918318028977";
         const url =
           "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
